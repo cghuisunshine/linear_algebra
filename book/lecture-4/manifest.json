@@ -1,0 +1,142 @@
+{
+  "title": "Lecture 4: Factorization into A = LU",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-4-factorization-into-a-lu/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/04.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/384c13ab0cd45489a5daad41294e844d_MsIvs_6vC38.vtt",
+  "captionSha256": "35a13f92e91bb530903fedb3b8679c091c503f7f1e6ce079996d8ec9c32242eb",
+  "cueCount": 579,
+  "chapters": [
+    {
+      "id": "inverse-of-a-product",
+      "start": 0,
+      "title": "Undo a product in reverse order",
+      "deck": "Associativity lets inverse pairs meet; factor order still matters.",
+      "figure": "01-product-inverse.svg",
+      "frame": 1,
+      "frameTime": 235,
+      "kind": "Blackboard proof with operation diagram",
+      "caption": "The inverse-of-a-product identity, checked against the board at 3:55. The operation diagram explains which action is undone first."
+    },
+    {
+      "id": "transpose-and-inverse",
+      "start": 241.7,
+      "title": "Transpose and inverse can be taken in either order",
+      "deck": "A transpose reverses a product, too.",
+      "figure": "02-transpose-inverse.svg",
+      "frame": 2,
+      "frameTime": 390,
+      "kind": "Blackboard proof",
+      "caption": "The identities obtained by transposing AA\u207b\u00b9 = I, and the resulting inverse of A\u1d40. Board reference: 6:30."
+    },
+    {
+      "id": "two-by-two-elimination",
+      "start": 404.92,
+      "title": "Eliminate a two-by-two matrix",
+      "deck": "One multiplier turns A into U.",
+      "figure": "03-elimination.svg",
+      "frame": 3,
+      "frameTime": 610,
+      "kind": "Blackboard redraw",
+      "caption": "The lecture\u2019s matrix A = (2, 1; 8, 7), elimination matrix E\u2082\u2081, and upper triangular result U. Board reference: 10:10."
+    },
+    {
+      "id": "lu-and-ldu",
+      "start": 622.99,
+      "title": "Put A on its own: A = LU",
+      "deck": "L restores the eliminated entry; D can store the pivots separately.",
+      "figure": "04-lu-ldu.svg",
+      "frame": 4,
+      "frameTime": 805,
+      "kind": "Blackboard redraw",
+      "caption": "Both factorizations of the two-by-two example: LU and LDU with a unit upper triangular final factor. Board reference: 13:25."
+    },
+    {
+      "id": "order-of-elimination-matrices",
+      "start": 812.86,
+      "title": "Track the order in a three-by-three elimination",
+      "deck": "The first row operation appears at the right of the product.",
+      "figure": "05-factor-order.svg",
+      "frame": 5,
+      "frameTime": 1010,
+      "kind": "Blackboard redraw",
+      "caption": "E\u2083\u2082E\u2083\u2081E\u2082\u2081A = U becomes A = E\u2082\u2081\u207b\u00b9E\u2083\u2081\u207b\u00b9E\u2083\u2082\u207b\u00b9U. Board reference: 16:50."
+    },
+    {
+      "id": "the-extra-ten",
+      "start": 1030.38,
+      "title": "Why the combined elimination matrix contains a 10",
+      "deck": "A later row operation carries an earlier row change along with it.",
+      "figure": "06-extra-ten.svg",
+      "frame": 6,
+      "frameTime": 1210,
+      "kind": "Blackboard redraw with dependency diagram",
+      "caption": "The lecture\u2019s multipliers 2 and 5 create the entry 10 in E\u2083\u2082E\u2082\u2081. E\u2083\u2081 is taken to be I. Board reference: 20:10."
+    },
+    {
+      "id": "multipliers-go-into-l",
+      "start": 1217.8,
+      "title": "The multipliers go directly into L",
+      "deck": "Inverting the product removes the unwanted interaction.",
+      "figure": "07-multipliers.svg",
+      "frame": 7,
+      "frameTime": 1460,
+      "kind": "Blackboard redraw",
+      "caption": "Reversing the factors and changing signs gives L = (1, 0, 0; 2, 1, 0; 0, 5, 1). The multipliers occupy their own elimination positions. Board reference: 24:20."
+    },
+    {
+      "id": "cost-of-one-stage",
+      "start": 1566.21,
+      "title": "Count the work in one elimination stage",
+      "deck": "A dense trailing square is updated at each pivot.",
+      "figure": "08-trailing-square.svg",
+      "frame": 8,
+      "frameTime": 2025,
+      "kind": "Board argument with schematic reconstruction",
+      "caption": "The shrinking active submatrix explains the sequence of roughly square stage costs. The shaded matrix diagram is a schematic reconstruction of the board argument at 33:45."
+    },
+    {
+      "id": "cubic-cost",
+      "start": 2033.75,
+      "title": "Why the leading cost is one-third n cubed",
+      "deck": "Adding shrinking squares produces a cubic total.",
+      "figure": "09-cubic-cost.svg",
+      "frame": 9,
+      "frameTime": 2310,
+      "kind": "Blackboard estimate with sum diagram",
+      "caption": "The sum of square stage costs has leading term n\u00b3/3 in multiply\u2013subtract pairs. The diagram illustrates the lecture\u2019s integral comparison. Board reference: 38:30."
+    },
+    {
+      "id": "reuse-the-factors",
+      "start": 2315.01,
+      "title": "Reuse the factors for each right-hand side",
+      "deck": "Pay for the factorization once, then solve triangular systems.",
+      "figure": "10-reuse-factors.svg",
+      "frame": 10,
+      "frameTime": 2410,
+      "kind": "Board cost statement with solve diagram",
+      "caption": "The lecture assigns an order-n\u00b2 cost to each right-hand side after factorization. The two triangular solves make that reuse explicit. Board reference: 40:10."
+    },
+    {
+      "id": "six-permutation-matrices",
+      "start": 2419.7,
+      "title": "Row exchanges are permutation matrices",
+      "deck": "Rearrange the identity\u2019s rows to describe a rearrangement of any matrix.",
+      "figure": "11-six-permutations.svg",
+      "frame": 11,
+      "frameTime": 2730,
+      "kind": "Blackboard redraw",
+      "caption": "All six three-by-three permutation matrices: the identity, three single swaps, and two three-cycles. Board reference: 45:30."
+    },
+    {
+      "id": "permutation-inverses",
+      "start": 2717.98,
+      "title": "Invert permutations by transposing",
+      "deck": "Composing or undoing row reorderings stays within the same family.",
+      "figure": "12-permutation-inverses.svg",
+      "frame": 12,
+      "frameTime": 2855,
+      "kind": "Blackboard conclusion with inverse check",
+      "caption": "Single swaps are their own inverses; the two cycles invert each other. In every case P\u207b\u00b9 = P\u1d40. The lecture closes by counting 24 permutations of four rows. Board reference: 47:35."
+    }
+  ]
+}

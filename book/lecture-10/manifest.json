@@ -1,0 +1,175 @@
+{
+  "title": "Lecture 10: The four fundamental subspaces",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/10.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/954095a1191a51afa66bea4c98ed62c6_nHlE7EgJFds.vtt",
+  "captionSha256": "5cb51ce60c6352f0526dd69c549b5d86fd19bb8d52ccf635f5b8250d804281c9",
+  "cueCount": 769,
+  "chapters": [
+    {
+      "id": "correcting-the-proposed-basis",
+      "start": 0,
+      "title": "Equal rows expose the earlier basis error",
+      "deck": "Row dependence and column dependence meet in the rank.",
+      "figure": "01-basis-correction.svg",
+      "frame": 1,
+      "frameTime": 250,
+      "kind": "Blackboard correction",
+      "caption": "The matrix with columns (1, 1, 2), (2, 2, 5), and (3, 3, 8) has two identical rows and rank 2. Strang corrects the proposed R\u00b3 basis from Lecture 9. Board reference: 4:10."
+    },
+    {
+      "id": "define-the-four-spaces",
+      "start": 261.5,
+      "title": "Name all four fundamental subspaces",
+      "deck": "The transpose turns rows into columns and supplies the fourth space.",
+      "figure": "02-four-definitions.svg",
+      "frame": 2,
+      "frameTime": 500,
+      "kind": "Blackboard definitions",
+      "caption": "The four spaces are C(A), N(A), C(A\u1d40), and N(A\u1d40). The latter two are the row space and left nullspace of A. Board reference: 8:20."
+    },
+    {
+      "id": "where-the-spaces-live",
+      "start": 508.41,
+      "title": "Place the spaces in R\u207f and R\u1d50",
+      "deck": "Count components before comparing vectors or spaces.",
+      "figure": "03-ambient-spaces.svg",
+      "frame": 3,
+      "frameTime": 700,
+      "kind": "Reconstruction of the four-space sketch",
+      "caption": "The row space and nullspace contain n-component vectors. The column space and left nullspace contain m-component vectors. The diagram is schematic. Board reference: 11:40."
+    },
+    {
+      "id": "column-space-basis",
+      "start": 704.82,
+      "title": "Use original pivot columns for the column space",
+      "deck": "A basis answers both what the space is and how large it is.",
+      "figure": "04-column-space-basis.svg",
+      "frame": 4,
+      "frameTime": 865,
+      "kind": "Blackboard basis rule",
+      "caption": "Reduce A to identify pivot columns, then take those columns from the original A. There are r of them, so dim C(A) = r. Board reference: 14:25."
+    },
+    {
+      "id": "equal-row-and-column-rank",
+      "start": 882.46,
+      "title": "The row space has the same dimension as the column space",
+      "deck": "Rank counts independent rows as well as independent columns.",
+      "figure": "05-equal-rank.svg",
+      "frame": 5,
+      "frameTime": 980,
+      "kind": "Blackboard rank theorem",
+      "caption": "The opening matrix has two independent rows, so its column space is also two-dimensional. In general dim C(A\u1d40) = dim C(A) = r. Board reference: 16:20."
+    },
+    {
+      "id": "the-four-dimensions",
+      "start": 1026.79,
+      "title": "Count the two nullspaces by their free variables",
+      "deck": "The four dimensions are r, n \u2212 r, r, and m \u2212 r.",
+      "figure": "06-four-dimensions.svg",
+      "frame": 6,
+      "frameTime": 1260,
+      "kind": "Blackboard dimension summary",
+      "caption": "N(A) has one special solution for each of n \u2212 r free variables. Applying the same rule to A\u1d40 gives dim N(A\u1d40) = m \u2212 r. Board reference: 21:00."
+    },
+    {
+      "id": "reduce-the-working-matrix",
+      "start": 1269.79,
+      "title": "Reduce the familiar three-by-four matrix",
+      "deck": "Two pivots and two free columns emerge from three row operations.",
+      "figure": "07-row-reduction.svg",
+      "frame": 7,
+      "frameTime": 1440,
+      "kind": "Blackboard calculation",
+      "caption": "Subtract row 1 from rows 2 and 3, reverse the sign of row 2, then clear the 2 above its pivot. The result is R. Board reference: 24:00."
+    },
+    {
+      "id": "what-row-operations-preserve",
+      "start": 1436.34,
+      "title": "Row operations preserve the row space, but can move the column space",
+      "deck": "Equal rank does not mean equal column spaces.",
+      "figure": "08-preserved-spaces.svg",
+      "frame": 8,
+      "frameTime": 1510,
+      "kind": "Blackboard comparison with explicit planes",
+      "caption": "C(A) is the plane x = z, while C(R) is the plane z = 0. Their row spaces are equal. The plane equations are editorial checks. Board reference: 25:10."
+    },
+    {
+      "id": "a-row-space-basis",
+      "start": 1524.69,
+      "title": "The nonzero rows of R form a row-space basis",
+      "deck": "Reversibility proves spanning; pivot positions prove independence.",
+      "figure": "09-row-space-basis.svg",
+      "frame": 9,
+      "frameTime": 1770,
+      "kind": "Blackboard proof with coordinate formulas",
+      "caption": "The row-space basis is (1, 0, 1, 1)\u1d40 and (0, 1, 1, 0)\u1d40. The first r rows of R work; the first r rows of the original A need not always work. Board reference: 29:30."
+    },
+    {
+      "id": "why-left-nullspace",
+      "start": 1788.8,
+      "title": "A left-null vector annihilates A from the left",
+      "deck": "A\u1d40y = 0 is equivalent to y\u1d40A = 0.",
+      "figure": "10-left-nullspace.svg",
+      "frame": 10,
+      "frameTime": 1940,
+      "kind": "Blackboard transpose argument",
+      "caption": "Transposing A\u1d40y = 0 reverses the product order, giving y\u1d40A = 0. The coefficient vector y has m entries. Board reference: 32:20."
+    },
+    {
+      "id": "track-elimination-with-the-identity",
+      "start": 2005.97,
+      "title": "Track every row operation beside the identity",
+      "deck": "The right-hand block records an invertible matrix E with EA = R.",
+      "figure": "11-track-elimination.svg",
+      "frame": 11,
+      "frameTime": 2280,
+      "kind": "Blackboard augmented construction",
+      "caption": "Apply the operations that reduce A to both blocks of [A | I\u2098]. They produce [R | E] with EA = R. In the square invertible case E = A\u207b\u00b9. Board reference: 38:00."
+    },
+    {
+      "id": "extract-the-left-null-basis",
+      "start": 2300.37,
+      "title": "Read the left-nullspace basis from the zero rows",
+      "deck": "The matching rows of E are the row-dependence coefficients.",
+      "figure": "12-left-null-basis.svg",
+      "frame": 12,
+      "frameTime": 2400,
+      "kind": "Blackboard computation and summary",
+      "caption": "For this A, E = (\u22121, 2, 0; 1, \u22121, 0; \u22121, 0, 1). Its last row annihilates A, so (\u22121, 0, 1)\u1d40 is a left-nullspace basis. Board reference: 40:00."
+    },
+    {
+      "id": "matrices-can-be-vectors",
+      "start": 2553.7,
+      "title": "Matrices themselves can form a vector space",
+      "deck": "The required operations are addition and scalar multiplication.",
+      "figure": "13-matrix-vector-space.svg",
+      "frame": 13,
+      "frameTime": 2700,
+      "kind": "Blackboard change of viewpoint",
+      "caption": "The space M consists of all real three-by-three matrices. Its \u201cvectors\u201d can be added and multiplied by scalars. Matrix multiplication is extra structure. Board reference: 45:00."
+    },
+    {
+      "id": "matrix-subspaces-and-intersection",
+      "start": 2714.22,
+      "title": "Upper triangular and symmetric matrices are subspaces",
+      "deck": "Their intersection consists exactly of diagonal matrices.",
+      "figure": "14-matrix-subspaces.svg",
+      "frame": 14,
+      "frameTime": 2805,
+      "kind": "Blackboard subspaces with entry patterns",
+      "caption": "Inside M, the upper triangular matrices U and symmetric matrices S are subspaces. A matrix that belongs to both must be diagonal, so U \u2229 S = D. Board reference: 46:45."
+    },
+    {
+      "id": "a-basis-of-diagonal-matrices",
+      "start": 2847.63,
+      "title": "Count basis matrices to find the diagonal dimension",
+      "deck": "Three independent diagonal directions give dim D = 3.",
+      "figure": "15-diagonal-basis.svg",
+      "frame": 15,
+      "frameTime": 2915,
+      "kind": "Blackboard basis with coefficient check",
+      "caption": "Strang chooses three diagonal matrices, supported at the three separate diagonal entries. Nonzero scaling of those entries preserves a basis. Board reference: 48:35."
+    }
+  ]
+}

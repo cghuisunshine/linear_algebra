@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 30: Linear transformations and their matrices",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-30-linear-transformations-and-their-matrices/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/30.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/5d25a6a498dc5be09e4e77fe6a2576fc_Ts3o2I8_Mxc.vtt",
+  "captionSha256": "ee21e56feac3ae32733f051da4c8fb6b06dbff821637fc113ed357c47ab14a5a",
+  "cueCount": 729,
+  "chapters": [
+    {
+      "id": "a-linear-map-before-its-matrix",
+      "start": 0,
+      "title": "A transformation sends each input vector to an output vector",
+      "deck": "Projection can be described before coordinates are introduced.",
+      "figure": "01-projection-without-axes.svg",
+      "frame": 1,
+      "frameTime": 230,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Orthogonal projection onto a line through the origin sends every vector to its perpendicular foot on that line. The map is defined geometrically, without choosing coordinate axes Reference: 3:50."
+    },
+    {
+      "id": "the-two-linearity-laws",
+      "start": 237.58,
+      "title": "Linearity preserves sums and scalar multiples",
+      "deck": "The same coefficients appear before and after applying T.",
+      "figure": "02-linearity-laws.svg",
+      "frame": 2,
+      "frameTime": 326,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A map is linear when T(v+w)=T(v)+T(w) and T(cv)=cT(v) for all admissible vectors and scalars. Equivalently T(av+bw)=aT(v)+bT(w) Reference: 5:26."
+    },
+    {
+      "id": "translation-is-affine-not-linear",
+      "start": 331.09,
+      "title": "A nonzero translation fails the linearity tests",
+      "deck": "Adding a fixed vector moves zero away from zero.",
+      "figure": "03-translation-counterexample.svg",
+      "frame": 3,
+      "frameTime": 505,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For fixed v\u2080\u22600, the translation T(v)=v+v\u2080 has T(0)=v\u2080\u22600. Also T(2v)=2v+v\u2080 differs from 2T(v)=2v+2v\u2080 Reference: 8:25."
+    },
+    {
+      "id": "length-preserves-zero-but-is-not-linear",
+      "start": 522.52,
+      "title": "Taking a vector\u2019s length is not a linear transformation",
+      "deck": "Negative scalars expose the failure.",
+      "figure": "04-length-counterexample.svg",
+      "frame": 4,
+      "frameTime": 610,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The map L(v)=\u2016v\u2016 from R\u00b3 to R preserves zero and positive scaling, but L(\u2212v)=\u2016v\u2016 differs from \u2212L(v) for every nonzero v Reference: 10:10."
+    },
+    {
+      "id": "rotation-is-linear",
+      "start": 620.63,
+      "title": "Rotation about the origin is linear",
+      "deck": "Rotating a sum agrees with adding the rotated vectors.",
+      "figure": "05-rotation-and-addition.svg",
+      "frame": 5,
+      "frameTime": 700,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A fixed counterclockwise rotation through 45\u00b0 preserves vector addition and scalar multiplication. In standard coordinates its matrix is (1/\u221a2)[1 \u22121;1 1] Reference: 11:40."
+    },
+    {
+      "id": "rotate-a-whole-house",
+      "start": 724.08,
+      "title": "Apply the map to a whole figure at once",
+      "deck": "Every point of the house represents an input position vector.",
+      "figure": "06-house-rotation.svg",
+      "frame": 6,
+      "frameTime": 805,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Applying the 45\u00b0 rotation to every vertex and edge rotates the whole house about the origin. The particular house coordinates are an editorial illustration of the lecture sketch Reference: 13:25."
+    },
+    {
+      "id": "matrix-multiplication-and-reflection",
+      "start": 816.15,
+      "title": "Every matrix defines a linear transformation",
+      "deck": "The diagonal matrix diag(1,\u22121) reflects the house across the horizontal axis.",
+      "figure": "07-house-reflection.svg",
+      "frame": 7,
+      "frameTime": 1005,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The map T(v)=Av is linear for every real matrix of compatible size. For A=diag(1,\u22121), (x,y) maps to (x,\u2212y), reflecting the whole house across the x-axis Reference: 16:45."
+    },
+    {
+      "id": "matrix-shape-follows-domain-and-codomain",
+      "start": 1014.12,
+      "title": "A map from R\u00b3 to R\u00b2 is represented by a 2\u00d73 matrix",
+      "deck": "Output coordinates count rows; input coordinates count columns.",
+      "figure": "08-domain-and-codomain.svg",
+      "frame": 8,
+      "frameTime": 1220,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "After choosing bases, a linear map T:R\u207f\u2192R\u1d50 has an m-by-n matrix. Thus T:R\u00b3\u2192R\u00b2 requires two rows and three columns Reference: 20:20."
+    },
+    {
+      "id": "basis-images-determine-the-map",
+      "start": 1234.54,
+      "title": "Knowing T on an input basis determines T everywhere",
+      "deck": "Linearity extends the basis data to every linear combination.",
+      "figure": "09-basis-data.svg",
+      "frame": 9,
+      "frameTime": 1539,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If (v\u2081,\u2026,v\u2099) is an input basis and v=c\u2081v\u2081+\u22ef+c\u2099v\u2099, then T(v)=c\u2081T(v\u2081)+\u22ef+c\u2099T(v\u2099). Basis outputs can be assigned arbitrarily and determine one linear map Reference: 25:39."
+    },
+    {
+      "id": "coordinates-come-from-a-basis",
+      "start": 1546.42,
+      "title": "Coordinates are the coefficients in a chosen basis",
+      "deck": "The geometric vector stays fixed when the coordinate column changes.",
+      "figure": "10-same-vector-two-coordinates.svg",
+      "frame": 10,
+      "frameTime": 1745,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The lecture\u2019s vector (3,2,4)\u1d40 has standard coordinates (3,2,4)\u1d40. In the added basis with columns S=[1 1 0;0 1 0;0 0 1], its coordinate column is (1,2,4)\u1d40 Reference: 29:05."
+    },
+    {
+      "id": "two-bases-one-coordinate-matrix",
+      "start": 1751.11,
+      "title": "Choose an input basis and an output basis",
+      "deck": "The matrix turns input coordinates into output coordinates.",
+      "figure": "11-coordinate-commuting-square.svg",
+      "frame": 11,
+      "frameTime": 1945,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Given input basis \ud835\udcb1 and output basis \ud835\udcb2, the matrix A=[T]\ud835\udcb2\u2190\ud835\udcb1 is defined by [T(v)]\ud835\udcb2=A[v]\ud835\udcb1. If B is the standard-coordinate matrix, then A=W\u207b\u00b9BV Reference: 32:25."
+    },
+    {
+      "id": "projection-in-an-eigenvector-basis",
+      "start": 1957.79,
+      "title": "Along the projection line, keep the coefficient; perpendicular to it, discard it",
+      "deck": "The adapted input and output bases are the same.",
+      "figure": "12-projection-in-adapted-basis.svg",
+      "frame": 12,
+      "frameTime": 2285,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Choose unit q\u2081 along the projection line and unit q\u2082 perpendicular to it. Then T(q\u2081)=q\u2081, T(q\u2082)=0, and the coordinate matrix in this basis is diag(1,0) Reference: 38:05."
+    },
+    {
+      "id": "the-same-projection-in-standard-coordinates",
+      "start": 2307.24,
+      "title": "Projection onto the 45\u00b0 line has matrix \u00bd[1 1;1 1]",
+      "deck": "The underlying map has not changed; only its coordinates have.",
+      "figure": "13-standard-projection.svg",
+      "frame": 13,
+      "frameTime": 2440,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For the line span(1,1), P=\u00bd[1 1;1 1]. Both standard basis vectors project to (1/2,1/2)\u1d40. With Q=(1/\u221a2)[1 1;1 \u22121], Q\u1d40PQ=diag(1,0) Reference: 40:40."
+    },
+    {
+      "id": "the-first-column-is-an-output-coordinate-column",
+      "start": 2488.91,
+      "title": "To find column j, transform input basis vector j",
+      "deck": "Then express the result in the output basis.",
+      "figure": "14-column-construction.svg",
+      "frame": 14,
+      "frameTime": 2610,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If T(v\u2c7c)=a\u2081\u2c7cw\u2081+\u22ef+a\u2098\u2c7cw\u2098, the j-th column of A is (a\u2081\u2c7c,\u2026,a\u2098\u2c7c)\u1d40. These are output coordinates, not necessarily standard-coordinate entries Reference: 43:30."
+    },
+    {
+      "id": "why-the-column-rule-works",
+      "start": 2618.92,
+      "title": "Correct action on a basis guarantees correct action everywhere",
+      "deck": "A numerical example checks two different bases.",
+      "figure": "15-column-rule-worked-example.svg",
+      "frame": 15,
+      "frameTime": 2740,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For standard projection matrix P, input basis V=[1 1;1 0], and output basis W=[1 0;1 1], the coordinate matrix is C=[1 1/2;0 0]. The identity PV=WC checks both columns Reference: 45:40."
+    },
+    {
+      "id": "differentiation-is-a-linear-map",
+      "start": 2757.71,
+      "title": "Differentiation maps quadratic polynomials to linear polynomials",
+      "deck": "Vectors can be functions rather than arrows in a plane.",
+      "figure": "16-polynomial-derivative.svg",
+      "frame": 16,
+      "frameTime": 2852,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "D:P\u2082\u2192P\u2081 sends c\u2081+c\u2082x+c\u2083x\u00b2 to c\u2082+2c\u2083x. The input basis (1,x,x\u00b2) has three vectors, and the output basis (1,x) has two Reference: 47:32."
+    },
+    {
+      "id": "the-derivative-matrix-and-composition",
+      "start": 2860.32,
+      "title": "The derivative matrix is [0 1 0;0 0 2]",
+      "deck": "Composition becomes matrix multiplication when the intermediate bases agree.",
+      "figure": "17-derivative-matrix.svg",
+      "frame": 17,
+      "frameTime": 2914,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "In input basis (1,x,x\u00b2) and output basis (1,x), D has matrix [0 1 0;0 0 2]. Its kernel is the constants and its image is all P\u2081; it has no two-sided inverse Reference: 48:34."
+    }
+  ]
+}

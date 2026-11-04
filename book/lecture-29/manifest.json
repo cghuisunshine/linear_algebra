@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 29: Singular value decomposition",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/29.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a0ca026f1d605a1f8ad6d449dcf7321b_TX_vooSnhm8.vtt",
+  "captionSha256": "c7fe0b37cf3d82b53ce8306f4d553fb2f915a5a4beffa7fcab2a63dfa0e6e9e4",
+  "cueCount": 615,
+  "chapters": [
+    {
+      "id": "two-orthogonal-factors-and-one-diagonal",
+      "start": 0,
+      "title": "Every real matrix has an SVD: A=U\u03a3V\u1d40",
+      "deck": "Symmetric positive definite matrices provide the familiar special case.",
+      "figure": "01-svd-and-spectral-theorem.svg",
+      "frame": 1,
+      "frameTime": 150,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The full SVD of real m-by-n A uses orthogonal U and V and rectangular diagonal \u03a3 with nonnegative singular values. For symmetric positive definite A, an eigenbasis gives U=V=Q and \u03a3=\u039b Reference: 2:30."
+    },
+    {
+      "id": "orthogonal-inputs-with-orthogonal-images",
+      "start": 181.88,
+      "title": "Choose orthogonal input directions whose images stay orthogonal",
+      "deck": "An arbitrary orthonormal basis usually loses orthogonality under A.",
+      "figure": "02-circle-to-ellipse.svg",
+      "frame": 2,
+      "frameTime": 305,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The SVD selects special orthonormal input vectors v\u1d62 whose images Av\u1d62 are mutually orthogonal. The computed illustration previews A=[4 4;\u22123 3], which maps a unit circle to an ellipse Reference: 5:05."
+    },
+    {
+      "id": "the-paired-vector-equations",
+      "start": 348.22,
+      "title": "The central relation is Av\u1d62=\u03c3\u1d62u\u1d62",
+      "deck": "Separate the unit direction from its stretching factor.",
+      "figure": "03-paired-vector-equations.svg",
+      "frame": 3,
+      "frameTime": 500,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For i=1,\u2026,r, the orthonormal right and left singular vectors satisfy Av\u1d62=\u03c3\u1d62u\u1d62. Collecting those columns gives AV\u1d63=U\u1d63\u03a3\u1d63 Reference: 8:20."
+    },
+    {
+      "id": "complete-the-nullspace-bases",
+      "start": 567.43,
+      "title": "Complete both bases with the nullspaces",
+      "deck": "The first numerical example is invertible, but the general formula must allow zeros.",
+      "figure": "04-full-svd-dimensions.svg",
+      "frame": 4,
+      "frameTime": 735,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For rank-r A in R\u1d50\u02e3\u207f, V=[V\u1d63 V\u2080] adds an orthonormal basis of N(A), while U=[U\u1d63 U\u2080] adds one of N(A\u1d40). The diagonal \u03a3 is m-by-n Reference: 12:15."
+    },
+    {
+      "id": "from-av-to-the-factorization",
+      "start": 748.26,
+      "title": "AV=U\u03a3 becomes A=U\u03a3V\u1d40",
+      "deck": "Use the inverse of the complete orthogonal input basis.",
+      "figure": "05-change-of-coordinates.svg",
+      "frame": 5,
+      "frameTime": 780,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "With complete square orthogonal bases, AV=U\u03a3 and V\u207b\u00b9=V\u1d40 yield A=U\u03a3V\u1d40. Equivalently U\u1d40AV=\u03a3 Reference: 13:00."
+    },
+    {
+      "id": "ata-removes-the-left-factor",
+      "start": 786.02,
+      "title": "A\u1d40A reveals V and the squares of the singular values",
+      "deck": "The middle orthogonal factors cancel.",
+      "figure": "06-gram-diagonalization.svg",
+      "frame": 6,
+      "frameTime": 950,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "From A=U\u03a3V\u1d40, A\u1d40A=V\u03a3\u1d40\u03a3V\u1d40. Thus the right singular vectors are orthonormal eigenvectors of the symmetric positive semidefinite Gram matrix Reference: 15:50."
+    },
+    {
+      "id": "aat-and-the-pairing-rule",
+      "start": 967.31,
+      "title": "AA\u1d40 reveals U, with each positive pair linked by A",
+      "deck": "Take positive square roots and coordinate the vector choices.",
+      "figure": "07-left-and-right-gram-matrices.svg",
+      "frame": 7,
+      "frameTime": 1008,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "AA\u1d40=U\u03a3\u03a3\u1d40U\u1d40. Positive singular values satisfy A\u1d40Av\u1d62=\u03c3\u1d62\u00b2v\u1d62, AA\u1d40u\u1d62=\u03c3\u1d62\u00b2u\u1d62, Av\u1d62=\u03c3\u1d62u\u1d62, and A\u1d40u\u1d62=\u03c3\u1d62v\u1d62 Reference: 16:48."
+    },
+    {
+      "id": "first-example-right-singular-vectors",
+      "start": 1022.52,
+      "title": "The first Gram matrix has eigenvalues 32 and 18",
+      "deck": "Normalize (1,1) and (1,\u22121).",
+      "figure": "08-first-gram-eigenpairs.svg",
+      "frame": 8,
+      "frameTime": 1180,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For A=[4 4;\u22123 3], A\u1d40A=[25 7;7 25]. The normalized eigenvectors (1,1)\u1d40/\u221a2 and (1,\u22121)\u1d40/\u221a2 have eigenvalues 32 and 18 Reference: 19:40."
+    },
+    {
+      "id": "assemble-v-and-sigma",
+      "start": 1188.5,
+      "title": "The singular values are 4\u221a2 and 3\u221a2",
+      "deck": "Two factors are known; the left factor still needs compatible signs.",
+      "figure": "09-first-v-and-sigma.svg",
+      "frame": 9,
+      "frameTime": 1265,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For the chosen right vectors, V=(1/\u221a2)[1 1;1 \u22121] and \u03a3=diag(\u221a32,\u221a18)=diag(4\u221a2,3\u221a2). Here V happens to equal V\u1d40 Reference: 21:05."
+    },
+    {
+      "id": "first-example-left-gram-matrix",
+      "start": 1285.78,
+      "title": "AA\u1d40 is diagonal, but its eigenvector signs are still free",
+      "deck": "The same squared stretches appear in a different basis.",
+      "figure": "10-first-left-gram.svg",
+      "frame": 10,
+      "frameTime": 1510,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The first example gives AA\u1d40=diag(32,18). Its eigenlines are the coordinate axes, but either sign along each axis is an eigenvector; matching A requires the correct pairing Reference: 25:10."
+    },
+    {
+      "id": "resolve-the-sign-mismatch",
+      "start": 1521.94,
+      "title": "The chosen v\u2082 requires u\u2082=\u2212e\u2082",
+      "deck": "Keep the singular values nonnegative and change the matching vector sign.",
+      "figure": "11-corrected-first-svd.svg",
+      "frame": 11,
+      "frameTime": 1655,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "With v\u2082=(1,\u22121)\u1d40/\u221a2, Av\u2082=(0,\u22123\u221a2)\u1d40, so u\u2082=\u2212e\u2082. The corrected SVD uses U=diag(1,\u22121); equivalently choose v\u2082=(\u22121,1)\u1d40/\u221a2 and U=I Reference: 27:35."
+    },
+    {
+      "id": "rank-one-and-the-four-lines",
+      "start": 1690.91,
+      "title": "The second example has rank one",
+      "deck": "Its row and column spaces are lines, each with a perpendicular nullspace.",
+      "figure": "12-rank-one-subspaces.svg",
+      "frame": 12,
+      "frameTime": 1836,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For B=[4 3;8 6]=(1,2)\u1d40(4,3), the row space is span(4,3), the column space is span(1,2), N(B)=span(3,\u22124), and N(B\u1d40)=span(2,\u22121) Reference: 30:36."
+    },
+    {
+      "id": "normalize-the-rank-one-directions",
+      "start": 1842.26,
+      "title": "Normalize the row and column directions separately",
+      "deck": "The input direction has length 5; the output direction has length \u221a5.",
+      "figure": "13-rank-one-unit-vectors.svg",
+      "frame": 13,
+      "frameTime": 1950,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For the rank-one example, v\u2081=(4/5,3/5)\u1d40 and u\u2081=(1,2)\u1d40/\u221a5. The image Bv\u2081=(5,10)\u1d40 has length 5\u221a5 Reference: 32:30."
+    },
+    {
+      "id": "rank-one-gram-eigenvalues",
+      "start": 1975.04,
+      "title": "The second Gram matrix has eigenvalues 125 and 0",
+      "deck": "Rank one supplies the zero; the trace supplies the positive root.",
+      "figure": "14-rank-one-gram.svg",
+      "frame": 14,
+      "frameTime": 2065,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "B\u1d40B=[80 60;60 45] has rank 1, trace 125, determinant 0, and eigenvalues 125 and 0. Hence the singular values are \u221a125 and 0 Reference: 34:25."
+    },
+    {
+      "id": "complete-and-check-the-rank-one-svd",
+      "start": 2068.78,
+      "title": "Complete U and V, then multiply all three factors",
+      "deck": "The null directions fill out the bases and contribute a zero term.",
+      "figure": "15-complete-rank-one-svd.svg",
+      "frame": 15,
+      "frameTime": 2185,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "B=U\u03a3V\u1d40 with U=(1/\u221a5)[1 2;2 \u22121], \u03a3=diag(5\u221a5,0), and V=[4/5 3/5;3/5 \u22124/5]. Both U and V are orthogonal Reference: 36:25."
+    },
+    {
+      "id": "orthonormal-bases-for-all-four-subspaces",
+      "start": 2226.79,
+      "title": "The singular vectors give bases for all four fundamental subspaces",
+      "deck": "Separate the positive-stretch columns from the remaining columns.",
+      "figure": "16-four-subspace-bases.svg",
+      "frame": 16,
+      "frameTime": 2320,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The first r columns of V span C(A\u1d40), the first r columns of U span C(A), the remaining n\u2212r columns of V span N(A), and the remaining m\u2212r columns of U span N(A\u1d40) Reference: 38:40."
+    },
+    {
+      "id": "diagonal-action-and-rank-one-pieces",
+      "start": 2349.4,
+      "title": "In singular coordinates, each direction acts independently",
+      "deck": "The full matrix is a sum of r matched rank-one pieces.",
+      "figure": "17-independent-stretches.svg",
+      "frame": 17,
+      "frameTime": 2398,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For any input x, Ax=\u03a3\u1d62\u208c\u2081\u02b3 \u03c3\u1d62u\u1d62(v\u1d62\u1d40x), so A=\u03a3\u1d62\u208c\u2081\u02b3 \u03c3\u1d62u\u1d62v\u1d62\u1d40. Orthogonality removes coupling between the singular directions Reference: 39:58."
+    }
+  ]
+}

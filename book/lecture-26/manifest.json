@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 26: Complex matrices; fast fourier transform",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/26.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a17ec61b39b35271bd193e3c5ca75dd3_M0Sa8fLOajA.vtt",
+  "captionSha256": "6230ced0e9e480de51ebe0965e2781561cf772e9ff21f6d98db54a60f9e05024",
+  "cueCount": 745,
+  "chapters": [
+    {
+      "id": "complex-numbers-and-the-fft",
+      "start": 0,
+      "title": "Complex arithmetic leads to a fast factorization of the Fourier matrix",
+      "deck": "The lecture connects a new inner product with a structured matrix multiplication.",
+      "figure": "01-complex-to-fourier.svg",
+      "frame": 1,
+      "frameTime": 205,
+      "kind": "Lecture roadmap",
+      "caption": "The lecture first develops complex lengths, Hermitian matrices, and unitary matrices, then factors the Fourier matrix recursively. The FFT reduces the arithmetic order from n\u00b2 to n log\u2082n for power-of-two sizes. Video reference: 3:25."
+    },
+    {
+      "id": "complex-length-needs-conjugation",
+      "start": 208.94,
+      "title": "Use z\u1d34z to measure the squared length of a complex vector",
+      "deck": "The ordinary transpose can give zero for a nonzero vector.",
+      "figure": "02-complex-length.svg",
+      "frame": 2,
+      "frameTime": 462,
+      "kind": "Blackboard complex length",
+      "caption": "For z=(1,i)\u1d40, z\u1d40z=1+i\u00b2=0, while z\u1d34z=1+(\u2212i)i=2. Its length is \u221a2. In general z\u1d34z=\u03a3\u2c7c|z\u2c7c|\u00b2. Board reference: 7:42."
+    },
+    {
+      "id": "adjoint-and-inner-product",
+      "start": 466.21,
+      "title": "The conjugate transpose combines two operations in one symbol",
+      "deck": "Write A\u1d34=A\u0304\u1d40; the symbol A* used in Lecture 25 means the same thing.",
+      "figure": "03-adjoint-inner-product.svg",
+      "frame": 3,
+      "frameTime": 599,
+      "kind": "Blackboard Hermitian-transpose notation",
+      "caption": "The lecture writes H as a superscript for conjugate transpose. Its complex inner product is y\u1d34x, which can be complex; the self-product z\u1d34z is real and nonnegative. Board reference: 9:59."
+    },
+    {
+      "id": "hermitian-matrices",
+      "start": 600.56,
+      "title": "Hermitian matrices satisfy A\u1d34=A",
+      "deck": "Their diagonal entries are real; opposite off-diagonal entries are conjugates.",
+      "figure": "04-hermitian-example.svg",
+      "frame": 4,
+      "frameTime": 735,
+      "kind": "Blackboard complex version of symmetry",
+      "caption": "The lecture example has diagonal entries 2 and 5 and off-diagonal entries 3+i and 3\u2212i. It equals its conjugate transpose. Board reference: 12:15."
+    },
+    {
+      "id": "unitary-matrices",
+      "start": 748.18,
+      "title": "Orthonormal complex columns form a unitary matrix",
+      "deck": "For a square Q, the inverse is its conjugate transpose.",
+      "figure": "05-unitary-dictionary.svg",
+      "frame": 5,
+      "frameTime": 984,
+      "kind": "Blackboard real-to-complex dictionary",
+      "caption": "The column identities q\u1d62\u1d34q\u2c7c=\u03b4\u1d62\u2c7c assemble into Q\u1d34Q=I. A square complex matrix with this property is unitary, the complex counterpart of a real orthogonal matrix. Board reference: 16:24."
+    },
+    {
+      "id": "the-fourier-matrix",
+      "start": 988.52,
+      "title": "The Fourier matrix has entries w\u207d\u02b2\u1d4f\u207e with indices starting at zero",
+      "deck": "One primitive root of unity generates every entry.",
+      "figure": "06-fourier-entries.svg",
+      "frame": 6,
+      "frameTime": 1253,
+      "kind": "Blackboard general Fourier matrix",
+      "caption": "For rows and columns j,k=0,\u2026,n\u22121, (F\u2099)\u2c7c\u2096=w\u2099\u02b2\u1d4f with w\u2099=e^(2\u03c0i/n). The first row and column are all ones; the last entry is w\u2099^((n\u22121)\u00b2). Board reference: 20:53."
+    },
+    {
+      "id": "roots-on-the-unit-circle",
+      "start": 1256.6,
+      "title": "Powers of w\u2099 step around the unit circle",
+      "deck": "Multiplication adds angles, and w\u2099\u207f returns to one.",
+      "figure": "07-roots-of-unity.svg",
+      "frame": 7,
+      "frameTime": 1450,
+      "kind": "Blackboard sixth roots of one",
+      "caption": "For n=6, w=e^(2\u03c0i/6) is a 60\u00b0 step. Its powers 1,w,\u2026,w\u2075 are the six sixth roots of one, and w\u2076=1. Board reference: 24:10."
+    },
+    {
+      "id": "the-four-point-matrix",
+      "start": 1454.56,
+      "title": "For n=4, w=i and the Fourier matrix is explicit",
+      "deck": "Reduce exponents modulo four to fill the sixteen entries.",
+      "figure": "08-fourier-four.svg",
+      "frame": 8,
+      "frameTime": 1696,
+      "kind": "Blackboard four-point Fourier matrix",
+      "caption": "With w\u2084=i, the powers repeat 1,i,\u22121,\u2212i. The matrix F\u2084 has rows (1,1,1,1), (1,i,\u22121,\u2212i), (1,\u22121,1,\u22121), and (1,\u2212i,\u22121,i). Board reference: 28:16."
+    },
+    {
+      "id": "fourier-column-orthogonality",
+      "start": 1699.74,
+      "title": "Conjugating one column makes the Fourier cross-products vanish",
+      "deck": "The lecture\u2019s apparent sum of four becomes zero with the correct inner product.",
+      "figure": "09-column-orthogonality.svg",
+      "frame": 9,
+      "frameTime": 1848,
+      "kind": "Blackboard conjugation in the column test",
+      "caption": "For zero-based columns f\u2081=(1,i,\u22121,\u2212i)\u1d40 and f\u2083=(1,\u2212i,\u22121,i)\u1d40, f\u2081\u1d40f\u2083=4 but f\u2081\u1d34f\u2083=0. Board reference: 30:48."
+    },
+    {
+      "id": "normalization-and-inverse",
+      "start": 1851.78,
+      "title": "Divide F\u2099 by \u221an to obtain a unitary matrix",
+      "deck": "Keep the raw transform and its unitary normalization distinct.",
+      "figure": "10-normalization-and-inverse.svg",
+      "frame": 10,
+      "frameTime": 1953,
+      "kind": "Blackboard normalization and inverse clarified",
+      "caption": "Each Fourier column has squared length n. Therefore F\u2099\u1d34F\u2099=nI, U\u2099=F\u2099/\u221an is unitary, and F\u2099\u207b\u00b9=F\u2099\u1d34/n. For n=4, U\u2084=F\u2084/2. Board reference: 32:33."
+    },
+    {
+      "id": "connecting-half-size-transforms",
+      "start": 1956.67,
+      "title": "The square of w\u2082\u2098 is w\u2098",
+      "deck": "An even-indexed power in a large transform is a power in a half-size transform.",
+      "figure": "11-half-size-roots.svg",
+      "frame": 11,
+      "frameTime": 2084,
+      "kind": "Blackboard connection between 64 and 32",
+      "caption": "For n=2m, w\u2099\u00b2=e^(2\u03c0i/m)=w\u2098. In particular w\u2086\u2084\u00b2=w\u2083\u2082. This root identity connects the entries of F\u2086\u2084 with two copies of F\u2083\u2082. Board reference: 34:44."
+    },
+    {
+      "id": "the-sparse-fourier-factorization",
+      "start": 2086.44,
+      "title": "Factor F\u2082\u2098 into a permutation, two smaller transforms, and a sparse combination",
+      "deck": "Read the factors from right to left in the order they act on a vector.",
+      "figure": "12-sparse-factorization.svg",
+      "frame": 12,
+      "frameTime": 2205,
+      "kind": "Blackboard factorization with dimensions supplied",
+      "caption": "F\u2082\u2098=[I D; I \u2212D] diag(F\u2098,F\u2098) P, where P puts even input indices before odd indices and D=diag(1,w\u2082\u2098,\u2026,w\u2082\u2098^(m\u22121)). All three factors are 2m by 2m. Board reference: 36:45."
+    },
+    {
+      "id": "separate-even-and-odd-inputs",
+      "start": 2207.57,
+      "title": "The permutation collects x\u2080,x\u2082,\u2026 before x\u2081,x\u2083,\u2026",
+      "deck": "Zero-based even and odd labels determine the two transform inputs.",
+      "figure": "13-even-odd-permutation.svg",
+      "frame": 13,
+      "frameTime": 2293,
+      "kind": "Blackboard input permutation",
+      "caption": "P(x\u2080,x\u2081,\u2026,x\u2099\u208b\u2081)\u1d40=(x\u2080,x\u2082,\u2026,x\u2099\u208b\u2082,x\u2081,x\u2083,\u2026,x\u2099\u208b\u2081)\u1d40. For n=8 the index order is 0,2,4,6,1,3,5,7. Board reference: 38:13."
+    },
+    {
+      "id": "twiddle-factors-and-the-butterfly",
+      "start": 2297.42,
+      "title": "A diagonal twiddle matrix combines the two half transforms",
+      "deck": "The same product is added in one output and subtracted in the paired output.",
+      "figure": "14-twiddle-butterfly.svg",
+      "frame": 14,
+      "frameTime": 2388,
+      "kind": "Blackboard diagonal factor with worked transform added",
+      "caption": "Let E=F\u2098x_even and O=F\u2098x_odd. Then y\u2c7c=E\u2c7c+w\u2099\u02b2O\u2c7c and y\u2c7c\u208a\u2098=E\u2c7c\u2212w\u2099\u02b2O\u2c7c for 0\u2264j<m. Each product w\u2099\u02b2O\u2c7c is reused. Board reference: 39:48."
+    },
+    {
+      "id": "repeat-the-split-recursively",
+      "start": 2390.58,
+      "title": "Split each half transform again until size one",
+      "deck": "Each stage repeats the same even/odd split and combination.",
+      "figure": "15-recursion-and-bit-reversal.svg",
+      "frame": 15,
+      "frameTime": 2534,
+      "kind": "Blackboard recursive factorization",
+      "caption": "F\u2086\u2084 splits into two F\u2083\u2082 transforms, then four F\u2081\u2086 transforms, and continues to size one. Recursive input separation leads to bit-reversed leaf order for power-of-two sizes. Board reference: 42:14."
+    },
+    {
+      "id": "why-the-count-is-n-log-n",
+      "start": 2535.68,
+      "title": "There are log\u2082n stages, each with n/2 twiddle products",
+      "deck": "The multiplication count follows a recurrence; additions have their own count.",
+      "figure": "16-operation-count.svg",
+      "frame": 16,
+      "frameTime": 2718,
+      "kind": "Blackboard multiplication count with arithmetic model specified",
+      "caption": "For n=2\u1d56, M(n)=2M(n/2)+n/2 with M(1)=0 gives M(n)=(n/2)log\u2082n. This counts nominal complex twiddle multiplications. The two output combinations also require n additions/subtractions per stage. Board reference: 45:18."
+    },
+    {
+      "id": "a-thousand-point-transform",
+      "start": 2719.1,
+      "title": "For n=1024, the nominal product count falls from 1,048,576 to 5,120",
+      "deck": "The savings come from the structured factors of this particular matrix.",
+      "figure": "17-fft-savings.svg",
+      "frame": 17,
+      "frameTime": 2825,
+      "kind": "Blackboard final count and synthesis",
+      "caption": "At n=2\u00b9\u2070=1024, the dense n\u00b2 product count is 1,048,576, while (n/2)log\u2082n is 5,120, a ratio of 204.8. The lecture describes an approximately 200-fold arithmetic reduction. Board reference: 47:05."
+    }
+  ]
+}

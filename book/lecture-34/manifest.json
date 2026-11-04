@@ -1,0 +1,219 @@
+{
+  "title": "Lecture 34: Final course review",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-34-final-course-review/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/34.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/c62f9f48bd4d526dabbd814f82dfae52_RWvi4Vx4CDc.vtt",
+  "captionSha256": "a7a248dfea7554c061686b53fc2a11f8bcc83364913d8fd4472e94b500934d2a",
+  "cueCount": 667,
+  "chapters": [
+    {
+      "id": "infer-rank-from-solvability",
+      "start": 0,
+      "title": "Read rank and nullspace information from two equations",
+      "deck": "One inconsistent system and one unique solution determine the possible shapes of A.",
+      "figure": "01-rank-from-solutions.svg",
+      "frame": 1,
+      "frameTime": 285,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For a 3\u00d7n matrix, Ax=e\u2081 has no solution and Ax=e\u2082 has exactly one. Therefore m=3, r=n<3, and e\u2082\u22600 gives 1\u2264n=r\u22642 Reference: 4:45."
+    },
+    {
+      "id": "construct-both-rank-examples",
+      "start": 301.83,
+      "title": "Build examples by choosing the column space",
+      "deck": "Include e\u2082, exclude e\u2081, and keep the columns independent.",
+      "figure": "02-column-space-examples.svg",
+      "frame": 2,
+      "frameTime": 401,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Both A\u2081=[0;1;0] and A\u2082=[0 0;1 0;0 1] satisfy the hypotheses. Their column spaces are the e\u2082 line and the e\u2082,e\u2083 plane Reference: 6:41."
+    },
+    {
+      "id": "the-column-gram-matrix",
+      "start": 435.34,
+      "title": "Independent columns make A\u1d40A positive definite",
+      "deck": "The nullspace identity answers the invertibility question without multiplying.",
+      "figure": "03-column-gram.svg",
+      "frame": 3,
+      "frameTime": 645,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "N(A\u1d40A)=N(A), since x\u1d40A\u1d40Ax=\u2016Ax\u2016\u00b2. Here r=n, so A\u1d40A is invertible; for the two-column example it is I\u2082 Reference: 10:45."
+    },
+    {
+      "id": "the-row-gram-matrix",
+      "start": 651.08,
+      "title": "AA\u1d40 is positive semidefinite but singular here",
+      "deck": "Its size is three, while its rank is only n<3.",
+      "figure": "04-row-gram.svg",
+      "frame": 4,
+      "frameTime": 767,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "AA\u1d40 has rank r=n<3 and is positive semidefinite, not positive definite. For A\u2082, A\u2082A\u2082\u1d40=diag(0,1,1), the projector onto the e\u2082,e\u2083 plane Reference: 12:47."
+    },
+    {
+      "id": "determinants-and-rectangular-products",
+      "start": 773.55,
+      "title": "The determinants of A\u1d40A and AA\u1d40 need not agree",
+      "deck": "Determinant multiplicativity cannot be split across rectangular factors.",
+      "figure": "05-determinant-trap.svg",
+      "frame": 5,
+      "frameTime": 849,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Here det(A\u1d40A)>0 but det(AA\u1d40)=0. For A\u2082 they are 1 and 0. The rule det(BC)=det B det C requires square factors of the same size Reference: 14:09."
+    },
+    {
+      "id": "transpose-system-and-free-variables",
+      "start": 865.47,
+      "title": "A\u1d40y=c has infinitely many solutions for every c",
+      "deck": "Transposing exchanges the roles of full column rank and full row rank.",
+      "figure": "06-transpose-solutions.svg",
+      "frame": 6,
+      "frameTime": 1078,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A\u1d40 is n\u00d73 with full row rank n, so every c\u2208R\u207f is reached. Its nullspace has dimension 3\u2212n>0; the general solution is y=A(A\u1d40A)\u207b\u00b9c+z with z\u2208N(A\u1d40) Reference: 17:58."
+    },
+    {
+      "id": "multiplication-as-column-combination",
+      "start": 1093.63,
+      "title": "Read a solution directly from the column coefficients",
+      "deck": "For A=[v\u2081 v\u2082 v\u2083], multiplying by x combines its columns.",
+      "figure": "07-column-combination.svg",
+      "frame": 7,
+      "frameTime": 1162,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A(1,\u22121,1)\u1d40=v\u2081\u2212v\u2082+v\u2083. This supplies a solution without elimination; uniqueness requires an additional independent-column hypothesis Reference: 19:22."
+    },
+    {
+      "id": "a-column-relation-destroys-uniqueness",
+      "start": 1163.55,
+      "title": "A nontrivial column relation gives a null vector",
+      "deck": "Once one solution exists, an entire nullspace translate exists.",
+      "figure": "08-nullspace-family.svg",
+      "frame": 8,
+      "frameTime": 1276,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If v\u2081\u2212v\u2082+v\u2083=0, then z=(1,\u22121,1)\u1d40 is a nonzero null vector. Every consistent Ax=b has the distinct solutions x\u209a+tz Reference: 21:16."
+    },
+    {
+      "id": "orthonormal-columns-and-nearest-point",
+      "start": 1293.62,
+      "title": "The closest combination of v\u2081,v\u2082 to v\u2083 is zero",
+      "deck": "This independent part of the question assumes the three vectors are orthonormal.",
+      "figure": "09-perpendicular-projection.svg",
+      "frame": 9,
+      "frameTime": 1409,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If v\u2081,v\u2082,v\u2083 are orthonormal, then \u2016v\u2083\u2212av\u2081\u2212bv\u2082\u2016\u00b2=1+a\u00b2+b\u00b2, minimized uniquely at a=b=0. The projection onto span{v\u2081,v\u2082} is zero Reference: 23:29."
+    },
+    {
+      "id": "markov-eigenvalues-from-structure",
+      "start": 1425.11,
+      "title": "Find the Markov eigenvalues from dependence, column sums, and trace",
+      "deck": "Three structural observations replace a cubic determinant.",
+      "figure": "10-markov-eigenvalues.svg",
+      "frame": 10,
+      "frameTime": 1540,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The column-stochastic matrix A=[.2 .4 .3;.4 .2 .3;.4 .4 .4] has c\u2081+c\u2082=2c\u2083, column sums 1, and trace .8. Its eigenvalues are 0, 1, and \u2212.2 Reference: 25:40."
+    },
+    {
+      "id": "powers-and-decaying-modes",
+      "start": 1546.27,
+      "title": "Only the eigenvalue-one component survives",
+      "deck": "Distinct eigenvalues give an eigenbasis and an explicit power formula.",
+      "figure": "11-markov-modes.svg",
+      "frame": 11,
+      "frameTime": 1708,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For u\u2080=(0,10,0)\u1d40, an added complete decomposition is u\u2080=2(1,1,\u22122)\u1d40+(3,3,4)\u1d40\u22125(1,\u22121,0)\u1d40. For k\u22651, u\u2096=(3,3,4)\u1d40\u22125(\u22121/5)\u1d4f(1,\u22121,0)\u1d40 Reference: 28:28."
+    },
+    {
+      "id": "steady-state-and-conserved-total",
+      "start": 1725.24,
+      "title": "Solve the steady-state equation, then use the conserved total",
+      "deck": "The right eigenvector gives the proportions; the initial population fixes the scale.",
+      "figure": "12-markov-steady-state.svg",
+      "frame": 12,
+      "frameTime": 1900,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Solving (A\u2212I)x=0 gives span{(3,3,4)\u1d40}. Column sums preserve the total 10, so the limiting population is (3,3,4)\u1d40 and the stationary probability vector is (.3,.3,.4)\u1d40 Reference: 31:40."
+    },
+    {
+      "id": "projection-onto-a-line",
+      "start": 1919.09,
+      "title": "Project onto the line through (4,\u22123)",
+      "deck": "An outer product turns the line direction into a two-by-two matrix.",
+      "figure": "13-line-projector.svg",
+      "frame": 13,
+      "frameTime": 2007,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For a=(4,\u22123)\u1d40, P=aa\u1d40/(a\u1d40a)=(1/25)[16 \u221212;\u221212 9]. It keeps a and kills the perpendicular vector (3,4)\u1d40 Reference: 33:27."
+    },
+    {
+      "id": "reconstruct-a-matrix-from-eigenpairs",
+      "start": 2012.37,
+      "title": "Given the eigenpairs, reconstruct A=S\u039bS\u207b\u00b9",
+      "deck": "The order of the columns of S must match the diagonal of \u039b.",
+      "figure": "14-matrix-from-eigenpairs.svg",
+      "frame": 14,
+      "frameTime": 2099,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "With eigenvalue 0 for (1,2)\u1d40 and eigenvalue 3 for (2,1)\u1d40, S=[1 2;2 1], \u039b=diag(0,3), and A=[4 \u22122;2 \u22121] Reference: 34:59."
+    },
+    {
+      "id": "which-matrices-are-gram-matrices",
+      "start": 2103.2,
+      "title": "A real B\u1d40B must be symmetric and positive semidefinite",
+      "deck": "A nonsymmetric example immediately answers the requested counterexample.",
+      "figure": "15-gram-obstruction.svg",
+      "frame": 15,
+      "frameTime": 2155,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The nonsymmetric matrix [0 1;0 0] cannot be B\u1d40B for real B. Symmetry and positive semidefiniteness are both necessary, and together they are sufficient Reference: 35:55."
+    },
+    {
+      "id": "orthogonal-eigenvectors-over-the-complex-numbers",
+      "start": 2159.16,
+      "title": "A nonsymmetric rotation has orthogonal complex eigenvectors",
+      "deck": "For complex vectors, orthogonality uses conjugate transpose.",
+      "figure": "16-complex-eigenvectors.svg",
+      "frame": 16,
+      "frameTime": 2249,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "J=[0 \u22121;1 0] is real, skew-symmetric, and orthogonal. It has eigenvectors z\u208a=(1,\u2212i)\u1d40 and z\u208b=(1,i)\u1d40 for eigenvalues i and \u2212i; z\u208a\u1d34z\u208b=0 Reference: 37:29."
+    },
+    {
+      "id": "least-squares-coefficients-and-normal-equations",
+      "start": 2256.27,
+      "title": "Recover the line fit from the given least-squares answer",
+      "deck": "The columns 1 and t encode an intercept and slope.",
+      "figure": "17-least-squares-system.svg",
+      "frame": 17,
+      "frameTime": 2349,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For A=[1 0;1 1;1 2] and b=(3,4,1)\u1d40, the normal equations [3 3;3 5](\u0109,d\u0302)\u1d40=(8,6)\u1d40 give \u0109=11/3 and d\u0302=\u22121 Reference: 39:09."
+    },
+    {
+      "id": "fitted-vector-residual-and-line",
+      "start": 2354.24,
+      "title": "The projected vector contains the three fitted heights",
+      "deck": "Coefficients, projection, and residual live in different spaces.",
+      "figure": "18-line-fit.svg",
+      "frame": 18,
+      "frameTime": 2484,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The line is y=11/3\u2212t. Its fitted heights are p=(11/3,8/3,5/3)\u1d40, and e=b\u2212p=(\u22122/3,4/3,\u22122/3)\u1d40 is perpendicular to both columns. The minimum squared error is 8/3 Reference: 41:24."
+    },
+    {
+      "id": "zero-fit-and-the-left-nullspace",
+      "start": 2489.93,
+      "title": "A nonzero data vector can have the zero least-squares fit",
+      "deck": "The course closes where the four subspaces meet projection.",
+      "figure": "19-zero-fit.svg",
+      "frame": 19,
+      "frameTime": 2558,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Every nonzero b\u0303=t(1,\u22122,1)\u1d40 is perpendicular to both columns of the line-fit matrix. It gives x\u0302=0 and p=0. The previous residual equals \u2212(2/3)(1,\u22122,1)\u1d40 Reference: 42:38."
+    }
+  ]
+}

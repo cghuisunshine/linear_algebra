@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 33: Left and right inverses; pseudoinverse",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/33.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/533728ff426056c7b9852c5111c7d497_Go2aLo7ZOlU.vtt",
+  "captionSha256": "5c7b8461e753abb15b771d23793f6a1f855af2f53e2b263b7f51294c6b80bb8b",
+  "cueCount": 654,
+  "chapters": [
+    {
+      "id": "four-rank-cases-and-two-sided-inverses",
+      "start": 0,
+      "title": "A two-sided inverse requires r=m=n",
+      "deck": "The four subspaces explain what an inverse can and cannot recover.",
+      "figure": "01-rank-cases.svg",
+      "frame": 1,
+      "frameTime": 228,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For A of size m\u00d7n and rank r, a two-sided inverse exists exactly when r=m=n. Left inverses require r=n, right inverses require r=m, and every matrix has a Moore\u2013Penrose pseudoinverse Reference: 3:48."
+    },
+    {
+      "id": "full-column-rank-and-uniqueness",
+      "start": 235.86,
+      "title": "Full column rank means an exact solution, if it exists, is unique",
+      "deck": "There is no nonzero input null direction to add to a solution.",
+      "figure": "02-full-column-rank.svg",
+      "frame": 2,
+      "frameTime": 480,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If rank A=n, then N(A)={0}, C(A\u1d40)=R\u207f, and Ax=b has at most one solution. A tall full-column-rank matrix may fail to reach b outside its column space Reference: 8:00."
+    },
+    {
+      "id": "the-canonical-left-inverse",
+      "start": 483.38,
+      "title": "The standard left inverse is L=(A\u1d40A)\u207b\u00b9A\u1d40",
+      "deck": "Full column rank makes the Gram matrix invertible.",
+      "figure": "03-left-inverse-example.svg",
+      "frame": 3,
+      "frameTime": 618,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For full column rank, LA=I\u2099. The added example T=[1 0;0 1;1 1] has L=\u2153[2 \u22121 1;\u22121 2 1], and direct multiplication gives LT=I\u2082 Reference: 10:18."
+    },
+    {
+      "id": "why-a-strictly-rectangular-matrix-has-no-two-sided-inverse",
+      "start": 630.53,
+      "title": "Reversing the multiplication cannot produce both identities",
+      "deck": "Rank prevents a strict rectangle from being invertible in both directions.",
+      "figure": "04-rectangular-obstruction.svg",
+      "frame": 4,
+      "frameTime": 720,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For full column rank with m>n, LA=I\u2099 but rank(AL)\u2264n&lt;m, so AL\u2260I\u2098. More generally a two-sided inverse would require both n\u2264m and m\u2264n Reference: 12:00."
+    },
+    {
+      "id": "full-row-rank-and-many-solutions",
+      "start": 729.38,
+      "title": "Full row rank means every right-hand side is reachable",
+      "deck": "For a strict wide matrix, there are n\u2212m free variables.",
+      "figure": "05-full-row-rank.svg",
+      "frame": 5,
+      "frameTime": 872,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If rank A=m, then C(A)=R\u1d50 and N(A\u1d40)={0}. For m<n, every Ax=b has infinitely many solutions forming a translate of the (n\u2212m)-dimensional nullspace Reference: 14:32."
+    },
+    {
+      "id": "the-canonical-right-inverse",
+      "start": 878.24,
+      "title": "The standard right inverse is R=A\u1d40(AA\u1d40)\u207b\u00b9",
+      "deck": "The transpose case reverses the order of the factors.",
+      "figure": "06-right-inverse-example.svg",
+      "frame": 6,
+      "frameTime": 972,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For full row rank, AR=I\u2098. The added wide example W=[1 0 1;0 1 1] has R=\u2153[2 \u22121;\u22121 2;1 1], and WR=I\u2082 Reference: 16:12."
+    },
+    {
+      "id": "the-four-subspace-dimensions",
+      "start": 980.96,
+      "title": "The two nullspaces identify which inverse conditions fail",
+      "deck": "Rank r controls both useful subspaces and both missing parts.",
+      "figure": "07-four-subspace-dimensions.svg",
+      "frame": 7,
+      "frameTime": 1048,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For any real m\u00d7n matrix of rank r, row and column spaces have dimension r; N(A) has dimension n\u2212r and N(A\u1d40) has dimension m\u2212r Reference: 17:28."
+    },
+    {
+      "id": "reverse-the-left-inverse-to-get-a-projector",
+      "start": 1058.94,
+      "title": "AL projects onto the column space",
+      "deck": "The canonical left inverse gives the familiar least-squares projector.",
+      "figure": "08-column-space-projector.svg",
+      "frame": 8,
+      "frameTime": 1130,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "With L=(A\u1d40A)\u207b\u00b9A\u1d40, Pcol=AL=A(A\u1d40A)\u207b\u00b9A\u1d40 is the orthogonal projector onto C(A). For the tall example, Pcol=\u2153[2 \u22121 1;\u22121 2 1;1 1 2] Reference: 18:50."
+    },
+    {
+      "id": "reverse-the-right-inverse-to-get-a-projector",
+      "start": 1174.19,
+      "title": "RA projects onto the row space",
+      "deck": "The analogous identity acts on the input space.",
+      "figure": "09-row-space-projector.svg",
+      "frame": 9,
+      "frameTime": 1238,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For the canonical right inverse R=A\u1d40(AA\u1d40)\u207b\u00b9, Prow=RA is the orthogonal projector onto C(A\u1d40). In the wide example it is the same numerical 3\u00d73 matrix as the tall example\u2019s column projector Reference: 20:38."
+    },
+    {
+      "id": "the-useful-restriction-is-invertible",
+      "start": 1338.16,
+      "title": "A is a bijection from its row space onto its column space",
+      "deck": "Discard the input null component before asking for an inverse.",
+      "figure": "10-restricted-bijection.svg",
+      "frame": 10,
+      "frameTime": 1502,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For any rank-r A, the restriction A:C(A\u1d40)\u2192C(A) is a bijection between r-dimensional spaces. The input nullspace component is annihilated and does not affect the output Reference: 25:02."
+    },
+    {
+      "id": "extend-the-restricted-inverse-by-zero",
+      "start": 1509.34,
+      "title": "A\u207a reverses the column-space part and kills the left-nullspace part",
+      "deck": "This defines a linear map from all of R\u1d50 back to R\u207f.",
+      "figure": "11-pseudoinverse-action.svg",
+      "frame": 11,
+      "frameTime": 1655,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The Moore\u2013Penrose pseudoinverse A\u207a maps each b in C(A) to its unique preimage in C(A\u1d40), and maps every b in N(A\u1d40) to zero Reference: 27:35."
+    },
+    {
+      "id": "the-row-space-injectivity-proof",
+      "start": 1664.96,
+      "title": "A difference in both the row space and nullspace must be zero",
+      "deck": "Orthogonal complements intersect only at the origin.",
+      "figure": "12-injectivity-proof.svg",
+      "frame": 12,
+      "frameTime": 1845,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If x,y\u2208C(A\u1d40) and Ax=Ay, then x\u2212y lies in both C(A\u1d40) and N(A). Since those are orthogonal complements, x\u2212y=0 and x=y Reference: 30:45."
+    },
+    {
+      "id": "minimum-norm-least-squares",
+      "start": 1862.07,
+      "title": "A\u207ab is the unique least-squares solution of minimum length",
+      "deck": "Rank deficiency removes uniqueness, not the existence of least-squares minimizers.",
+      "figure": "13-minimum-norm-example.svg",
+      "frame": 13,
+      "frameTime": 1955,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For A=[1 1 0;2 2 0;0 0 0], A\u207a=\u2152[1 2 0;1 2 0;0 0 0]. With b=(3,1,4)\u1d40, x\u207a=(1/2,1/2,0)\u1d40 and Ax\u207a=(1,2,0)\u1d40, the projection of b onto C(A) Reference: 32:35."
+    },
+    {
+      "id": "the-svd-isolates-the-invertible-part",
+      "start": 1966.34,
+      "title": "The SVD puts the useful directions in a diagonal block",
+      "deck": "Only the r positive singular values need to be reversed.",
+      "figure": "14-rectangular-sigma.svg",
+      "frame": 14,
+      "frameTime": 2065,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The full SVD A=U\u03a3V\u1d40 has U of size m\u00d7m, V of size n\u00d7n, and \u03a3 of size m\u00d7n. Its r positive diagonal entries correspond to the row-to-column-space bijection Reference: 34:25."
+    },
+    {
+      "id": "reciprocate-positive-singular-values",
+      "start": 2071.7,
+      "title": "\u03a3\u207a reverses the shape and reciprocates the positive diagonal entries",
+      "deck": "Leave the zero directions at zero.",
+      "figure": "15-sigma-pseudoinverse.svg",
+      "frame": 15,
+      "frameTime": 2180,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If \u03a3 is m\u00d7n with r positive singular values, \u03a3\u207a is n\u00d7m with entries 1/\u03c3\u2081,\u2026,1/\u03c3\u1d63 in the corresponding diagonal positions and zero elsewhere Reference: 36:20."
+    },
+    {
+      "id": "the-two-products-are-orthogonal-projectors",
+      "start": 2185.78,
+      "title": "AA\u207a and A\u207aA project onto different spaces",
+      "deck": "The product on outputs is m\u00d7m; the product on inputs is n\u00d7n.",
+      "figure": "16-two-pseudoinverse-projectors.svg",
+      "frame": 16,
+      "frameTime": 2247,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "AA\u207a=U\u1d63U\u1d63\u1d40 is the m\u00d7m orthogonal projector onto C(A). A\u207aA=V\u1d63V\u1d63\u1d40 is the n\u00d7n orthogonal projector onto C(A\u1d40) Reference: 37:27."
+    },
+    {
+      "id": "assemble-the-moore-penrose-pseudoinverse",
+      "start": 2277.8,
+      "title": "The full formula is A\u207a=V\u03a3\u207aU\u1d40",
+      "deck": "Transpose the orthogonal factors, reverse their order, and use the diagonal pseudoinverse.",
+      "figure": "17-full-pseudoinverse.svg",
+      "frame": 17,
+      "frameTime": 2318,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For any real A=U\u03a3V\u1d40, its Moore\u2013Penrose pseudoinverse is A\u207a=V\u03a3\u207aU\u1d40. It equals the ordinary inverse in the square full-rank case and the canonical left or right inverse in the respective full-rank rectangular cases Reference: 38:38."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "title": "Lecture 9: Independence, basis, and dimension",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-9-independence-basis-and-dimension/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/09.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/27daf302ed1a5b7db2a3adde066ac72c_yjBerM5jWsc.vtt",
+  "captionSha256": "5240e8fb54055ffbc184abfcf5b6f69579ad124513c5f7c7e60db4a70c1217de",
+  "cueCount": 801,
+  "chapters": [
+    {
+      "id": "more-columns-than-rows",
+      "start": 0,
+      "title": "More unknowns than equations force a nonzero nullspace",
+      "deck": "A wide homogeneous system always has a free variable.",
+      "figure": "01-wide-system.svg",
+      "frame": 1,
+      "frameTime": 245,
+      "kind": "Blackboard fact with pivot count",
+      "caption": "For an m \u00d7 n matrix with n > m, at most m columns can have pivots. At least n \u2212 m variables are free, so Ax = 0 has a nonzero solution. Board reference: 4:05."
+    },
+    {
+      "id": "independence-definition",
+      "start": 266.35,
+      "title": "Independence means only the zero combination gives zero",
+      "deck": "The coefficients must all vanish, not merely their sum.",
+      "figure": "02-independence.svg",
+      "frame": 2,
+      "frameTime": 410,
+      "kind": "Blackboard definition",
+      "caption": "The definition tests whether c\u2081v\u2081 + \u00b7\u00b7\u00b7 + c\u2099v\u2099 = 0 forces every c\u1d62 to be zero. A nonzero coefficient vector producing zero proves dependence. Board reference: 6:50."
+    },
+    {
+      "id": "easy-dependent-lists",
+      "start": 425.51,
+      "title": "Multiples and the zero vector give immediate dependence",
+      "deck": "One nontrivial zero combination is enough to settle the question.",
+      "figure": "03-dependent-examples.svg",
+      "frame": 3,
+      "frameTime": 590,
+      "kind": "Blackboard examples",
+      "caption": "The lecture tests v\u2082 = 2v\u2081, then v\u2081 = (2, 1) with v\u2082 = (0, 0). Both lists have explicit nontrivial zero combinations. Board reference: 9:50."
+    },
+    {
+      "id": "three-vectors-in-a-plane",
+      "start": 600.23,
+      "title": "Three vectors in the plane must be dependent",
+      "deck": "Put the vectors into a two-by-three matrix and apply the opening fact.",
+      "figure": "04-three-plane-vectors.svg",
+      "frame": 4,
+      "frameTime": 750,
+      "kind": "Blackboard sketch with exact relation",
+      "caption": "Strang assigns approximate coordinates v\u2081 = (2, 1), v\u2082 = (1, 2), and v\u2083 = (5/2, \u22121) to his sketch. The displayed relation is an exact check for those entries. Board reference: 12:30."
+    },
+    {
+      "id": "matrix-test-for-independence",
+      "start": 799.85,
+      "title": "Test column independence through the nullspace",
+      "deck": "Independent columns mean every column is a pivot column.",
+      "figure": "05-matrix-test.svg",
+      "frame": 5,
+      "frameTime": 1020,
+      "kind": "Blackboard equivalences",
+      "caption": "For A = [v\u2081 \u00b7\u00b7\u00b7 v\u2099], column independence is equivalent to N(A) = {0}, rank(A) = n, and no free variables. Board reference: 17:00."
+    },
+    {
+      "id": "spanning-a-space",
+      "start": 1086.41,
+      "title": "The span contains all linear combinations",
+      "deck": "A spanning list reaches every vector in the specified space.",
+      "figure": "06-span.svg",
+      "frame": 6,
+      "frameTime": 1265,
+      "kind": "Blackboard definition with geometry",
+      "caption": "The span of a list is its complete set of linear combinations, the smallest subspace containing the list. Matrix columns always span their column space. Board reference: 21:05."
+    },
+    {
+      "id": "basis-and-standard-example",
+      "start": 1312.45,
+      "title": "A basis is independent and spans the space",
+      "deck": "The coordinate vectors give the standard basis for R\u00b3.",
+      "figure": "07-standard-basis.svg",
+      "frame": 7,
+      "frameTime": 1565,
+      "kind": "Blackboard definition and example",
+      "caption": "The three coordinate vectors are independent and span R\u00b3. Their column matrix is I, whose nullspace is {0}. Board reference: 26:05."
+    },
+    {
+      "id": "checking-a-proposed-basis",
+      "start": 1601.98,
+      "title": "Check a proposed basis instead of trusting its appearance",
+      "deck": "For n vectors in R\u207f, the column matrix must be invertible.",
+      "figure": "08-basis-correction.svg",
+      "frame": 8,
+      "frameTime": 1730,
+      "kind": "Checked correction of the board example",
+      "caption": "The proposed third vector (3, 3, 8) is still in the plane spanned by (1, 1, 2) and (2, 2, 5). The lecture\u2019s alternative (5, 7, \u221214) does complete a basis. Board reference: 28:50."
+    },
+    {
+      "id": "a-basis-for-the-plane",
+      "start": 1846.14,
+      "title": "The same two vectors are a basis for their plane",
+      "deck": "Always name the space whose basis is being requested.",
+      "figure": "09-plane-basis.svg",
+      "frame": 9,
+      "frameTime": 1940,
+      "kind": "Blackboard geometry with explicit plane equation",
+      "caption": "The independent pair u = (1, 1, 2), v = (2, 2, 5) spans the plane x = y inside R\u00b3. Adding u + v preserves the span but destroys independence. Board reference: 32:20."
+    },
+    {
+      "id": "dimension-is-the-basis-size",
+      "start": 1956.52,
+      "title": "Every basis has the same number of vectors",
+      "deck": "That common number is the dimension of the space.",
+      "figure": "10-dimension.svg",
+      "frame": 10,
+      "frameTime": 2220,
+      "kind": "Blackboard theorem and definition",
+      "caption": "For a finite-dimensional space, every basis has the same size. R\u00b3 has dimension 3, and the plane from the example has dimension 2. Board reference: 37:00."
+    },
+    {
+      "id": "column-space-example",
+      "start": 2264.58,
+      "title": "Choose the original pivot columns as a column-space basis",
+      "deck": "Four spanning columns can reduce to a basis of two.",
+      "figure": "11-column-basis.svg",
+      "frame": 11,
+      "frameTime": 2450,
+      "kind": "Blackboard matrix and column relations",
+      "caption": "The displayed matrix has a\u2083 = a\u2081 + a\u2082 and a\u2084 = a\u2081. Its first two columns are independent and span all four. Board reference: 40:50."
+    },
+    {
+      "id": "rank-is-column-dimension",
+      "start": 2466.61,
+      "title": "Rank is the dimension of the column space",
+      "deck": "A matrix has a rank; a vector space has a dimension.",
+      "figure": "12-rank-and-dimension.svg",
+      "frame": 12,
+      "frameTime": 2520,
+      "kind": "Blackboard theorem",
+      "caption": "The number of pivot columns is the number of vectors in the resulting column-space basis. Hence rank(A) = dim C(A) = 2 here. Board reference: 42:00."
+    },
+    {
+      "id": "many-bases-for-one-space",
+      "start": 2605.45,
+      "title": "A column-space basis need not use the original columns",
+      "deck": "Two independent vectors in this two-dimensional space are enough.",
+      "figure": "13-alternative-bases.svg",
+      "frame": 13,
+      "frameTime": 2698,
+      "kind": "Blackboard alternatives with coordinate check",
+      "caption": "Columns (1, 3), (2, 3), or (2, 4) also give bases. The lecture then selects (2, 2, 2) and the sum of all four columns, (7, 5, 7). Board reference: 44:58."
+    },
+    {
+      "id": "nullspace-basis-and-dimension",
+      "start": 2769.47,
+      "title": "Special solutions form a nullspace basis",
+      "deck": "The number of free variables is the nullspace dimension.",
+      "figure": "14-nullspace-basis.svg",
+      "frame": 14,
+      "frameTime": 2990,
+      "kind": "Blackboard conclusion with complete parameterization",
+      "caption": "The two special solutions (\u22121, \u22121, 1, 0) and (\u22121, 0, 0, 1) form a basis for N(A). Its dimension is n \u2212 r = 4 \u2212 2 = 2. Board reference: 49:50."
+    }
+  ]
+}

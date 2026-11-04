@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 19: Determinant formulas and cofactors",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-19-determinant-formulas-and-cofactors/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/19.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/2ca595250df15e88a4474de4231225e9_23LLB9mNJvc.vtt",
+  "captionSha256": "c5e8691bc7e6d70f6a3794544a1a8ac79474271a9dea1971ff7c6701e3980c13",
+  "cueCount": 949,
+  "chapters": [
+    {
+      "id": "from-properties-to-formulas",
+      "start": 0,
+      "title": "Use the three defining properties to find explicit formulas",
+      "deck": "The permutation formula and cofactor expansion describe the same determinant.",
+      "figure": "01-properties-to-formulas.svg",
+      "frame": 1,
+      "frameTime": 157,
+      "kind": "Blackboard opening and two-by-two setup",
+      "caption": "Starting from det I = 1, sign reversal under row exchanges, and linearity in one row at a time, the lecture derives determinant formulas. Board reference: 2:37."
+    },
+    {
+      "id": "split-the-two-by-two",
+      "start": 161.5,
+      "title": "Split each row into coordinate pieces",
+      "deck": "Four sparse determinants reduce to ad \u2212 bc.",
+      "figure": "02-two-by-two-splitting.svg",
+      "frame": 2,
+      "frameTime": 344,
+      "kind": "Blackboard multilinear expansion",
+      "caption": "Split (a,b) into (a,0)+(0,b), then split (c,d). Two resulting determinants have a zero column; the two surviving patterns contribute ad and \u2212bc. Board reference: 5:44."
+    },
+    {
+      "id": "many-pieces-few-survivors",
+      "start": 365.47,
+      "title": "Splitting all n rows produces n\u207f pieces before the zero terms disappear",
+      "deck": "For three-by-three matrices, the count grows from 1 to 3 to 9 to 27.",
+      "figure": "03-expansion-counts.svg",
+      "frame": 3,
+      "frameTime": 538,
+      "kind": "Blackboard three-by-three expansion",
+      "caption": "Each row can contribute one of n coordinate pieces. The initial expansion has n\u207f choices; any choice missing a column produces determinant zero. Video reference: 8:58."
+    },
+    {
+      "id": "one-from-each-row-and-column",
+      "start": 538.56,
+      "title": "Each surviving pattern chooses one entry from every row and column",
+      "deck": "The column choices form a permutation; its parity gives the sign.",
+      "figure": "04-permutation-patterns.svg",
+      "frame": 4,
+      "frameTime": 864,
+      "kind": "Blackboard six surviving patterns",
+      "caption": "The choices (1,2,3) give +a\u2081\u2081a\u2082\u2082a\u2083\u2083, while (1,3,2) give \u2212a\u2081\u2081a\u2082\u2083a\u2083\u2082. Factoring out selected entries leaves a permutation matrix. Board reference: 14:24."
+    },
+    {
+      "id": "the-six-term-formula",
+      "start": 869.23,
+      "title": "A three-by-three determinant has six signed products",
+      "deck": "There are three positive permutation signs and three negative ones.",
+      "figure": "05-six-terms.svg",
+      "frame": 5,
+      "frameTime": 965,
+      "kind": "Blackboard three-by-three formula and warning",
+      "caption": "The six terms enumerate all permutations of three columns. The lecture warns that the diagonal shortcut for size three does not extend to size four; the four-by-four reversal matrix has determinant +1. Video reference: 16:05."
+    },
+    {
+      "id": "the-permutation-formula",
+      "start": 979.51,
+      "title": "Sum over all n! permutations to obtain the general formula",
+      "deck": "There are n choices for row one, then n \u2212 1 for row two, and so on.",
+      "figure": "06-general-formula.svg",
+      "frame": 6,
+      "frameTime": 1229,
+      "kind": "Blackboard general formula",
+      "caption": "det A = \u03a3\u03c3 sgn(\u03c3)\u220f\u1d62a\u1d62,\u03c3(i), with \u03c3 a permutation of the n columns. There are n! terms; for n \u2265 2, half carry each permutation sign. Board reference: 20:29."
+    },
+    {
+      "id": "a-sparse-four-by-four",
+      "start": 1350.46,
+      "title": "Zeros reduce a four-by-four example to just two nonzero products",
+      "deck": "One positive and one negative contribution cancel.",
+      "figure": "07-sparse-example.svg",
+      "frame": 7,
+      "frameTime": 1621,
+      "kind": "Blackboard improvised zero-one example",
+      "caption": "For the lecture\u2019s sparse zero-one matrix, the only nonzero permutation products use columns (4,3,2,1) and (3,2,1,4). They contribute +1 and \u22121, so the determinant is zero. Board reference: 27:01."
+    },
+    {
+      "id": "see-the-dependence-directly",
+      "start": 1653.26,
+      "title": "The same zero determinant appears as an explicit row dependence",
+      "deck": "Rows one and three sum to the same vector as rows two and four.",
+      "figure": "08-row-dependence.svg",
+      "frame": 8,
+      "frameTime": 1712,
+      "kind": "Blackboard singularity check",
+      "caption": "r\u2081 + r\u2083 = r\u2082 + r\u2084 = (1,1,1,1). Thus r\u2081 \u2212 r\u2082 + r\u2083 \u2212 r\u2084 = 0. The displayed right-null vector and rank calculation complete the lecture\u2019s suggested nullspace check. Video reference: 28:32."
+    },
+    {
+      "id": "group-terms-by-the-first-row",
+      "start": 1725.83,
+      "title": "Group the six products according to their first-row entry",
+      "deck": "The terms multiplying a\u2081\u2081 form a smaller determinant.",
+      "figure": "09-grouping-cofactors.svg",
+      "frame": 9,
+      "frameTime": 2010,
+      "kind": "Blackboard first cofactor",
+      "caption": "The terms containing a\u2081\u2081 combine as a\u2081\u2081(a\u2082\u2082a\u2083\u2083 \u2212 a\u2082\u2083a\u2083\u2082). The parenthesized factor is the determinant obtained by deleting row 1 and column 1. Board reference: 33:30."
+    },
+    {
+      "id": "the-cofactor-includes-its-sign",
+      "start": 2013.71,
+      "title": "The cofactor of a\u2081\u2082 includes a minus sign",
+      "deck": "Deleting row 1 and column 2 leaves a smaller determinant, but its sign must be adjusted.",
+      "figure": "10-signed-cofactor.svg",
+      "frame": 10,
+      "frameTime": 2155,
+      "kind": "Blackboard sign correction",
+      "caption": "C\u2081\u2082 = \u2212|a\u2082\u2081 a\u2082\u2083; a\u2083\u2081 a\u2083\u2083|. The minus sign makes the a\u2081\u2082a\u2082\u2081a\u2083\u2083 term negative, matching the permutation formula. Board reference: 35:55."
+    },
+    {
+      "id": "minors-cofactors-and-the-checkerboard",
+      "start": 2157.99,
+      "title": "A cofactor is a signed minor: C\u1d62\u2c7c = (\u22121)\u2071\u207a\u02b2 det B\u1d62\u2c7c",
+      "deck": "Delete row i and column j, then apply the checkerboard sign.",
+      "figure": "11-cofactor-checkerboard.svg",
+      "frame": 11,
+      "frameTime": 2374,
+      "kind": "Blackboard general definition",
+      "caption": "B\u1d62\u2c7c is the (n\u22121)-by-(n\u22121) submatrix obtained by deleting row i and column j. Its determinant is the minor; multiplying by (\u22121)\u2071\u207a\u02b2 gives the cofactor. Board reference: 39:34."
+    },
+    {
+      "id": "expand-along-any-row-or-column",
+      "start": 2379.7,
+      "title": "Expand along any one row, or any one column",
+      "deck": "Multiply each entry by its own cofactor and add.",
+      "figure": "12-cofactor-expansion.svg",
+      "frame": 12,
+      "frameTime": 2554,
+      "kind": "Blackboard expansion formula and two-by-two check",
+      "caption": "Along row i, det A = \u03a3\u2c7ca\u1d62\u2c7cC\u1d62\u2c7c. Along column j, det A = \u03a3\u1d62a\u1d62\u2c7cC\u1d62\u2c7c. The two-by-two first row gives ad + b(\u2212c) = ad \u2212 bc. Video reference: 42:34."
+    },
+    {
+      "id": "compare-the-three-formulas",
+      "start": 2558.56,
+      "title": "The pivot, permutation, and cofactor formulas organize the same calculation",
+      "deck": "Cofactors connect an n-by-n determinant with determinants one size smaller.",
+      "figure": "13-three-formulas.svg",
+      "frame": 13,
+      "frameTime": 2622,
+      "kind": "Spoken comparison of methods",
+      "caption": "The pivot formula packages the algebra through elimination. The n! formula spreads out every signed product. Cofactor expansion groups products by one selected row or column. Video reference: 43:42."
+    },
+    {
+      "id": "the-tridiagonal-family",
+      "start": 2625.29,
+      "title": "Consider the tridiagonal matrix of ones in every size",
+      "deck": "Only the main diagonal and its two neighboring diagonals are nonzero.",
+      "figure": "14-tridiagonal-family.svg",
+      "frame": 14,
+      "frameTime": 2774,
+      "kind": "Blackboard tridiagonal example",
+      "caption": "A\u2084 = [1 1 0 0; 1 1 1 0; 0 1 1 1; 0 0 1 1]. Write D\u2099 = det A\u2099. The first values are D\u2081 = 1, D\u2082 = 0, D\u2083 = \u22121. Board reference: 46:14."
+    },
+    {
+      "id": "make-a-sparse-row-before-expanding",
+      "start": 2774.22,
+      "title": "One row replacement makes the three-by-three cofactor calculation immediate",
+      "deck": "Subtract row three from row two, then expand along the changed row.",
+      "figure": "15-sparse-row-expansion.svg",
+      "frame": 15,
+      "frameTime": 2848,
+      "kind": "Blackboard row operation and cofactor check",
+      "caption": "R\u2082 \u2190 R\u2082 \u2212 R\u2083 changes A\u2083 to [1 1 0; 1 0 0; 0 1 1] without changing its determinant. Expanding along row two gives \u2212|1 0; 1 1| = \u22121. Board reference: 47:28."
+    },
+    {
+      "id": "derive-the-tridiagonal-recurrence",
+      "start": 2852.91,
+      "title": "First-row cofactors give D\u2099 = D\u2099\u208b\u2081 \u2212 D\u2099\u208b\u2082",
+      "deck": "The first minor is A\u2099\u208b\u2081; a second expansion reduces the other minor to A\u2099\u208b\u2082.",
+      "figure": "16-tridiagonal-recurrence.svg",
+      "frame": 16,
+      "frameTime": 3086,
+      "kind": "Blackboard nested cofactor expansion",
+      "caption": "For A\u2084, delete row 1 and column 1 to get A\u2083. Deleting row 1 and column 2 gives [1 1 0; 0 1 1; 0 1 1], whose first-column expansion is det A\u2082. The outer cofactor sign is negative. Board reference: 51:26."
+    },
+    {
+      "id": "a-period-six-determinant-sequence",
+      "start": 3086.98,
+      "title": "The determinant sequence repeats with period six",
+      "deck": "Starting from D\u2081 = 1 and D\u2082 = 0 gives 1, 0, \u22121, \u22121, 0, 1, then repeats.",
+      "figure": "17-period-six.svg",
+      "frame": 17,
+      "frameTime": 3178,
+      "kind": "Blackboard closing sequence",
+      "caption": "The recurrence gives D\u2081,\u2026,D\u2087 = 1,0,\u22121,\u22121,0,1,1 and D\u2099\u208a\u2086 = D\u2099. In particular, det A\u2086\u2081 = D\u2081 = 1. The short periodicity proof is added. Board reference: 52:58."
+    }
+  ]
+}

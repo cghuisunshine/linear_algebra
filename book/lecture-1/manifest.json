@@ -1,0 +1,104 @@
+{
+  "title": "Lecture 1: The geometry of linear equations",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/01.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/d292ec07b3ed5124ae1409dc520e61fe_J7DzL2_Na80.vtt",
+  "captionSha256": "9fa6200af463b9e099735faf930e08ff55d4f9e13e09e107be19fe870d6e3d93",
+  "cueCount": 638,
+  "chapters": [
+    {
+      "id": "three-pictures",
+      "start": 0,
+      "title": "One system, three pictures",
+      "deck": "The row picture, the column picture, and Ax = b.",
+      "figure": "01-three-pictures.svg",
+      "frame": 1,
+      "frameTime": 200,
+      "caption": "The two-equation example and its matrix form, reconstructed from the board at 2:25\u20134:20.",
+      "kind": "Blackboard redraw"
+    },
+    {
+      "id": "row-picture",
+      "start": 260.94,
+      "title": "The row picture: two lines meet",
+      "deck": "Read one equation at a time and look for the common point.",
+      "figure": "02-row-picture.svg",
+      "frame": 14,
+      "frameTime": 499,
+      "caption": "The two lines, the sample points, and their common solution, redrawn from the completed board at 8:19.",
+      "kind": "Blackboard redraw"
+    },
+    {
+      "id": "column-picture",
+      "start": 519.679,
+      "title": "The column picture: build b from columns",
+      "deck": "A linear combination turns two columns into the desired vector.",
+      "figure": "03-column-addition.svg",
+      "frame": 15,
+      "frameTime": 853,
+      "caption": "The head-to-tail vector construction, redrawn from the unobstructed board at 14:13. The path uses one first column and two second columns.",
+      "kind": "Blackboard redraw"
+    },
+    {
+      "id": "three-planes",
+      "start": 927.22,
+      "title": "Three equations become three planes",
+      "deck": "The row picture continues into three dimensions.",
+      "figure": "04-three-planes.svg",
+      "frame": 5,
+      "frameTime": 1230,
+      "caption": "A clean parallel projection of the three planes in the 3 \u00d7 3 example. The dashed line is the intersection of the first two planes. Board reference: 20:30.",
+      "kind": "Blackboard redraw \u00b7 geometric reconstruction"
+    },
+    {
+      "id": "three-columns",
+      "start": 1319.34,
+      "title": "The third column is already the answer",
+      "deck": "Choose the combination before doing any elimination.",
+      "figure": "05-three-columns.svg",
+      "frame": 16,
+      "frameTime": 1510,
+      "caption": "The three column vectors and the choice x = 0, y = 0, z = 1, reconstructed from the board at 25:10. The arrows are shown in parallel projection.",
+      "kind": "Blackboard redraw"
+    },
+    {
+      "id": "new-right-hand-side",
+      "start": 1569.05,
+      "title": "Keep the columns; change the right-hand side",
+      "deck": "A second solution for the same coefficient matrix.",
+      "figure": "06-changed-right-hand-side.svg",
+      "frame": 17,
+      "frameTime": 1650,
+      "caption": "The new right-hand side (1, 1, \u22123) is column 1 plus column 2. This calculation is developed at 26:09\u201327:48; board reference at 27:30.",
+      "kind": "Blackboard redraw"
+    },
+    {
+      "id": "every-right-hand-side",
+      "start": 1668.73,
+      "title": "Can the columns reach every b?",
+      "deck": "The difference between a good square matrix and a singular one.",
+      "figure": "07-singular-plane.svg",
+      "frame": null,
+      "caption": "Concept illustration of Strang\u2019s spoken singular-case example at 30:35\u201332:22. It illustrates a\u2083 = a\u2081 + a\u2082; it is not a literal copy of a separate board drawing.",
+      "kind": "Illustration from the lecture discussion"
+    },
+    {
+      "id": "nine-dimensions",
+      "start": 1945.74,
+      "title": "The same question in nine dimensions",
+      "deck": "The picture becomes hard to draw; the algebraic idea stays the same.",
+      "figure": null
+    },
+    {
+      "id": "matrix-vector-product",
+      "start": 2133.16,
+      "title": "Multiplication means combining columns",
+      "deck": "Two calculations, one result.",
+      "figure": "08-matrix-vector.svg",
+      "frame": 12,
+      "frameTime": 2350,
+      "caption": "The final board calculation, redrawn from the clear board at 39:10. Both the column combination and row dot products give (12, 7).",
+      "kind": "Blackboard redraw"
+    }
+  ]
+}

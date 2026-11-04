@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 23: Differential equations and exp(At)",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-23-differential-equations-and-exp-at/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/23.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/1e56330d30c0544c8975cc1854b39e26_IZqwi0wJovM.vtt",
+  "captionSha256": "61e6c1ec75dd9d63100708a2d90d34e17a2de29f89d977580e5a6148b362e8c9",
+  "cueCount": 838,
+  "chapters": [
+    {
+      "id": "a-constant-coefficient-system",
+      "start": 0,
+      "title": "A first-order differential system turns into an eigenvalue problem",
+      "deck": "Solve u\u2032 = Au with A = [\u22121 2; 1 \u22122] and u(0) = (1,0)\u1d40.",
+      "figure": "01-initial-system.svg",
+      "frame": 1,
+      "frameTime": 159,
+      "kind": "Blackboard opening example",
+      "caption": "The equations are u\u2081\u2032 = \u2212u\u2081+2u\u2082 and u\u2082\u2032 = u\u2081\u22122u\u2082. Starting from (1,0)\u1d40, the initial derivative is (\u22121,1)\u1d40. Board reference: 2:39."
+    },
+    {
+      "id": "zero-and-minus-three",
+      "start": 159.51,
+      "title": "The eigenvalues are 0 and \u22123",
+      "deck": "Singularity supplies zero; the trace supplies the other root.",
+      "figure": "02-eigenvalues.svg",
+      "frame": 2,
+      "frameTime": 373,
+      "kind": "Blackboard characteristic calculation",
+      "caption": "The columns of A are dependent, so zero is an eigenvalue. Its trace is \u22123, giving the second eigenvalue \u22123. Directly, det(A\u2212\u03bbI) = \u03bb\u00b2+3\u03bb = \u03bb(\u03bb+3). Board reference: 6:13."
+    },
+    {
+      "id": "two-eigenvector-directions",
+      "start": 380.65,
+      "title": "Find the constant and decaying eigendirections",
+      "deck": "Choose x\u2081 = (2,1)\u1d40 for zero and x\u2082 = (1,\u22121)\u1d40 for \u22123.",
+      "figure": "03-eigenvectors.svg",
+      "frame": 3,
+      "frameTime": 509,
+      "kind": "Blackboard nullspace calculations",
+      "caption": "Ax\u2081 = 0 for x\u2081=(2,1)\u1d40. To find the \u22123 eigenvector, use A\u2212(\u22123)I = A+3I = [2 2; 1 1], whose nullspace contains (1,\u22121)\u1d40. Board reference: 8:29."
+    },
+    {
+      "id": "pure-exponential-solutions",
+      "start": 512.809,
+      "title": "An eigenpair gives the solution e^{\u03bbt}x",
+      "deck": "Differentiation brings down \u03bb, while multiplication by A gives Ax = \u03bbx.",
+      "figure": "04-pure-exponentials.svg",
+      "frame": 4,
+      "frameTime": 724,
+      "kind": "Blackboard exponential ansatz and check",
+      "caption": "If Ax = \u03bbx, then u(t)=e^{\u03bbt}x satisfies u\u2032=Au. With an eigenvector basis, the general solution is \u03a3\u1d62c\u1d62e^{\u03bb\u1d62t}x\u1d62, parallel to \u03a3\u1d62c\u1d62\u03bb\u1d62\u1d4fx\u1d62 for difference equations. Board reference: 12:04."
+    },
+    {
+      "id": "fit-the-initial-condition",
+      "start": 728.75,
+      "title": "The initial vector gives c\u2081 = c\u2082 = 1/3",
+      "deck": "At t = 0, both scalar exponential factors equal one.",
+      "figure": "05-initial-coefficients.svg",
+      "frame": 5,
+      "frameTime": 920,
+      "kind": "Blackboard coefficient solution",
+      "caption": "c\u2081(2,1)\u1d40+c\u2082(1,\u22121)\u1d40=(1,0)\u1d40 gives 2c\u2081+c\u2082=1 and c\u2081\u2212c\u2082=0. Thus both coefficients are 1/3. Board reference: 15:20."
+    },
+    {
+      "id": "approaching-the-steady-state",
+      "start": 924.45,
+      "title": "The solution approaches (2/3,1/3)\u1d40",
+      "deck": "The decaying contribution disappears and the zero-eigenvalue contribution remains.",
+      "figure": "06-solution-flow.svg",
+      "frame": 6,
+      "frameTime": 956,
+      "kind": "Lecture solution evaluated as a component chart",
+      "caption": "u(t) = (2/3,1/3)\u1d40 + e\u207b\u00b3\u1d57(1/3,\u22121/3)\u1d40 approaches the first vector. The chart evaluates the lecture\u2019s exact solution; its time range is editorial. Board reference: 15:56."
+    },
+    {
+      "id": "decay-requires-negative-real-parts",
+      "start": 1010.17,
+      "title": "Decay to zero requires negative real parts of every eigenvalue",
+      "deck": "For \u03bb = \u03b1+i\u03b2, |e^{\u03bbt}| = e^{\u03b1t}.",
+      "figure": "07-continuous-time-decay.svg",
+      "frame": 7,
+      "frameTime": 1170,
+      "kind": "Blackboard complex stability calculation",
+      "caption": "For \u03bb=\u22123+6i, e^{\u03bbt}=e\u207b\u00b3\u1d57(cos 6t+i sin 6t), whose magnitude is e\u207b\u00b3\u1d57. The imaginary part oscillates; the real part determines growth or decay. Board reference: 19:30."
+    },
+    {
+      "id": "steady-states-and-growing-components",
+      "start": 1173.23,
+      "title": "Zero eigenvalues can preserve a steady part; positive real parts permit growth",
+      "deck": "Which components appear still depends on the initial vector.",
+      "figure": "08-steady-or-growing.svg",
+      "frame": 8,
+      "frameTime": 1305,
+      "kind": "Blackboard qualitative cases with added qualification",
+      "caption": "In the diagonalizable case, zero eigenvalues give constant contributions and strictly negative real parts give decaying ones. Replacing A by \u2212A changes the \u22123 eigenvalue to +3. The zero-only defective example is added. Video reference: 21:45."
+    },
+    {
+      "id": "the-two-by-two-stability-test",
+      "start": 1311.09,
+      "title": "For a real two-by-two matrix, stability means tr A < 0 and det A > 0",
+      "deck": "A negative trace alone does not rule out a positive eigenvalue.",
+      "figure": "09-trace-determinant-test.svg",
+      "frame": 9,
+      "frameTime": 1589,
+      "kind": "Blackboard trace and determinant criterion",
+      "caption": "Both eigenvalue real parts are negative exactly when tr A < 0 and det A > 0. The lecture\u2019s counterexample diag(\u22122,1) has negative trace but a growing positive eigenvalue. Board reference: 26:29."
+    },
+    {
+      "id": "coefficients-are-eigenvector-coordinates",
+      "start": 1593.75,
+      "title": "The coefficient calculation is Sc = u(0)",
+      "deck": "The initial eigenvector coordinates are c = S\u207b\u00b9u(0).",
+      "figure": "10-initial-coordinates.svg",
+      "frame": 10,
+      "frameTime": 1749,
+      "kind": "Blackboard matrix form of the initial condition",
+      "caption": "For the example, S=[2 1; 1 \u22121] and S\u207b\u00b9=(1/3)[1 1; 1 \u22122]. Multiplying u(0)=(1,0)\u1d40 gives c=(1/3,1/3)\u1d40. Board reference: 29:09."
+    },
+    {
+      "id": "uncouple-with-u-equals-sv",
+      "start": 1751.34,
+      "title": "Set u = Sv to uncouple the differential equations",
+      "deck": "The new coordinates satisfy v\u2032 = \u039bv.",
+      "figure": "11-decoupled-system.svg",
+      "frame": 11,
+      "frameTime": 2006,
+      "kind": "Blackboard change of variables",
+      "caption": "For constant S, u\u2032=Sv\u2032 and Au=ASv. Thus v\u2032=S\u207b\u00b9ASv=\u039bv, with independent scalar equations v\u1d62\u2032=\u03bb\u1d62v\u1d62. Board reference: 33:26."
+    },
+    {
+      "id": "define-the-matrix-exponential-by-a-series",
+      "start": 2018.39,
+      "title": "The exponential power series defines e^{At} for every square A",
+      "deck": "Replace scalar powers by matrix powers and the constant 1 by I.",
+      "figure": "12-exponential-series.svg",
+      "frame": 12,
+      "frameTime": 2135,
+      "kind": "Blackboard power-series definition",
+      "caption": "e^{At} = I+At+(At)\u00b2/2!+(At)\u00b3/3!+\u00b7\u00b7\u00b7. The factorial denominators make the series converge for every finite matrix A and finite t, including defective matrices. Board reference: 35:35."
+    },
+    {
+      "id": "the-geometric-series-has-a-restriction",
+      "start": 2138.68,
+      "title": "The geometric matrix series needs every eigenvalue magnitude below one",
+      "deck": "Without factorials, I+At+(At)\u00b2+\u00b7\u00b7\u00b7 equals (I\u2212At)\u207b\u00b9 only in its convergence region.",
+      "figure": "13-geometric-versus-exponential.svg",
+      "frame": 13,
+      "frameTime": 2318,
+      "kind": "Blackboard geometric-series comparison",
+      "caption": "The Neumann series \u03a3\u2096(At)\u1d4f converges precisely when every eigenvalue of At has modulus less than 1. The exponential series has no such size restriction. Board reference: 38:38."
+    },
+    {
+      "id": "diagonalization-inside-the-series",
+      "start": 2322.97,
+      "title": "Substitute A = S\u039bS\u207b\u00b9 into every power-series term",
+      "deck": "The same cancellation as matrix powers gives e^{At} = Se^{\u039bt}S\u207b\u00b9.",
+      "figure": "14-series-diagonalization.svg",
+      "frame": 14,
+      "frameTime": 2617,
+      "kind": "Blackboard factorization of the exponential series",
+      "caption": "A\u1d4f = S\u039b\u1d4fS\u207b\u00b9 lets S and S\u207b\u00b9 factor out of the convergent series. The constant term I is SS\u207b\u00b9, so all terms have the same outside factors. Board reference: 43:37."
+    },
+    {
+      "id": "the-diagonal-exponential-and-the-example",
+      "start": 2620.97,
+      "title": "Exponentiate the diagonal entries, then reconstruct the solution matrix",
+      "deck": "For the opening example, e^{\u039bt} = diag(1,e\u207b\u00b3\u1d57).",
+      "figure": "15-explicit-exponential.svg",
+      "frame": 15,
+      "frameTime": 2779,
+      "kind": "Blackboard diagonal exponential with explicit matrix added",
+      "caption": "For \u039b = diag(\u03bb\u1d62), e^{\u039bt} = diag(e^{\u03bb\u1d62t}). In our example, writing z=e\u207b\u00b3\u1d57 gives e^{At}=(1/3)[2+z 2\u22122z; 1\u2212z 1+2z]. The full two-by-two product is editorial. Board reference: 46:19."
+    },
+    {
+      "id": "two-different-stability-regions",
+      "start": 2781.42,
+      "title": "Continuous-time decay uses a half-plane; discrete-time decay uses a disk",
+      "deck": "Re \u03bb < 0 controls e^{At}; |\u03bb| < 1 controls A\u1d4f.",
+      "figure": "16-stability-regions.svg",
+      "frame": 16,
+      "frameTime": 2850,
+      "kind": "Blackboard complex-plane comparison",
+      "caption": "All eigenvalues must lie in the strict left half-plane for e^{At}\u21920, and in the open unit disk for A\u1d4f\u21920. Boundary points are excluded from both strict decay conditions. Board reference: 47:30."
+    },
+    {
+      "id": "reduce-a-second-order-equation",
+      "start": 2851.79,
+      "title": "A second-order scalar equation becomes a two-by-two first-order system",
+      "deck": "For y\u2033+by\u2032+ky=0, choose u=(y\u2032,y)\u1d40.",
+      "figure": "17-second-order-system.svg",
+      "frame": 17,
+      "frameTime": 2999,
+      "kind": "Blackboard second-order conversion",
+      "caption": "With u=(y\u2032,y)\u1d40, u\u2032=[\u2212b \u2212k; 1 0]u. The first row is y\u2033=\u2212by\u2032\u2212ky; the second is the identity y\u2032=y\u2032. The characteristic polynomial is \u03bb\u00b2+b\u03bb+k. Board reference: 49:59."
+    }
+  ]
+}

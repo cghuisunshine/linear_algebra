@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 22: Diagonalization and powers of A",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/22.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/fb70eb23877f533b968d54c1f7aabbaf_13r9QY6cmjc.vtt",
+  "captionSha256": "bc93260e4f58ffbafbc7d3d30be6c82ab90db161175af6a2099acaaf6b3086ed",
+  "cueCount": 851,
+  "chapters": [
+    {
+      "id": "put-eigenvectors-in-columns",
+      "start": 0,
+      "title": "Put a full eigenvector basis into the columns of S",
+      "deck": "Diagonalization starts with n independent eigenvectors.",
+      "figure": "01-eigenvector-matrix.svg",
+      "frame": 1,
+      "frameTime": 135,
+      "kind": "Blackboard setup and hypothesis",
+      "caption": "Let S = [x\u2081 \u00b7\u00b7\u00b7 x\u2099], where Ax\u1d62 = \u03bb\u1d62x\u1d62 and the n eigenvectors are independent. This independence makes S invertible. Board reference: 2:15."
+    },
+    {
+      "id": "read-as-column-by-column",
+      "start": 138.73,
+      "title": "Multiplying AS scales each eigenvector column separately",
+      "deck": "AS = S\u039b, with matching eigenvalues on the diagonal of \u039b.",
+      "figure": "02-as-equals-s-lambda.svg",
+      "frame": 2,
+      "frameTime": 375,
+      "kind": "Blackboard column multiplication",
+      "caption": "AS = [Ax\u2081 \u00b7\u00b7\u00b7 Ax\u2099] = [\u03bb\u2081x\u2081 \u00b7\u00b7\u00b7 \u03bb\u2099x\u2099] = S\u039b. Right multiplication by a diagonal matrix scales the columns of S. Board reference: 6:15."
+    },
+    {
+      "id": "the-diagonalization-factorization",
+      "start": 383.72,
+      "title": "S\u207b\u00b9AS = \u039b is equivalent to A = S\u039bS\u207b\u00b9",
+      "deck": "The eigenvector basis turns A into independent scalar multiplications.",
+      "figure": "03-diagonalization.svg",
+      "frame": 3,
+      "frameTime": 545,
+      "kind": "Blackboard factorization with added numerical example",
+      "caption": "With invertible S, multiply AS = S\u039b on the left by S\u207b\u00b9 to get S\u207b\u00b9AS = \u039b, or on the right by S\u207b\u00b9 to get A = S\u039bS\u207b\u00b9. The numerical example reuses the symmetric matrix from Lecture 21. Board reference: 9:05."
+    },
+    {
+      "id": "what-squaring-does-to-an-eigenpair",
+      "start": 550.25,
+      "title": "Squaring A squares each eigenvalue and keeps each original eigenvector",
+      "deck": "Ax = \u03bbx implies A\u00b2x = \u03bb\u00b2x.",
+      "figure": "04-squaring-eigenpairs.svg",
+      "frame": 4,
+      "frameTime": 649,
+      "kind": "Blackboard eigenpair calculation",
+      "caption": "A\u00b2x = A(\u03bbx) = \u03bbAx = \u03bb\u00b2x. Every eigenvector of A remains an eigenvector of A\u00b2; the full eigenspaces of A\u00b2 may be larger if different eigenvalues become equal when squared. Video reference: 10:49."
+    },
+    {
+      "id": "powers-cancel-the-inner-factors",
+      "start": 654.09,
+      "title": "The inner S\u207b\u00b9S factors cancel in every power",
+      "deck": "A\u1d4f = S\u039b\u1d4fS\u207b\u00b9 makes large powers manageable.",
+      "figure": "05-powers-of-a.svg",
+      "frame": 5,
+      "frameTime": 845,
+      "kind": "Blackboard power formula",
+      "caption": "A\u00b2 = (S\u039bS\u207b\u00b9)(S\u039bS\u207b\u00b9) = S\u039b\u00b2S\u207b\u00b9, and in general A\u1d4f = S\u039b\u1d4fS\u207b\u00b9. The outer coordinate changes stay fixed while diagonal entries are raised to the kth power. Board reference: 14:05."
+    },
+    {
+      "id": "when-powers-go-to-zero",
+      "start": 856.29,
+      "title": "All eigenvalue magnitudes below one make the powers decay",
+      "deck": "For diagonalizable A, \u039b\u1d4f \u2192 0 exactly when every |\u03bb\u1d62| < 1.",
+      "figure": "06-decay-condition.svg",
+      "frame": 6,
+      "frameTime": 970,
+      "kind": "Blackboard stability criterion and proof scope",
+      "caption": "With a full eigenvector basis, A\u1d4f = S\u039b\u1d4fS\u207b\u00b9 \u2192 0 exactly when all |\u03bb\u1d62| < 1. Absolute values include negative and complex eigenvalues. The scaled numerical example is editorial. Board reference: 16:10."
+    },
+    {
+      "id": "distinct-eigenvalues-are-enough",
+      "start": 1019.08,
+      "title": "Distinct eigenvalues guarantee independent eigenvectors",
+      "deck": "n distinct eigenvalues are sufficient for diagonalization.",
+      "figure": "07-distinct-eigenvalues.svg",
+      "frame": 7,
+      "frameTime": 1196,
+      "kind": "Blackboard sufficient condition",
+      "caption": "Eigenvectors belonging to distinct eigenvalues are linearly independent. Therefore n distinct eigenvalues provide an invertible eigenvector matrix. This is sufficient, not necessary. Board reference: 19:56."
+    },
+    {
+      "id": "repeated-eigenvalues-can-be-harmless",
+      "start": 1202.03,
+      "title": "The identity has repeated eigenvalues and plenty of eigenvectors",
+      "deck": "Repetition alone does not prevent diagonalization.",
+      "figure": "08-identity-with-repeats.svg",
+      "frame": 8,
+      "frameTime": 1316,
+      "kind": "Blackboard identity example",
+      "caption": "For I\u2099, the eigenvalue 1 is repeated n times, yet every nonzero vector is an eigenvector. Any basis forms an invertible S, and S\u207b\u00b9I\u2099S = I\u2099. Video reference: 21:56."
+    },
+    {
+      "id": "a-defective-matrix-blocks-diagonalization",
+      "start": 1324.82,
+      "title": "A repeated root can have too few independent eigenvectors",
+      "deck": "For J = [2 1; 0 2], algebraic multiplicity is two and geometric multiplicity is one.",
+      "figure": "09-defective-example.svg",
+      "frame": 9,
+      "frameTime": 1506,
+      "kind": "Blackboard triangular counterexample",
+      "caption": "det(J\u2212\u03bbI) = (2\u2212\u03bb)\u00b2, but J\u22122I = [0 1; 0 0] has only the nullspace line span{(1,0)\u1d40}. Repeating that vector would make S singular. Board reference: 25:06."
+    },
+    {
+      "id": "a-first-order-difference-system",
+      "start": 1581.69,
+      "title": "Repeated multiplication solves u\u2096\u208a\u2081 = Au\u2096",
+      "deck": "After k steps, u\u2096 = A\u1d4fu\u2080.",
+      "figure": "10-difference-system.svg",
+      "frame": 10,
+      "frameTime": 1746,
+      "kind": "Blackboard evolution equation",
+      "caption": "Given u\u2080, the first-order vector recurrence u\u2096\u208a\u2081 = Au\u2096 gives u\u2081 = Au\u2080, u\u2082 = A\u00b2u\u2080, and u\u2096 = A\u1d4fu\u2080. Video reference: 29:06."
+    },
+    {
+      "id": "expand-the-initial-vector",
+      "start": 1751.52,
+      "title": "Express u\u2080 as a combination of eigenvectors, then evolve each part",
+      "deck": "c = S\u207b\u00b9u\u2080 gives the initial eigenvector coordinates.",
+      "figure": "11-eigenvector-coordinates.svg",
+      "frame": 11,
+      "frameTime": 2045,
+      "kind": "Blackboard solution by independent components",
+      "caption": "If u\u2080 = \u03a3\u1d62c\u1d62x\u1d62 = Sc, then u\u2096 = \u03a3\u1d62c\u1d62\u03bb\u1d62\u1d4fx\u1d62 = S\u039b\u1d4fc = S\u039b\u1d4fS\u207b\u00b9u\u2080. Each original coefficient acquires the corresponding kth power. Board reference: 34:05."
+    },
+    {
+      "id": "the-fibonacci-question",
+      "start": 2056.03,
+      "title": "Fibonacci numbers provide a concrete evolution problem",
+      "deck": "F\u2080 = 0, F\u2081 = 1, and F\u2096\u208a\u2082 = F\u2096\u208a\u2081 + F\u2096.",
+      "figure": "12-fibonacci-sequence.svg",
+      "frame": 12,
+      "frameTime": 2185,
+      "kind": "Blackboard Fibonacci setup",
+      "caption": "The sequence begins 0,1,1,2,3,5,8,13. The question is how fast it grows and how to find F\u2081\u2080\u2080 without performing a hundred separate additions. Board reference: 36:25."
+    },
+    {
+      "id": "turn-the-recurrence-into-a-matrix",
+      "start": 2209.2,
+      "title": "Store two consecutive Fibonacci numbers in one state vector",
+      "deck": "u\u2096 = (F\u2096\u208a\u2081,F\u2096)\u1d40 turns the scalar recurrence into a two-by-two system.",
+      "figure": "13-fibonacci-state.svg",
+      "frame": 13,
+      "frameTime": 2344,
+      "kind": "Blackboard first-order matrix formulation",
+      "caption": "u\u2096\u208a\u2081 = [1 1; 1 0]u\u2096, with u\u2080 = (1,0)\u1d40. The first row computes the next sum; the second carries the previous first component into the new second component. Board reference: 39:04."
+    },
+    {
+      "id": "the-fibonacci-eigenvalues",
+      "start": 2350.04,
+      "title": "The characteristic equation is \u03bb\u00b2 \u2212 \u03bb \u2212 1 = 0",
+      "deck": "Its roots are \u03c6 = (1+\u221a5)/2 and \u03c8 = (1\u2212\u221a5)/2.",
+      "figure": "14-fibonacci-eigenvalues.svg",
+      "frame": 14,
+      "frameTime": 2584,
+      "kind": "Blackboard quadratic and roots",
+      "caption": "det(A\u2212\u03bbI) = (1\u2212\u03bb)(\u2212\u03bb)\u22121 = \u03bb\u00b2\u2212\u03bb\u22121. The roots sum to 1 = tr A and multiply to \u22121 = det A. The notation \u03c6,\u03c8 denotes the lecture\u2019s \u03bb\u2081,\u03bb\u2082. Board reference: 43:04."
+    },
+    {
+      "id": "one-component-grows-one-decays",
+      "start": 2587.39,
+      "title": "The \u03c6 component grows while the \u03c8 component shrinks",
+      "deck": "\u03c6 \u2248 1.618 and \u03c8 \u2248 \u22120.618.",
+      "figure": "15-fibonacci-growth.svg",
+      "frame": 15,
+      "frameTime": 2843,
+      "kind": "Blackboard growth interpretation",
+      "caption": "\u03c6 > 1 while |\u03c8| < 1. Thus the \u03c6\u1d4f contribution grows, whereas the \u03c8\u1d4f contribution alternates sign and decays. For the stated Fibonacci initial data, the growing coefficient is nonzero. Video reference: 47:23."
+    },
+    {
+      "id": "the-fibonacci-eigenvectors",
+      "start": 2865.64,
+      "title": "Each Fibonacci eigenvector can be chosen as (\u03bb,1)\u1d40",
+      "deck": "The eigenvalue equation \u03bb\u00b2 = \u03bb + 1 checks both components.",
+      "figure": "16-fibonacci-eigenvectors.svg",
+      "frame": 16,
+      "frameTime": 2947,
+      "kind": "Blackboard eigenvector calculation",
+      "caption": "A(\u03bb,1)\u1d40 = (\u03bb+1,\u03bb)\u1d40 = \u03bb(\u03bb,1)\u1d40 when \u03bb\u00b2\u2212\u03bb\u22121 = 0. Thus S = [\u03c6 \u03c8; 1 1] and \u039b = diag(\u03c6,\u03c8). Their column dot product is \u03c6\u03c8+1 = 0. Board reference: 49:07."
+    },
+    {
+      "id": "complete-the-fibonacci-formula",
+      "start": 2954.13,
+      "title": "The initial vector determines the coefficients and an exact formula",
+      "deck": "c\u2081 = 1/\u221a5, c\u2082 = \u22121/\u221a5 gives F\u2096 = (\u03c6\u1d4f\u2212\u03c8\u1d4f)/\u221a5.",
+      "figure": "17-fibonacci-completion.svg",
+      "frame": 17,
+      "frameTime": 3004,
+      "kind": "Blackboard coefficient setup with editorial completion",
+      "caption": "The recording sets u\u2080=(1,0)\u1d40 = c\u2081(\u03c6,1)\u1d40+c\u2082(\u03c8,1)\u1d40 and leaves the coefficient arithmetic unfinished. Solving gives c\u2081=1/\u221a5, c\u2082=\u22121/\u221a5 and F\u2081\u2080\u2080=354224848179261915075. Board reference: 50:04."
+    }
+  ]
+}

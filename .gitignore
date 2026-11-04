@@ -1,0 +1,7 @@
+# Downloaded lecture videos remain local; source URLs are recorded in course.json.
+/sources/*.mp4
+
+# Local Python and operating-system caches.
+__pycache__/
+*.py[cod]
+.DS_Store

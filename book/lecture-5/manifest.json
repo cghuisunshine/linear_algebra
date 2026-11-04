@@ -1,0 +1,153 @@
+{
+  "title": "Lecture 5: Transposes, permutations, spaces R^n",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-5-transposes-permutations-spaces-r-n/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/05.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/eb5a7fe66ff6537aac15662f73d424b7_JibVXBElKL0.vtt",
+  "captionSha256": "c08f1885227b7376eec462a9914caf351f67f5ab0e1778b66db8869caa3da35b",
+  "cueCount": 740,
+  "chapters": [
+    {
+      "id": "permuted-lu",
+      "start": 0,
+      "title": "Allow row exchanges: PA = LU",
+      "deck": "The permutation matrix records the ordering needed for elimination.",
+      "figure": "01-permuted-lu.svg",
+      "frame": 1,
+      "frameTime": 375,
+      "kind": "Blackboard formula with factor diagram",
+      "caption": "The lecture\u2019s general factorization PA = LU, with L unit lower triangular and U upper triangular. Board reference: 6:15."
+    },
+    {
+      "id": "permutation-review",
+      "start": 386.48,
+      "title": "Count and undo row reorderings",
+      "deck": "P is the identity with its rows rearranged, and P\u207b\u00b9 = P\u1d40.",
+      "figure": "02-permutation-review.svg",
+      "frame": 2,
+      "frameTime": 610,
+      "kind": "Blackboard summary with cycle example",
+      "caption": "The count n! and inverse rule P\u207b\u00b9 = P\u1d40 are on the board at 10:10. The three-cycle makes the inverse rule concrete."
+    },
+    {
+      "id": "transpose-a-rectangle",
+      "start": 615.32,
+      "title": "Transpose a rectangular matrix",
+      "deck": "Rows become columns, and the dimensions switch.",
+      "figure": "03-rectangle-transpose.svg",
+      "frame": 3,
+      "frameTime": 705,
+      "kind": "Blackboard redraw",
+      "caption": "The displayed three-by-two matrix becomes a two-by-three matrix. The row and column indices reverse. Numerical board reference: 11:45; the index rule is developed at 11:37\u201312:44."
+    },
+    {
+      "id": "symmetric-matrices",
+      "start": 766.26,
+      "title": "Recognize a symmetric matrix",
+      "deck": "A square matrix is symmetric when transposing leaves it unchanged.",
+      "figure": "04-symmetry.svg",
+      "frame": 4,
+      "frameTime": 890,
+      "kind": "Blackboard redraw",
+      "caption": "Strang\u2019s symmetric example has matching off-diagonal pairs 1, 7, and 9. Board reference: 14:50."
+    },
+    {
+      "id": "a-symmetric-product",
+      "start": 906.58,
+      "title": "Multiply R\u1d40R to create symmetry",
+      "deck": "Paired dot products produce equal entries across the diagonal.",
+      "figure": "05-symmetric-product.svg",
+      "frame": 5,
+      "frameTime": 1032,
+      "kind": "Blackboard calculation with completed entries",
+      "caption": "The lecture develops the 10, 11, and 7 entries of R\u1d40R and their symmetric partners. The remaining entries complete the same multiplication. Board reference: 17:12."
+    },
+    {
+      "id": "transpose-proof",
+      "start": 1036.03,
+      "title": "Prove the symmetry without numbers",
+      "deck": "Reverse the product order when taking its transpose.",
+      "figure": "06-transpose-proof.svg",
+      "frame": 6,
+      "frameTime": 1200,
+      "kind": "Blackboard proof",
+      "caption": "The board argument transposes R\u1d40R and uses (R\u1d40)\u1d40 = R to recover the same product. Board reference: 20:00."
+    },
+    {
+      "id": "vectors-in-the-plane",
+      "start": 1217.29,
+      "title": "A vector space allows linear combinations",
+      "deck": "Start with R\u00b2: all real two-component vectors.",
+      "figure": "07-plane-vectors.svg",
+      "frame": 7,
+      "frameTime": 1590,
+      "kind": "Reconstruction of the board geometry",
+      "caption": "The vectors (3, 2), (\u03c0, e), zero, and the opposite of (3, 2) illustrate the plane R\u00b2 and why zero must be included. Board reference: 26:30."
+    },
+    {
+      "id": "ambient-space",
+      "start": 1603.84,
+      "title": "Count components to identify R\u207f",
+      "deck": "A zero component still counts as a component.",
+      "figure": "08-ambient-space.svg",
+      "frame": 8,
+      "frameTime": 1695,
+      "kind": "Board definition with component diagram",
+      "caption": "R\u207f consists of all real column vectors with n components. The vector (3, 2, 0) belongs to R\u00b3. Board reference: 28:15."
+    },
+    {
+      "id": "quadrant-counterexample",
+      "start": 1791.25,
+      "title": "Why one quadrant is not a vector space",
+      "deck": "Closure under addition alone is not enough.",
+      "figure": "09-quadrant.svg",
+      "frame": 9,
+      "frameTime": 1845,
+      "kind": "Reconstruction of the board counterexample",
+      "caption": "The nonnegative quadrant is closed under addition but fails scalar multiplication by a negative number. The drawn vectors illustrate Strang\u2019s spoken (3, 2) and \u22125 example. Board reference: 30:45."
+    },
+    {
+      "id": "lines-through-zero",
+      "start": 1891.68,
+      "title": "A subspace must keep every linear combination",
+      "deck": "A whole line through the origin works; a shifted line fails.",
+      "figure": "10-subspace-line.svg",
+      "frame": 10,
+      "frameTime": 2140,
+      "kind": "Reconstruction of the board geometry",
+      "caption": "The solid line through zero is a subspace of R\u00b2. The shifted dashed line is not. The plotted equations are illustrative choices matching the lecture\u2019s argument. Board reference: 35:40."
+    },
+    {
+      "id": "subspaces-of-r2-and-r3",
+      "start": 2148.02,
+      "title": "List the possible subspaces in R\u00b2 and R\u00b3",
+      "deck": "Include the zero subspace and the entire ambient space.",
+      "figure": "11-subspace-families.svg",
+      "frame": 11,
+      "frameTime": 2355,
+      "kind": "Board classification with geometric schematics",
+      "caption": "The complete list in R\u00b2 is zero, any line through zero, or the whole plane. In R\u00b3, planes through zero are another possibility. Board reference: 39:15."
+    },
+    {
+      "id": "column-space",
+      "start": 2387.47,
+      "title": "Create a subspace from a matrix\u2019s columns",
+      "deck": "Include all their linear combinations, not only the columns themselves.",
+      "figure": "12-column-space.svg",
+      "frame": 12,
+      "frameTime": 2615,
+      "kind": "Blackboard example with combination diagram",
+      "caption": "The matrix A has columns (1, 2, 4) and (3, 3, 1). Their sum is (4, 5, 5); all their combinations form C(A). Board reference: 43:35."
+    },
+    {
+      "id": "a-plane-in-r3",
+      "start": 2622.4,
+      "title": "See the column space as a plane",
+      "deck": "The number of components and the number of spanning directions differ.",
+      "figure": "13-column-plane.svg",
+      "frame": 13,
+      "frameTime": 2715,
+      "kind": "Reconstruction of the board geometry",
+      "caption": "The two nonparallel columns span a plane through the origin in R\u00b3. The shaded patch represents an infinite plane; the algebraic plane equation is an editorial check. Board reference: 45:15."
+    }
+  ]
+}

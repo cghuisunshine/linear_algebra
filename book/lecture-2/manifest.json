@@ -1,0 +1,120 @@
+{
+  "title": "Lecture 2: Elimination with matrices",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/02.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/916308875ad0523dafbd5b656b8d4887_QVKj3LADCnA.vtt",
+  "captionSha256": "24691acb19c79d716f8801ee15f67acb46bee004171fea3b43ea03f8ae32bd48",
+  "cueCount": 775,
+  "chapters": [
+    {
+      "id": "the-system",
+      "start": 0,
+      "title": "The system and the plan",
+      "deck": "Solve Ax = b by elimination, then back substitution.",
+      "figure": "01-system.svg",
+      "frame": 1,
+      "frameTime": 180,
+      "kind": "Blackboard redraw",
+      "caption": "The original system and coefficient matrix, checked against the board at 3:00."
+    },
+    {
+      "id": "first-pivot",
+      "start": 194.82,
+      "title": "Use the first pivot to remove x",
+      "deck": "The multiplier is the entry to eliminate divided by the pivot.",
+      "figure": "02-first-pivot.svg",
+      "frame": 2,
+      "frameTime": 325,
+      "kind": "Blackboard redraw",
+      "caption": "The first pivot is 1. Subtracting 3 times row 1 from row 2 produces the row (0, 2, \u22122). Board reference: 5:25."
+    },
+    {
+      "id": "upper-triangular",
+      "start": 414.59000000000003,
+      "title": "Use the second pivot to reach U",
+      "deck": "A second elimination step reveals the third pivot.",
+      "figure": "03-upper-triangular.svg",
+      "frame": 5,
+      "frameTime": 850,
+      "kind": "Blackboard redraw",
+      "caption": "The final corrected upper triangular matrix has diagonal pivots 1, 2, and 5. Board reference: 14:10."
+    },
+    {
+      "id": "zero-pivot-position",
+      "start": 634.96,
+      "title": "When a pivot position contains zero",
+      "deck": "Distinguish a repairable row ordering from genuine singularity.",
+      "figure": "04-zero-pivot.svg",
+      "frame": 4,
+      "frameTime": 745,
+      "kind": "Reconstruction of the failure examples",
+      "caption": "The two hypothetical changes Strang discusses at 10:34\u201314:28, worked through with the same elimination rules. The displayed altered states are reconstructed from that discussion."
+    },
+    {
+      "id": "back-substitution",
+      "start": 874.38,
+      "title": "Carry b along, then substitute backward",
+      "deck": "The same row operations turn b into c.",
+      "figure": "05-back-substitution.svg",
+      "frame": 6,
+      "frameTime": 1070,
+      "kind": "Blackboard redraw",
+      "caption": "The augmented calculation gives c = (2, 6, \u221210)\u1d40. The triangular equations and the back-substitution solution are reconstructed from the board at 17:50."
+    },
+    {
+      "id": "rows-and-columns",
+      "start": 1148.78,
+      "title": "Multiplication combines columns or rows",
+      "deck": "The side of multiplication determines which vectors are combined.",
+      "figure": "06-rows-and-columns.svg",
+      "frame": 7,
+      "frameTime": 1440,
+      "kind": "Blackboard redraw",
+      "caption": "The right-column weights (3, 4, 5) and left-row weights (1, 2, 7) come from Strang\u2019s two multiplication examples at 20:42\u201324:24. Board reference: 24:00."
+    },
+    {
+      "id": "elimination-matrices",
+      "start": 1473.16,
+      "title": "Build the elimination matrices",
+      "deck": "Start with the identity and insert the negative multiplier.",
+      "figure": "07-elimination-matrices.svg",
+      "frame": 9,
+      "frameTime": 1925,
+      "kind": "Blackboard redraw",
+      "caption": "E\u2082\u2081 and E\u2083\u2082 encode the two row operations. Their constructions appear at 24:33\u201332:07; the second matrix is visible in the reference frame at 32:05."
+    },
+    {
+      "id": "associativity",
+      "start": 1941.51,
+      "title": "Combine the steps without changing their order",
+      "deck": "Associativity moves the parentheses; it does not reverse the factors.",
+      "figure": "08-associativity.svg",
+      "frame": 10,
+      "frameTime": 2110,
+      "kind": "Blackboard redraw with worked product",
+      "caption": "The associative identity is written on the board at 33:00\u201335:40. The explicit matrix product below it is worked out here from the two matrices displayed in the lecture."
+    },
+    {
+      "id": "permutation-matrices",
+      "start": 2194.55,
+      "title": "Exchange rows or columns with P",
+      "deck": "Left multiplication changes rows; right multiplication changes columns.",
+      "figure": "09-permutations.svg",
+      "frame": 12,
+      "frameTime": 2450,
+      "kind": "Blackboard redraw",
+      "caption": "The two-by-two permutation example at 37:19\u201341:07. The redraw writes out both resulting matrices explicitly."
+    },
+    {
+      "id": "undoing-elimination",
+      "start": 2526.69,
+      "title": "Undo an elimination step with an inverse",
+      "deck": "Add back the multiple that was subtracted.",
+      "figure": "10-inverse.svg",
+      "frame": 14,
+      "frameTime": 2805,
+      "kind": "Blackboard redraw",
+      "caption": "The final inverse calculation, checked against the board at 46:45: the \u22123 in E\u2082\u2081 becomes +3 in its inverse, and the product is I."
+    }
+  ]
+}

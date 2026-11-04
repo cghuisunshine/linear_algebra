@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 28: Similar matrices and Jordan form",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/28.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/fa52863f73125e2c95dabdb7650bdb19_TSdXJw83kyA.vtt",
+  "captionSha256": "2448454638693e1b70acce2f642bab8343babf08124b48d59ab062579f47eac3",
+  "cueCount": 720,
+  "chapters": [
+    {
+      "id": "inverse-preserves-positive-definiteness",
+      "start": 0,
+      "title": "The inverse of a positive definite matrix is positive definite",
+      "deck": "Begin by choosing the test that makes the question easy.",
+      "figure": "01-positive-inverse.svg",
+      "frame": 1,
+      "frameTime": 160,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A real symmetric positive definite matrix has positive eigenvalues; its inverse is symmetric with reciprocal, still positive, eigenvalues Reference: 2:40."
+    },
+    {
+      "id": "sum-of-positive-definite-matrices",
+      "start": 167.56,
+      "title": "The sum is positive definite even when its eigenvalues are unknown",
+      "deck": "Quadratic forms add directly.",
+      "figure": "02-positive-sum.svg",
+      "frame": 2,
+      "frameTime": 250,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For symmetric positive definite A and B of the same size, x\u1d40(A+B)x=x\u1d40Ax+x\u1d40Bx>0 for every nonzero x Reference: 4:10."
+    },
+    {
+      "id": "gram-matrix-is-nonnegative",
+      "start": 271.26,
+      "title": "A\u1d40A is always positive semidefinite",
+      "deck": "Reassociate the product to reveal a squared length.",
+      "figure": "03-gram-length.svg",
+      "frame": 3,
+      "frameTime": 520,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For real m-by-n A and x in R\u207f, x\u1d40A\u1d40Ax=(Ax)\u1d40(Ax)=\u2016Ax\u2016\u00b2\u22650. The Gram matrix A\u1d40A is n-by-n and symmetric Reference: 8:40."
+    },
+    {
+      "id": "full-column-rank-and-least-squares",
+      "start": 531.31,
+      "title": "A\u1d40A is positive definite exactly when the columns of A are independent",
+      "deck": "The only zero-length output must come from the zero input.",
+      "figure": "04-full-column-rank.svg",
+      "frame": 4,
+      "frameTime": 620,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "N(A\u1d40A)=N(A); thus A\u1d40A is positive definite exactly when rank A=n. Full column rank also makes the least-squares minimizer unique Reference: 10:20."
+    },
+    {
+      "id": "similarity-means-change-of-basis",
+      "start": 731.49,
+      "title": "Similar matrices are related by B=M\u207b\u00b9AM",
+      "deck": "M must be invertible; A and B are square of the same size.",
+      "figure": "05-similarity-definition.svg",
+      "frame": 5,
+      "frameTime": 890,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Similarity represents the same linear map in different bases. With x=My, the coordinate matrix in y coordinates is B=M\u207b\u00b9AM Reference: 14:50."
+    },
+    {
+      "id": "a-worked-similarity-transformation",
+      "start": 970.52,
+      "title": "A shear turns a symmetric matrix into [\u22122 \u221215;1 6]",
+      "deck": "The entries can change dramatically while the eigenvalues stay fixed.",
+      "figure": "06-worked-shear.svg",
+      "frame": 6,
+      "frameTime": 1080,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For A=[2 1;1 2] and M=[1 4;0 1], AM=[2 9;1 6] and M\u207b\u00b9AM=[\u22122 \u221215;1 6] Reference: 18:00."
+    },
+    {
+      "id": "the-family-with-distinct-eigenvalues",
+      "start": 1137.57,
+      "title": "The example\u2019s eigenvalues are 3 and 1 in every basis",
+      "deck": "For two-by-two matrices, trace and determinant determine the characteristic polynomial.",
+      "figure": "07-distinct-family.svg",
+      "frame": 7,
+      "frameTime": 1320,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A and B both have trace 4 and determinant 3, so det(tI\u2212A)=det(tI\u2212B)=t\u00b2\u22124t+3. Any two-by-two matrix with distinct eigenvalues 3 and 1 is similar to diag(3,1) Reference: 22:00."
+    },
+    {
+      "id": "proof-and-transformed-eigenvectors",
+      "start": 1334.32,
+      "title": "An eigenvector x of A becomes M\u207b\u00b9x for B",
+      "deck": "Invertibility guarantees that the new eigenvector is nonzero.",
+      "figure": "08-eigenvector-proof.svg",
+      "frame": 8,
+      "frameTime": 1490,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If Ax=\u03bbx and B=M\u207b\u00b9AM, then B(M\u207b\u00b9x)=\u03bb(M\u207b\u00b9x). The characteristic-polynomial identity also preserves algebraic multiplicities Reference: 24:50."
+    },
+    {
+      "id": "diagonalization-makes-the-vectors-simple",
+      "start": 1505.07,
+      "title": "An eigenvector basis makes the matrix diagonal",
+      "deck": "The eigenvectors become coordinate axes.",
+      "figure": "09-eigenvector-coordinates.svg",
+      "frame": 9,
+      "frameTime": 1550,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For S=[1 1;1 \u22121], AS=S diag(3,1). The original eigenvectors become e\u2081 and e\u2082 in S coordinates; in the shear coordinates they become (\u22123,1)\u1d40 and (5,\u22121)\u1d40 Reference: 25:50."
+    },
+    {
+      "id": "repeated-eigenvalues-split-the-family",
+      "start": 1606.08,
+      "title": "Eigenvalues 4 and 4 give two similarity families",
+      "deck": "The scalar matrix 4I stands alone.",
+      "figure": "10-repeated-root-families.svg",
+      "frame": 10,
+      "frameTime": 1780,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The matrices 4I and J=[4 1;0 4] share eigenvalues 4,4 but are not similar: their eigenspace dimensions are two and one respectively Reference: 29:40."
+    },
+    {
+      "id": "a-jordan-chain-replaces-a-missing-eigenvector",
+      "start": 1804.11,
+      "title": "The Jordan block is as close to diagonal as this family can get",
+      "deck": "A generalized eigenvector completes the basis.",
+      "figure": "11-jordan-chain.svg",
+      "frame": 11,
+      "frameTime": 1900,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For J=[4 1;0 4], (J\u22124I)e\u2081=0 and (J\u22124I)e\u2082=e\u2081. The superdiagonal 1 records the link in this length-two chain Reference: 31:40."
+    },
+    {
+      "id": "more-members-of-the-defective-family",
+      "start": 2032.66,
+      "title": "Trace 8 and determinant 16 identify more repeated-root examples",
+      "deck": "Exclude 4I before placing them in the defective family.",
+      "figure": "12-defective-examples.svg",
+      "frame": 12,
+      "frameTime": 2170,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "C=[5 1;\u22121 3] is similar to J via P=[1 1;\u22121 0]. Matrices [4 a;0 4] with a\u22600 and [4 0;17 4] are also in this family Reference: 36:10."
+    },
+    {
+      "id": "a-jordan-block-of-size-three",
+      "start": 2207.05,
+      "title": "Four zero eigenvalues can have two independent eigenvectors",
+      "deck": "The first example has a block of size three and a block of size one.",
+      "figure": "13-three-plus-one.svg",
+      "frame": 13,
+      "frameTime": 2334,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "J\u2083(0)\u2295J\u2081(0) has four zero eigenvalues, rank 2, and two independent eigenvectors. Its square is nonzero but its cube is zero Reference: 38:54."
+    },
+    {
+      "id": "same-eigenvector-count-different-blocks",
+      "start": 2393.86,
+      "title": "Two blocks of size two give a different similarity family",
+      "deck": "Counting eigenvectors does not determine similarity.",
+      "figure": "14-two-by-two-blocks.svg",
+      "frame": 14,
+      "frameTime": 2457,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "J\u2082(0)\u2295J\u2082(0) also has four zero eigenvalues, rank 2, and two independent eigenvectors, but its square is zero. It is not similar to J\u2083(0)\u2295J\u2081(0) Reference: 40:57."
+    },
+    {
+      "id": "what-a-jordan-block-records",
+      "start": 2463.08,
+      "title": "One Jordan block has one independent eigenvector",
+      "deck": "The diagonal gives the eigenvalue; the superdiagonal links the chain.",
+      "figure": "15-jordan-block.svg",
+      "frame": 15,
+      "frameTime": 2530,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "J\u2096(\u03bb) has \u03bb on the diagonal, 1 immediately above it, and zero elsewhere. Its eigenspace has dimension one; ker(J\u2096(\u03bb)\u2212\u03bbI)\u02b3 has dimension min(r,k) Reference: 42:10."
+    },
+    {
+      "id": "jordans-theorem-and-the-field",
+      "start": 2545.78,
+      "title": "Every complex square matrix has a Jordan form",
+      "deck": "The blocks form a diagonal of square blocks.",
+      "figure": "16-jordan-theorem.svg",
+      "frame": 16,
+      "frameTime": 2615,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Over C, every square matrix is similar to a direct sum of Jordan blocks. The same statement holds over any field in which its characteristic polynomial splits Reference: 43:35."
+    },
+    {
+      "id": "diagonalizable-case-and-numerical-sensitivity",
+      "start": 2622.51,
+      "title": "Diagonalization is Jordan form with every block of size one",
+      "deck": "Repeated eigenvalues allow larger blocks, but do not force them.",
+      "figure": "17-diagonalization-and-sensitivity.svg",
+      "frame": 17,
+      "frameTime": 2685,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Distinct eigenvalues guarantee diagonalizability; repeated eigenvalues also allow diagonalizability when there are enough independent eigenvectors. Small perturbations can change Jordan block sizes Reference: 44:45."
+    }
+  ]
+}

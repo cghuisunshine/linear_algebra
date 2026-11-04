@@ -1,0 +1,208 @@
+{
+  "title": "Lecture 13: Quiz 1 review",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-13-quiz-1-review/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/13.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/d83ce5ad4dda5a28a9d90180987c3073_l88D4r74gtM.vtt",
+  "captionSha256": "91ba42ea47ea5d535747284e4e2952a6d43e59b55db8102b414b97180f7448e4",
+  "cueCount": 761,
+  "chapters": [
+    {
+      "id": "dimensions-of-a-span",
+      "start": 0,
+      "title": "Three nonzero vectors can span one, two, or three dimensions",
+      "deck": "Count independent directions, rather than components.",
+      "figure": "01-span-dimensions.svg",
+      "frame": 1,
+      "frameTime": 145,
+      "kind": "Blackboard question with examples",
+      "caption": "For nonzero u, v, w in R\u2077, dim span{u, v, w} can be 1, 2, or 3. Coordinate-vector examples make all three possibilities explicit. Board reference: 2:25."
+    },
+    {
+      "id": "tall-matrix-and-stacked-copy",
+      "start": 149.25,
+      "title": "Stacking a multiple of U adds no new column freedom",
+      "deck": "A five-by-three matrix of rank three has no nonzero null vectors.",
+      "figure": "02-tall-and-stacked.svg",
+      "frame": 2,
+      "frameTime": 360,
+      "kind": "Blackboard rank and block reduction",
+      "caption": "U has shape 5 \u00d7 3 and rank 3. Stacking U above 2U gives a 10 \u00d7 3 matrix B with the same rank and nullspace. Board reference: 6:00."
+    },
+    {
+      "id": "two-by-two-block-reduction",
+      "start": 361.81,
+      "title": "A two-by-two block array has rank six",
+      "deck": "Clear both off-diagonal blocks, then move all zero rows to the bottom.",
+      "figure": "03-block-reduction.svg",
+      "frame": 3,
+      "frameTime": 505,
+      "kind": "Blackboard block calculation",
+      "caption": "C = [U U; U 0] reduces through [U U; 0 \u2212U] to [U 0; 0 U]. Reordering the zero rows produces the actual reduced echelon form. Board reference: 8:25."
+    },
+    {
+      "id": "left-nullspace-dimension",
+      "start": 543.33,
+      "title": "For N(C\u1d40), subtract rank from C\u2019s row count",
+      "deck": "C has ten rows, six columns, and rank six.",
+      "figure": "04-four-dimensions.svg",
+      "frame": 4,
+      "frameTime": 625,
+      "kind": "Blackboard dimension count",
+      "caption": "C is 10 \u00d7 6 of rank 6, so dim N(C\u1d40) = 10 \u2212 6 = 4. Both row and column spaces have dimension 6; N(C) has dimension 0. Board reference: 10:25."
+    },
+    {
+      "id": "read-the-complete-solution",
+      "start": 637.63,
+      "title": "Read rank and nullity from a complete solution",
+      "deck": "The arbitrary directions describe the entire nullspace.",
+      "figure": "05-solution-data.svg",
+      "frame": 5,
+      "frameTime": 805,
+      "kind": "Blackboard reverse problem",
+      "caption": "The given complete solution is x = (2, 0, 0)\u1d40 + c(1, 1, 0)\u1d40 + d(0, 0, 1)\u1d40 for Ax = (2, 4, 2)\u1d40. The two independent free directions give nullity 2 and rank 1. Board reference: 13:25."
+    },
+    {
+      "id": "recover-the-matrix",
+      "start": 824.01,
+      "title": "Recover A one column at a time",
+      "deck": "The particular vector fixes column 1; the null vectors fix columns 2 and 3.",
+      "figure": "06-recovered-matrix.svg",
+      "frame": 6,
+      "frameTime": 945,
+      "kind": "Blackboard column reconstruction",
+      "caption": "A(2, 0, 0)\u1d40 = (2, 4, 2)\u1d40 fixes the first column. The null vectors (1, 1, 0)\u1d40 and (0, 0, 1)\u1d40 force column 2 to be its negative and column 3 to be zero. Board reference: 15:45."
+    },
+    {
+      "id": "solvability-and-full-rank",
+      "start": 953.05,
+      "title": "Solvability asks whether b lies in the column space",
+      "deck": "Distinguish \u201cevery b\u201d from \u201cat most one solution.\u201d",
+      "figure": "07-solvability.svg",
+      "frame": 7,
+      "frameTime": 1085,
+      "kind": "Blackboard consistency with full-rank summary",
+      "caption": "For the reconstructed A, Ax = b is solvable exactly when b is a multiple of (1, 2, 1)\u1d40. The full-rank rules clarify the lecturer\u2019s reminder about r = m and r = n. Board reference: 18:05."
+    },
+    {
+      "id": "square-trivial-nullspaces",
+      "start": 1111.01,
+      "title": "For a square matrix, one trivial nullspace forces the other",
+      "deck": "The square hypothesis makes the two nullities equal.",
+      "figure": "08-square-nullspaces.svg",
+      "frame": 8,
+      "frameTime": 1150,
+      "kind": "Spoken review with dimension argument",
+      "caption": "If A is square and N(A) = {0}, then A has full rank and N(A\u1d40) = {0}. A tall rectangular example shows why the square hypothesis matters. Video reference: 19:10."
+    },
+    {
+      "id": "matrix-subspace-tests",
+      "start": 1151.63,
+      "title": "Neither invertible nor singular matrices form a subspace",
+      "deck": "Containing zero is necessary, but closure under addition is still required.",
+      "figure": "09-subspace-counterexamples.svg",
+      "frame": 9,
+      "frameTime": 1230,
+      "kind": "Spoken review with explicit counterexamples",
+      "caption": "Among five-by-five matrices, the invertible set excludes zero. The singular set includes zero but fails addition: complementary singular diagonal matrices can sum to I\u2085. Video reference: 20:30."
+    },
+    {
+      "id": "nonzero-square-zero",
+      "start": 1234.34,
+      "title": "A nonzero matrix can have square zero",
+      "deck": "Matrix multiplication permits behavior that scalar multiplication does not.",
+      "figure": "10-square-zero.svg",
+      "frame": 10,
+      "frameTime": 1320,
+      "kind": "Blackboard counterexample",
+      "caption": "J = [0 1; 0 0] is nonzero, but J\u00b2 = 0. It sends e\u2082 to e\u2081 and then e\u2081 to zero. Board reference: 22:00."
+    },
+    {
+      "id": "square-independent-columns",
+      "start": 1325.27,
+      "title": "Independent columns solve every square system",
+      "deck": "A square matrix with independent columns is invertible.",
+      "figure": "11-square-solvability.svg",
+      "frame": 11,
+      "frameTime": 1515,
+      "kind": "Spoken true-or-false with rank argument",
+      "caption": "For an m \u00d7 m matrix, independent columns mean rank m. Therefore the column space is R\u1d50, and Ax = b has one solution for every b. Video reference: 25:15."
+    },
+    {
+      "id": "invertible-left-factor",
+      "start": 1526.36,
+      "title": "An invertible left factor leaves the nullspace unchanged",
+      "deck": "Use the factorization instead of multiplying everything out.",
+      "figure": "12-factored-matrix.svg",
+      "frame": 12,
+      "frameTime": 1845,
+      "kind": "Blackboard factored example",
+      "caption": "In this new problem B = CD, where C is an invertible three-by-three matrix and D is already reduced. Thus N(B) = N(D), rank B = 2, and N(B) lies in R\u2074. Board reference: 30:45."
+    },
+    {
+      "id": "special-solutions-of-the-factor",
+      "start": 1849.32,
+      "title": "Read the two special solutions directly from D",
+      "deck": "The free columns are 3 and 4.",
+      "figure": "13-special-solutions.svg",
+      "frame": 13,
+      "frameTime": 1930,
+      "kind": "Blackboard nullspace basis",
+      "caption": "The special solutions are s\u2081 = (1, \u22121, 1, 0)\u1d40 and s\u2082 = (\u22122, 1, 0, 1)\u1d40. Their pivot-coordinate block is \u2212F and their free-coordinate block is I\u2082. Board reference: 32:10."
+    },
+    {
+      "id": "particular-plus-nullspace",
+      "start": 1933.11,
+      "title": "A particular solution plus the nullspace gives every solution",
+      "deck": "The first column of B is exactly the requested right-hand side.",
+      "figure": "14-complete-solution.svg",
+      "frame": 14,
+      "frameTime": 2035,
+      "kind": "Blackboard complete solution",
+      "caption": "For Bx = (1, 0, 1)\u1d40, choose x_p = (1, 0, 0, 0)\u1d40. The complete solution is x_p + cs\u2081 + ds\u2082. A particular solution is a choice, not a unique distinguished vector. Board reference: 33:55."
+    },
+    {
+      "id": "square-row-and-column-spaces",
+      "start": 2202.99,
+      "title": "A square matrix can have different row and column spaces",
+      "deck": "Equal dimensions do not imply equal subspaces.",
+      "figure": "15-row-versus-column.svg",
+      "frame": 15,
+      "frameTime": 2255,
+      "kind": "Spoken review using the earlier counterexample",
+      "caption": "For J = [0 1; 0 0], the column space is span{(1, 0)\u1d40}, while the row space is span{(0, 1)\u1d40}. Both have dimension 1, but they are different lines. Video reference: 37:35."
+    },
+    {
+      "id": "same-four-subspaces",
+      "start": 2282.28,
+      "title": "The same four subspaces need not determine the matrix",
+      "deck": "Nonzero scaling preserves all four spaces; the converse is false.",
+      "figure": "16-shared-subspaces.svg",
+      "frame": 16,
+      "frameTime": 2515,
+      "kind": "Blackboard invertible counterexample with explicit choices",
+      "caption": "A and \u2212A share all four subspaces. Yet A = I\u2086 and B = diag(1, 2, 3, 4, 5, 6) also share all four spaces without being scalar multiples. The explicit diagonal pair expands the lecture\u2019s invertible-matrix argument. Board reference: 41:55."
+    },
+    {
+      "id": "exchange-two-rows",
+      "start": 2603.07,
+      "title": "A row exchange preserves row space and nullspace",
+      "deck": "The other two spaces are permuted and can change as sets.",
+      "figure": "17-row-exchange.svg",
+      "frame": 17,
+      "frameTime": 2638,
+      "kind": "Spoken review with explicit example",
+      "caption": "Swapping rows preserves C(A\u1d40) and N(A). It sends C(A) to PC(A) and N(A\u1d40) to PN(A\u1d40), which need not equal the original sets. The two-by-two example is editorial. Video reference: 43:58."
+    },
+    {
+      "id": "row-space-perpendicular-to-nullspace",
+      "start": 2640.28,
+      "title": "A nonzero row-space vector cannot also be a null vector",
+      "deck": "The dot product links the two spaces in R\u207f.",
+      "figure": "18-orthogonality.svg",
+      "frame": 18,
+      "frameTime": 2835,
+      "kind": "Blackboard closing argument",
+      "caption": "If v = (1, 2, 3)\u1d40 were both a row of A and in N(A), the corresponding component of Av would be 1\u00b2 + 2\u00b2 + 3\u00b2 = 14, contradicting Av = 0. The general row-space argument extends the example. Board reference: 47:15."
+    }
+  ]
+}

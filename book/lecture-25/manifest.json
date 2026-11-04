@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 25: Symmetric matrices and positive definiteness",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/25.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/d214493a108e579197046fc5ba152510_UCc9q_cAhho.vtt",
+  "captionSha256": "d24aa5e299f35350bb3c4613f3757babccfd23ab68cef5238a75d21d585c31a2",
+  "cueCount": 711,
+  "chapters": [
+    {
+      "id": "real-symmetric-matrices",
+      "start": 0,
+      "title": "Real symmetric matrices have real eigenvalues and an orthonormal eigenbasis",
+      "deck": "The defining equation A=A\u1d40 has strong consequences for eigenvalues and eigenvectors.",
+      "figure": "01-symmetric-matrix.svg",
+      "frame": 1,
+      "frameTime": 115,
+      "kind": "Blackboard main facts",
+      "caption": "For a real symmetric matrix A=A\u1d40, all eigenvalues are real and a complete set of eigenvectors can be chosen orthonormal. Board reference: 1:55."
+    },
+    {
+      "id": "orthogonality-and-repeated-eigenvalues",
+      "start": 136.33,
+      "title": "Eigenvectors for distinct eigenvalues are orthogonal; repeated ones allow a choice",
+      "deck": "The identity matrix explains why \u201ccan be chosen\u201d is essential.",
+      "figure": "02-repeated-eigenvalues.svg",
+      "frame": 2,
+      "frameTime": 249,
+      "kind": "Blackboard repeated-root qualification with proof added",
+      "caption": "Every nonzero vector is an eigenvector of I, so arbitrary choices need not be perpendicular. Within a repeated eigenspace one can choose an orthonormal basis; different eigenspaces are already orthogonal. Board reference: 4:09."
+    },
+    {
+      "id": "replace-s-by-an-orthogonal-q",
+      "start": 250.16,
+      "title": "Normalize the eigenvectors and replace S by an orthogonal matrix Q",
+      "deck": "The inverse becomes the transpose: Q\u207b\u00b9=Q\u1d40.",
+      "figure": "03-orthogonal-diagonalization.svg",
+      "frame": 3,
+      "frameTime": 411,
+      "kind": "Blackboard orthonormal eigenvector matrix",
+      "caption": "Ordinary diagonalization is A=S\u039bS\u207b\u00b9. A real symmetric matrix admits orthonormal eigenvectors as columns of Q, giving Q\u1d40Q=I and A=Q\u039bQ\u1d40. Board reference: 6:51."
+    },
+    {
+      "id": "the-spectral-theorem",
+      "start": 412.01,
+      "title": "The spectral theorem writes A=Q\u039bQ\u1d40",
+      "deck": "In principal-axis coordinates, the matrix acts by independent real scalings.",
+      "figure": "04-spectral-theorem.svg",
+      "frame": 4,
+      "frameTime": 535,
+      "kind": "Blackboard spectral theorem with numerical illustration added",
+      "caption": "Q\u039bQ\u1d40 is visibly symmetric because its transpose is the same product. The added example C=[3 1;1 3] uses eigenvalues 4 and 2 and orthonormal directions (1,1)\u1d40/\u221a2 and (1,\u22121)\u1d40/\u221a2. Board reference: 8:55."
+    },
+    {
+      "id": "conjugates-preserve-eigenpairs",
+      "start": 540.77,
+      "title": "Conjugating an eigenpair gives another eigenpair for a real matrix",
+      "deck": "Allow \u03bb and x to be complex while proving that symmetry forces \u03bb to be real.",
+      "figure": "05-conjugate-eigenpairs.svg",
+      "frame": 5,
+      "frameTime": 703,
+      "kind": "Blackboard conjugation step",
+      "caption": "Conjugate Ax=\u03bbx to obtain A\u0304x\u0304=\u03bb\u0304x\u0304. For real A, A\u0304=A, so a nonreal eigenvalue comes with its conjugate and conjugate eigenvector. Board reference: 11:43."
+    },
+    {
+      "id": "symmetry-forces-real-eigenvalues",
+      "start": 704.19,
+      "title": "Symmetry makes \u03bbx*x and \u03bb\u0304x*x equal",
+      "deck": "Use x*=x\u0304\u1d40, the conjugate transpose of the eigenvector.",
+      "figure": "06-real-eigenvalue-proof.svg",
+      "frame": 6,
+      "frameTime": 1006,
+      "kind": "Blackboard proof with intermediate steps arranged",
+      "caption": "From Ax=\u03bbx, x*Ax=\u03bbx*x. Taking the conjugate transpose first gives x*A=\u03bb\u0304x* when A is real symmetric, hence x*Ax=\u03bb\u0304x*x. The common positive factor implies \u03bb=\u03bb\u0304. Board reference: 16:46."
+    },
+    {
+      "id": "the-complex-squared-norm",
+      "start": 1011.74,
+      "title": "The positive quantity is x*x=\u03a3\u2c7c|x\u2c7c|\u00b2",
+      "deck": "Conjugation makes the complex squared norm real and positive for every nonzero vector.",
+      "figure": "07-complex-norm.svg",
+      "frame": 7,
+      "frameTime": 1269,
+      "kind": "Blackboard complex length calculation",
+      "caption": "For x\u2c7c=a\u2c7c+ib\u2c7c, x\u0304\u2c7cx\u2c7c=a\u2c7c\u00b2+b\u2c7c\u00b2. Hence x*x=\u03a3\u2c7c(a\u2c7c\u00b2+b\u2c7c\u00b2)>0 when x\u22600. This is the factor canceled in the real-eigenvalue proof. Board reference: 21:09."
+    },
+    {
+      "id": "hermitian-is-the-complex-analogue",
+      "start": 1272.07,
+      "title": "For complex matrices, replace symmetry by A*=A",
+      "deck": "Conjugate symmetry is the Hermitian condition.",
+      "figure": "08-hermitian-matrices.svg",
+      "frame": 8,
+      "frameTime": 1477,
+      "kind": "Blackboard complex analogue with example added",
+      "caption": "The real-eigenvalue proof works whenever A*=A\u0304\u1d40=A. Such matrices are Hermitian. The added H=[2 i;\u2212i 2] is Hermitian with eigenvalues 1 and 3. Board reference: 24:37."
+    },
+    {
+      "id": "multiply-columns-by-rows",
+      "start": 1480.95,
+      "title": "Expand the spectral factorization into rank-one pieces",
+      "deck": "Multiplying columns by rows gives A=\u03a3\u1d62\u03bb\u1d62q\u1d62q\u1d62\u1d40.",
+      "figure": "09-rank-one-decomposition.svg",
+      "frame": 9,
+      "frameTime": 1620,
+      "kind": "Blackboard column-times-row expansion",
+      "caption": "In Q\u039bQ\u1d40, each eigenvector column pairs with its transposed row and eigenvalue: A=\u03bb\u2081q\u2081q\u2081\u1d40+\u00b7\u00b7\u00b7+\u03bb\u2099q\u2099q\u2099\u1d40. The numeric pieces for C are added. Board reference: 27:00."
+    },
+    {
+      "id": "orthogonal-eigenprojectors",
+      "start": 1620.49,
+      "title": "Each q\u1d62q\u1d62\u1d40 is an orthogonal projector",
+      "deck": "The projectors are symmetric, idempotent, and mutually annihilating.",
+      "figure": "10-eigenprojectors.svg",
+      "frame": 10,
+      "frameTime": 1712,
+      "kind": "Blackboard projection interpretation with identities completed",
+      "caption": "For a unit vector q\u1d62, P\u1d62=q\u1d62q\u1d62\u1d40 satisfies P\u1d62\u00b2=P\u1d62 and P\u1d62\u1d40=P\u1d62. For i\u2260j, P\u1d62P\u2c7c=0 because q\u1d62\u1d40q\u2c7c=0. The complete basis gives \u03a3\u1d62P\u1d62=I. Board reference: 28:32."
+    },
+    {
+      "id": "why-signs-can-be-easier-than-eigenvalues",
+      "start": 1715.22,
+      "title": "Eigenvalue signs can be found without solving a characteristic polynomial",
+      "deck": "Elimination can answer a sign question even when the eigenvalues are hard to compute.",
+      "figure": "11-signs-before-values.svg",
+      "frame": 11,
+      "frameTime": 1910,
+      "kind": "Lecture numerical-method discussion",
+      "caption": "The lecture warns against finding a large matrix\u2019s eigenvalues by forming a high-degree characteristic polynomial and computing its roots. Its next step uses symmetric elimination to count eigenvalue signs. Video reference: 31:50."
+    },
+    {
+      "id": "inertia-matches-pivot-sign-counts",
+      "start": 1910.27,
+      "title": "Symmetric elimination preserves the counts of positive and negative eigenvalues",
+      "deck": "For A=LDL\u1d40 with scalar nonzero pivots, the inertia of A equals the sign counts in D.",
+      "figure": "12-inertia-and-pivots.svg",
+      "frame": 12,
+      "frameTime": 2017,
+      "kind": "Blackboard inertia statement with elimination qualification",
+      "caption": "The same number of positive pivots and positive eigenvalues occurs for symmetric elimination, and likewise for negative ones. The added [1 2;2 1] has pivots 1,\u22123 and eigenvalues 3,\u22121. Board reference: 33:37."
+    },
+    {
+      "id": "shift-to-count-eigenvalues",
+      "start": 2017.49,
+      "title": "Shifting A\u2212tI counts eigenvalues above and below t",
+      "deck": "The eigenvalues shift to \u03bb\u1d62\u2212t; the determinant alone only records their product.",
+      "figure": "13-shift-and-count.svg",
+      "frame": 13,
+      "frameTime": 2098,
+      "kind": "Blackboard shifted-inertia idea with numerical checks added",
+      "caption": "Counting signs for A\u2212tI counts \u03bb\u1d62>t and \u03bb\u1d62<t for the original A. For the later lecture matrix [5 2;2 3], the added tests at t=1,4,7 give positive counts 2,1,0. Board reference: 34:58."
+    },
+    {
+      "id": "positive-definite-means-all-positive",
+      "start": 2100.93,
+      "title": "A positive definite matrix is symmetric with every eigenvalue positive",
+      "deck": "Equivalently, x\u1d40Ax>0 for every nonzero real vector x.",
+      "figure": "14-positive-definiteness.svg",
+      "frame": 14,
+      "frameTime": 2226,
+      "kind": "Blackboard definition with quadratic-form equivalence added",
+      "caption": "The lecture\u2019s positive definite matrices are real symmetric matrices with all \u03bb\u1d62>0, equivalently all scalar LDL\u1d40 pivots positive. The quadratic-form criterion follows from the spectral theorem. Video reference: 37:06."
+    },
+    {
+      "id": "the-five-two-two-three-example",
+      "start": 2226.79,
+      "title": "The lecture example has pivots 5 and 11/5",
+      "deck": "For A=[5 2;2 3], both pivots are positive, so both eigenvalues are positive.",
+      "figure": "15-positive-pivots.svg",
+      "frame": 15,
+      "frameTime": 2331,
+      "kind": "Blackboard positive-definite example with factorization completed",
+      "caption": "Eliminate the lower-left 2 using multiplier 2/5: the second pivot is 3\u2212(2/5)2=11/5. Their product is det A=11. Board reference: 38:51."
+    },
+    {
+      "id": "the-eigenvalues-are-four-plus-or-minus-root-five",
+      "start": 2331.82,
+      "title": "The eigenvalues are 4\u00b1\u221a5, with the same positive sign count",
+      "deck": "Pivots and eigenvalues share their product and sign counts, but not their values.",
+      "figure": "16-eigenvalues-and-pivots.svg",
+      "frame": 16,
+      "frameTime": 2398,
+      "kind": "Blackboard characteristic polynomial and roots",
+      "caption": "det(A\u2212\u03bbI)=\u03bb\u00b2\u22128\u03bb+11, so \u03bb=4\u00b1\u221a5. Both roots are positive. Their product 11 agrees with the pivot product 5(11/5), while their values differ. Board reference: 39:58."
+    },
+    {
+      "id": "leading-principal-minors-complete-the-test",
+      "start": 2399.34,
+      "title": "Test every leading principal determinant, not just det A",
+      "deck": "For real symmetric A, positive definiteness is equivalent to \u0394\u2081,\u2026,\u0394\u2099 all being positive.",
+      "figure": "17-leading-principal-minors.svg",
+      "frame": 17,
+      "frameTime": 2613,
+      "kind": "Blackboard determinant test with terminology clarified",
+      "caption": "For [5 2;2 3], \u0394\u2081=5 and \u0394\u2082=11 pass. For diag(\u22121,\u22123), \u0394\u2081=\u22121 fails even though det A=3>0. The test uses upper-left leading principal minors, not arbitrary subdeterminants. Board reference: 43:33."
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A standalone study edition of Gilbert Strang's MIT 18.06 Linear Algebra lectures, with all 35 original lecture transcripts, timestamp navigation, and videos.">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>{{PAGE_TITLE}}</title>
+  <style>
+    :root{--paper:#f8f7f3;--surface:#fffefa;--ink:#242923;--muted:#687066;--rule:#dfE2d8;--green:#305544;--wash:#e9eee6;--ochre:#b57c34;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+    *{box-sizing:border-box}html{overflow-x:clip}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55}button,input{font:inherit}button,a,input{touch-action:manipulation}button,a{-webkit-tap-highlight-color:transparent}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ochre);outline-offset:4px}button:disabled{opacity:.38;cursor:default}button:disabled:hover{background:inherit}.icon{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}button{border:0;background:none}.skip{position:fixed;left:1rem;top:-80px;background:var(--green);color:white;padding:12px;z-index:20}.skip:focus{top:1rem}[hidden]{display:none!important}
+    .sidebar{width:280px;position:fixed;inset:0 auto 0 0;background:#f0f1eb;border-right:1px solid var(--rule);display:flex;flex-direction:column;z-index:10}.brand{padding:30px 26px 24px;border-bottom:1px solid var(--rule)}.brand-line{display:flex;align-items:center;gap:12px}.brand-mark{width:36px;height:38px;display:grid;grid-template-columns:repeat(2,6px);gap:5px;place-content:center;border-left:2px solid var(--green);border-right:2px solid var(--green);color:var(--green)}.brand-mark i{width:6px;height:6px;background:var(--green);border-radius:1px}.brand-name{font-size:22px;font-weight:650;letter-spacing:-.7px}.brand-label{display:block;font-size:10px;letter-spacing:1.7px;color:var(--muted);font-weight:550;margin-top:1px}.course-caption{margin:19px 0 0;font-family:var(--serif);font-size:19px}.course-caption small{font-family:var(--sans);display:block;font-size:12px;color:var(--muted);margin-top:3px}.nav-tools{padding:21px 18px 12px}.search-field{display:flex;gap:9px;align-items:center;border:1px solid #d5d9cf;border-radius:5px;background:var(--surface);padding:8px 10px}.search-field .icon{width:15px;height:15px;color:var(--muted)}.search-field input{min-width:0;width:100%;background:transparent;border:0;outline:none;color:var(--ink);font-size:12px}.search-field:focus-within{outline:2px solid var(--green);outline-offset:2px}.search-field input:focus-visible{outline:none}.search-field input::placeholder{color:#777f73}.nav-heading{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:600;letter-spacing:1.35px;color:var(--muted);padding:19px 7px 0}.nav-heading span:last-child{letter-spacing:0;font-size:11px;font-weight:400}.lecture-nav{overflow-y:auto;flex:1;padding:0 11px 16px;scrollbar-width:thin;scrollbar-color:#c9cfc3 transparent}.lecture-link{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:4px;margin:2px 0;line-height:1.45;position:relative;text-decoration:none!important}.lecture-link:hover{background:#e6e9df}.lecture-link[aria-current="page"]{background:var(--green);color:white}.nav-number{font-size:11px;font-variant-numeric:tabular-nums;color:#77816e;min-width:25px;padding-top:1px}.lecture-link[aria-current="page"] .nav-number{color:#c8dbc6}.nav-title{font-size:12px}.completed-dot{position:absolute;right:6px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--ochre)}.group-label{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#7a8373;margin:20px 13px 8px}.nav-empty{color:var(--muted);padding:15px;font-size:12px}.progress-box{padding:18px 25px 20px;border-top:1px solid var(--rule);background:#f0f1eb}.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:9px}.progress-track{height:3px;width:100%;background:#d8ded1}.progress-track span{height:100%;background:var(--green);display:block;transition:width .2s}
+    main{margin-left:280px;max-width:1640px;padding:0 42px 28px}.topbar{height:79px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px}.eyebrow{font-size:10px;letter-spacing:1.75px;text-transform:uppercase;font-weight:550;color:var(--muted)}.topbar .eyebrow{display:flex;align-items:center;gap:9px}.topbar .eyebrow i{width:4px;height:4px;background:var(--ochre);border-radius:50%}.topbar-actions{display:flex;gap:18px;align-items:center;font-size:11px;color:var(--muted)}.topbar-actions a{display:flex;align-items:center;gap:6px}.topbar-actions .icon{width:13px;height:13px}.icon-button{padding:6px;border-radius:4px}.icon-button:hover{background:var(--wash)}.hero{padding:30px 0 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:22px}.hero h1{font-family:var(--serif);font-size:48px;font-weight:400;letter-spacing:-1.5px;line-height:1.12;margin:0 0 9px}.hero p{font-size:12px;color:var(--muted);margin:0}.hero p span{display:inline-block;width:3px;height:3px;background:#aab09f;border-radius:50%;margin:0 10px 3px}.edition-stamp{display:flex;align-items:center;gap:7px;color:var(--green);font-size:10px;letter-spacing:.5px;margin-bottom:4px}.edition-stamp .icon{width:15px;height:15px}.lesson-heading{border-top:1px solid var(--rule);padding:23px 0 21px;display:flex;align-items:center;gap:19px}.lesson-number{font-family:var(--serif);font-size:43px;line-height:1;color:var(--ochre);min-width:48px;font-style:italic}.lesson-heading h2{font-size:21px;font-weight:500;letter-spacing:-.4px;line-height:1.3;margin:0 0 5px}.lesson-meta{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:9px}.tiny-dot{width:3px;height:3px;border-radius:50%;background:#adb3a4}.complete-btn{margin-left:auto;display:flex;align-items:center;gap:7px;border:1px solid #cdd5c7;padding:8px 11px;border-radius:4px;font-size:11px;flex-shrink:0}.complete-btn:hover{background:var(--wash)}.complete-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}.complete-btn .icon{width:14px;height:14px}
+    .study-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:25px;align-items:start}.video-frame{position:relative;aspect-ratio:4/3;background:#1b211c;border-radius:5px;overflow:hidden;border:1px solid #252e24}.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.67)}.video-frame video{width:100%;height:100%;display:block;position:relative;object-fit:contain}.poster-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,16,10,.8),transparent 52%)}.video-tag{position:absolute;left:18px;top:16px;background:#f8f7f3e8;color:#324032;font-size:9px;letter-spacing:1.3px;padding:5px 8px;border-radius:2px}.play-btn{position:absolute;inset:0;width:100%;display:flex;align-items:center;justify-content:center;color:white}.play-circle{width:62px;height:62px;border-radius:50%;background:#f8f7f3;display:grid;place-items:center;color:var(--green);box-shadow:0 3px 24px #0003;transition:transform .2s}.play-btn:hover .play-circle{transform:scale(1.07)}.play-circle .icon{width:23px;height:23px;fill:currentColor;margin-left:3px}.video-caption{position:absolute;bottom:18px;left:20px;right:20px;color:#fff;pointer-events:none}.video-caption strong{font-family:var(--serif);font-size:23px;font-weight:400;display:block}.video-caption span{font-size:10px;color:#d3dbce;letter-spacing:.4px;display:block;margin-top:3px}.video-credits{display:flex;justify-content:space-between;gap:16px;margin-top:11px;color:var(--muted);font-size:10px}.video-credits a{display:inline-flex;align-items:center;gap:4px}.video-credits .icon{width:12px;height:12px}.video-error{border:1px solid #dfcbaa;background:#f5eee1;color:#67502e;padding:10px 12px;font-size:12px;margin-top:12px;border-radius:4px}.video-error a{text-decoration:underline}.study-note{border-top:1px solid var(--rule);margin-top:24px;padding:18px 0}.study-note h3{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 7px;font-weight:600}.study-note p{font-size:12px;color:var(--muted);margin:0;line-height:1.85}.study-note a{color:var(--green);text-decoration:underline;text-underline-offset:3px}.shortcuts{display:flex;gap:17px;color:#77816f;font-size:10px;margin-top:13px}.shortcuts kbd{font-family:var(--sans);font-size:10px;padding:1px 5px;border:1px solid #d5dbce;border-radius:3px;margin-right:4px;background:var(--surface)}
+    .transcript-panel{background:var(--surface);border:1px solid var(--rule);border-radius:5px;overflow:hidden}.transcript-top{padding:17px 18px 12px;border-bottom:1px solid var(--rule)}.transcript-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.transcript-title h3{font-size:13px;font-weight:550;margin:0;display:flex;align-items:center;gap:7px}.transcript-title h3 .icon{width:15px;height:15px;color:var(--green)}.transcript-title button{font-size:10px;color:var(--muted);display:flex;gap:4px;align-items:center;padding:3px 0}.transcript-title button .icon{width:13px;height:13px}.caption-label{font-size:10px;color:var(--muted);margin:4px 0 12px}.transcript-search{display:flex;gap:6px;align-items:center}.transcript-search .search-field{flex:1;padding:7px 9px;border-color:#e0e4d9;background:var(--paper)}.match-tools{display:flex;align-items:center;gap:1px}.match-count{font-size:10px;color:var(--muted);white-space:nowrap;margin:0 4px}.match-tools button{padding:3px}.match-tools .icon{width:14px;height:14px}.transcript-options{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;color:var(--muted);font-size:10px}.transcript-options label{display:flex;align-items:center;gap:5px;cursor:pointer}.transcript-options input{accent-color:var(--green);margin:0;width:11px;height:11px}.transcript-scroll{height:465px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d5dbce transparent;padding:10px 17px 22px;scroll-behavior:smooth}.transcript-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:11px 6px 11px 0;border-bottom:1px solid #eeefe8;border-radius:3px;scroll-margin:12px}.transcript-row:last-child{border-bottom:0}.timestamp{font-variant-numeric:tabular-nums;font-size:10px;color:#7b846f;text-align:left;align-self:start;padding:3px 0;position:sticky;top:2px}.timestamp:hover{color:var(--green);text-decoration:underline}.transcript-text{font-size:12px;line-height:1.95;margin:0;color:#41473c;overflow-wrap:anywhere}.transcript-row.active{background:#edf2e8;box-shadow:-3px 0 var(--green);padding-left:7px}.transcript-row.active .timestamp{color:var(--green)}.transcript-row.search-current{background:#fbf2db}.transcript-text mark{background:#f6dfa6;color:inherit;border-radius:2px;padding:1px 0}.transcript-no-results{color:var(--muted);font-size:12px;padding:16px 7px}.transcript-bottom{display:flex;justify-content:space-between;gap:10px;padding:10px 18px;border-top:1px solid var(--rule);color:var(--muted);font-size:9px}.transcript-bottom a{display:flex;gap:4px;align-items:center}.transcript-bottom .icon{width:11px;height:11px}
+    .lesson-pagination{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:27px 0 29px;padding-top:21px;border-top:1px solid var(--rule)}.page-link{display:flex;align-items:center;gap:12px;text-align:left;padding:2px 0}.page-link.next{justify-content:flex-end;text-align:right}.page-link .icon{width:17px;height:17px;color:var(--green)}.page-link small{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}.page-link strong{font-size:12px;font-weight:450;line-height:1.4;display:block}.page-link:hover strong{text-decoration:underline}footer{border-top:1px solid var(--rule);padding-top:16px;display:flex;justify-content:space-between;gap:30px;align-items:flex-start;font-size:10px;line-height:1.7;color:#747d6b}footer p{margin:0;max-width:740px}footer a{text-decoration:underline;text-underline-offset:2px}.license{flex-shrink:0;font-size:9px;letter-spacing:.3px}.license .icon{width:13px;height:13px;margin-right:3px}.backdrop{display:none}.toast{position:fixed;bottom:25px;left:calc(50% + 140px);transform:translateX(-50%);padding:10px 18px;background:var(--green);color:white;box-shadow:0 4px 18px #0002;border-radius:4px;font-size:12px;z-index:30}
+    body.reading .study-grid{grid-template-columns:1fr}body.reading .video-column{display:none}body.reading .transcript-scroll{height:65vh;max-width:850px;margin:auto;padding:20px 30px}body.reading .transcript-text{font-size:16px;line-height:1.95}body.reading .transcript-top,body.reading .transcript-bottom{padding-left:30px;padding-right:30px}
+    @media(min-width:1600px){main{padding-left:60px;padding-right:60px}.hero{padding-top:40px;padding-bottom:36px}.transcript-scroll{height:535px}.study-grid{gap:32px}}
+    @media(max-width:1200px){.sidebar{width:245px}.brand{padding-left:22px}main{margin-left:245px;padding-left:28px;padding-right:28px}.study-grid{grid-template-columns:minmax(0,1fr)}.video-column{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(180px,1fr);gap:0 22px;align-items:start}.video-frame{grid-column:1;grid-row:1}.video-credits{grid-column:1;grid-row:2}.study-note{grid-column:2;grid-row:1/3;margin:0;padding:3px 0;border:0}.transcript-scroll{height:400px}.hero h1{font-size:43px}.toast{left:calc(50% + 122px)}.edition-stamp{display:none}}
+    @media(max-width:800px){.sidebar{width:280px;transform:translateX(-100%);transition:transform .2s}.nav-open .sidebar{transform:translateX(0)}.nav-open .backdrop{display:block;position:fixed;inset:0;background:#18201480;z-index:9}.topbar{height:63px;gap:12px;justify-content:flex-start}.topbar .eyebrow{font-size:9px;letter-spacing:1px;flex:1}.topbar-actions{gap:11px}.topbar-actions .source-text{display:none}.topbar-actions a .icon{width:16px;height:16px}main{margin-left:0;padding:0 23px 24px}.hero{padding:25px 0}.hero h1{font-size:44px}.toast{left:50%;max-width:90vw;white-space:nowrap}}
+    @media(max-width:560px){main{padding:0 18px 22px}.topbar-actions{gap:5px}.hero h1{font-size:39px}.hero p{font-size:11px;max-width:270px;line-height:1.9}.hero p span{margin:0 6px 3px}.lesson-heading{gap:13px;padding:20px 0 17px;flex-wrap:wrap}.lesson-heading h2{font-size:19px}.lesson-number{font-size:34px;min-width:37px}.lesson-title-block{flex:1;min-width:200px}.complete-btn{margin-left:50px;padding:6px 9px;font-size:10px}.video-column{display:block}.video-caption strong{font-size:21px}.video-caption{bottom:15px;left:17px}.video-tag{left:14px;top:12px}.study-note{margin-top:19px;padding:15px 0 0;border-top:1px solid var(--rule)}.shortcuts{display:none}.study-grid{gap:19px}.transcript-scroll{height:440px;padding-left:13px;padding-right:13px}.transcript-text{font-size:13px}.transcript-top{padding:15px 14px 12px}.lesson-pagination{gap:22px;margin-top:22px}.page-link{gap:7px}.page-link strong{font-size:11px}footer{display:block;font-size:9px}.license{margin-top:12px}body.reading .transcript-scroll{padding:12px 15px}body.reading .transcript-text{font-size:14px}.transcript-bottom{padding:10px 14px;font-size:8px}}
+    .nav-toggle{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.topbar .eyebrow{flex:1}
+    @media(min-width:801px){body.nav-collapsed .sidebar{transform:translateX(-100%);visibility:hidden}body.nav-collapsed main{margin-left:0}body.nav-collapsed .toast{left:50%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+    @media print{@page{margin:18mm}.sidebar,.topbar,.complete-btn,.video-column,.transcript-search,.transcript-options,.transcript-title button,.lesson-pagination,.toast,.backdrop,.edition-stamp{display:none!important}body{background:white;color:black}main{margin:0;max-width:none;padding:0}.hero{padding:0 0 15px}.hero h1{font-size:30px}.lesson-heading{padding:15px 0}.lesson-heading h2{font-size:20px}.study-grid{display:block}.transcript-panel{border:0;overflow:visible}.transcript-top{padding:0 0 8px}.transcript-scroll,body.reading .transcript-scroll{height:auto;max-height:none;overflow:visible;padding:0;max-width:none}.transcript-row{break-inside:avoid;box-shadow:none!important;background:none!important;padding-left:0!important}.timestamp{position:static;font-size:9px}.transcript-text,body.reading .transcript-text{font-size:10pt;line-height:1.7}.transcript-row[hidden]{display:grid!important}mark{background:none!important}.transcript-bottom{padding-left:0;padding-right:0}footer{display:block}.license{margin-top:8px}a{color:black}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lecture-title">Skip to lecture</a>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 13h10v8H7z"/><path d="M17 11h.1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 14 8-14 8Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-license" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 9a3 3 0 1 0 0 6m7-6a3 3 0 1 0 0 6"/></symbol>
+  </defs></svg>
+  <button class="backdrop" id="backdrop" aria-label="Close lecture navigation" tabindex="-1"></button>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+    <div class="brand">
+      <div class="brand-line"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="brand-name">18.06<span class="brand-label">THE STRANG LECTURES</span></div></div>
+      <p class="course-caption">Linear Algebra<small>Professor Gilbert Strang</small></p>
+    </div>
+    <div class="nav-tools"><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="course-search" aria-label="Search lecture titles and transcripts" placeholder="Search the course…" autocomplete="off"><span style="font-size:10px;color:var(--muted)" aria-hidden="true">/</span></div><div class="nav-heading">LECTURES<span id="lecture-count">35 lectures</span></div></div>
+    <nav id="lecture-nav" class="lecture-nav" aria-label="Lectures"></nav>
+    <div class="progress-box"><div class="progress-label"><span>Your progress</span><span id="progress-text">0 / 35</span></div><div class="progress-track" id="course-progress" role="progressbar" aria-label="Lectures completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0"><span id="progress-bar" style="width:0"></span></div></div>
+  </aside>
+  <main id="main">
+    <header class="topbar"><button class="icon-button nav-toggle" id="menu-button" aria-label="Open lecture navigation" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button><div class="eyebrow">A PERSONAL STUDY EDITION<i></i>18.06</div><div class="topbar-actions"><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener noreferrer" aria-label="View original MIT OpenCourseWare course"><span class="source-text">Original course</span><svg class="icon"><use href="#i-external"/></svg></a><button class="icon-button" id="print-button" aria-label="Print current lecture transcript" title="Print current lecture"><svg class="icon"><use href="#i-print"/></svg></button></div></header>
+    <section class="hero" aria-labelledby="course-title"><div><h1 id="course-title">Linear Algebra</h1><p>Gilbert Strang<span></span>MIT OpenCourseWare<span></span>Spring 2010</p></div><div class="edition-stamp"><svg class="icon"><use href="#i-book"/></svg>35 ORIGINAL LECTURES</div></section>
+    <section aria-labelledby="lecture-title">
+      <div class="lesson-heading"><span class="lesson-number" id="lesson-number" aria-hidden="true">01</span><div class="lesson-title-block"><h2 id="lecture-title" tabindex="-1">The geometry of linear equations</h2><div class="lesson-meta"><span id="lesson-position">LECTURE 1 OF 35</span><span class="tiny-dot"></span><span id="lesson-duration"></span></div></div><button class="complete-btn" id="complete-button" aria-pressed="false"><svg class="icon"><use href="#i-check"/></svg><span id="complete-label">Mark complete</span></button></div>
+      <div class="study-grid">
+        <div class="video-column"><div class="video-frame" id="video-frame"></div><div class="video-credits"><span>Original lecture · Recorded Fall 1999</span><a id="youtube-link" href="https://www.youtube.com/watch?v=J7DzL2_Na80" target="_blank" rel="noopener noreferrer">Watch on YouTube<svg class="icon"><use href="#i-external"/></svg></a></div><div class="video-error" id="video-error" role="status" hidden>The original video could not load. <a id="fallback-link" target="_blank" rel="noopener noreferrer">Watch this lecture on YouTube ↗</a></div><div class="study-note"><h3>The lecture, in Strang’s words</h3><p>Read the complete official English captions alongside the original video. Select any timestamp to jump to that moment.</p><p style="margin-top:9px">Wording is preserved as published by MIT OpenCourseWare; caption line breaks are reflowed. Blackboard work is visible in the video.</p><p id="book-edition-link" style="margin-top:12px" hidden><a href="lecture-1-book.html">Read the illustrated book edition →</a></p><div class="shortcuts"><span><kbd>/</kbd>Search course</span><span><kbd>Esc</kbd>Close menu</span></div></div></div>
+        <section class="transcript-panel" aria-labelledby="transcript-heading"><div class="transcript-top"><div class="transcript-title"><h3 id="transcript-heading"><svg class="icon"><use href="#i-book"/></svg>Lecture transcript</h3><button id="reading-button" aria-pressed="false" title="Toggle reading view"><svg class="icon"><use href="#i-expand"/></svg><span id="reading-label">Reading view</span></button></div><p class="caption-label">Official MIT captions · Original wording</p><div class="transcript-search"><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="transcript-search" aria-label="Find in current lecture transcript" placeholder="Find in this lecture…" autocomplete="off"></div><div class="match-tools" id="match-tools" hidden><span class="match-count" id="match-count" aria-live="polite"></span><button id="match-prev" aria-label="Previous transcript match"><svg class="icon"><use href="#i-up"/></svg></button><button id="match-next" aria-label="Next transcript match"><svg class="icon"><use href="#i-down"/></svg></button></div></div><div class="transcript-options"><span>Select a timestamp to seek</span><label><input id="follow-video" type="checkbox">Follow video</label></div></div><div class="transcript-scroll" id="transcript-scroll" tabindex="0" aria-label="Scrollable lecture transcript"></div><div class="transcript-bottom"><span id="transcript-stats"></span><a id="pdf-link" target="_blank" rel="noopener noreferrer">MIT transcript PDF<svg class="icon"><use href="#i-external"/></svg></a></div></section>
+      </div>
+      <nav class="lesson-pagination" aria-label="Previous and next lecture"><button class="page-link previous" id="prev-button"><svg class="icon" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg><span><small id="prev-kicker">PREVIOUS LECTURE</small><strong id="prev-title"></strong></span></button><button class="page-link next" id="next-button"><span><small id="next-kicker">NEXT LECTURE</small><strong id="next-title"></strong></span><svg class="icon"><use href="#i-arrow"/></svg></button></nav>
+    </section>
+    <footer><p>Gilbert Strang. <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener noreferrer">18.06 Linear Algebra</a>. Spring 2010. Massachusetts Institute of Technology: MIT OpenCourseWare.<br>Independent study edition. Presentation adapted; lecture caption wording retained. No MIT endorsement.</p><a class="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><svg class="icon"><use href="#i-license"/></svg>CC BY-NC-SA 4.0</a></footer>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p style="margin:30px">This study reader needs JavaScript to display the embedded transcripts. The original lectures are available at <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/">MIT OpenCourseWare</a>.</p></noscript>
+  <script id="course-data" type="application/json">__LECTURE_DATA__</script>
+  <script>
+    'use strict';
+    const course = JSON.parse(document.getElementById('course-data').textContent);
+    const lectures = course.lectures;
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const clock = seconds => {const n=Math.floor(seconds);return `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;};
+    const normalize = text => text.replace(/\s+/g,' ').trim();
+    const shortTitle = lecture => lecture.title.replace(/^Lecture \d+b?: /,'');
+    const label = lecture => lecture.id.padStart(2,'0');
+    const storage = {get(key,fallback){try{return JSON.parse(localStorage.getItem('strang-'+key)) ?? fallback;}catch{return fallback;}},set(key,value){try{localStorage.setItem('strang-'+key,JSON.stringify(value));}catch{}}};
+    let completed = new Set(storage.get('completed',[]).filter(id => lectures.some(l => l.id === id)));
+    let current = 0, groups = [], groupMatches = [], matchIndex = -1, video = null, captionBlob = null, toastTimer;
+    const lectureSearch = lectures.map(l => normalize(l.title+' '+l.cues.map(c=>c.text).join(' ')).toLocaleLowerCase());
+    function showToast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600);}
+    const mobileNavigation=window.matchMedia('(max-width:800px)');
+    document.body.classList.toggle('nav-collapsed',storage.get('navCollapsed',false)===true);
+    function updateNavigation(){
+      const visible=mobileNavigation.matches?document.body.classList.contains('nav-open'):!document.body.classList.contains('nav-collapsed');
+      $('sidebar').inert=!visible;
+      $('sidebar').setAttribute('aria-hidden',String(!visible));
+      $('menu-button').setAttribute('aria-expanded',String(visible));
+      const action=visible?'Collapse lecture navigation':'Expand lecture navigation';
+      $('menu-button').setAttribute('aria-label',action);$('menu-button').title=action;
+    }
+    function openNavigation(){
+      if(mobileNavigation.matches)document.body.classList.add('nav-open');
+      else{document.body.classList.remove('nav-collapsed');storage.set('navCollapsed',false);}
+      updateNavigation();
+    }
+    function closeMenu(){document.body.classList.remove('nav-open');updateNavigation();}
+    function renderNavigation(){
+      const query=normalize($('course-search').value).toLocaleLowerCase();
+      let html='', count=0;
+      lectures.forEach((lecture,index)=>{
+        if(query && !lectureSearch[index].includes(query)) return;
+        count++;
+        if(!query && ['1','14','21','25'].includes(lecture.id)) html+=`<div class="group-label">Lectures ${lecture.id==='1'?'01–13':lecture.id==='14'?'14–20':lecture.id==='21'?'21–24b':'25–34'}</div>`;
+        html+=`<a class="lecture-link" href="#lecture-${lecture.id}" data-index="${index}" ${index===current?'aria-current="page"':''}><span class="nav-number">${esc(label(lecture))}</span><span class="nav-title">${esc(shortTitle(lecture))}</span>${completed.has(lecture.id)?'<span class="completed-dot" aria-label="Completed"></span>':''}</a>`;
+      });
+      $('lecture-nav').innerHTML=html || '<p class="nav-empty">No lectures match your search.</p>';
+      $('lecture-count').textContent=query?`${count} found`:`${lectures.length} lectures`;
+      $('progress-text').textContent=`${completed.size} / ${lectures.length}`;
+      $('progress-bar').style.width=`${completed.size/lectures.length*100}%`;
+      $('course-progress').setAttribute('aria-valuenow',completed.size);
+    }
+    function makeGroups(cues){
+      const result=[];let group=null;
+      for(const cue of cues){
+        const sentenceEnded=group && /[.!?]["')\]]?\s*$/.test(group.cues[group.cues.length-1].text);
+        if(!group || (cue.start-group.start>=30 && sentenceEnded)){group={start:cue.start,end:cue.end,cues:[]};result.push(group);}
+        group.end=cue.end;group.cues.push(cue);
+      }
+      return result.map(group=>({...group,text:normalize(group.cues.map(c=>c.text).join(' '))}));
+    }
+    function highlight(text,query){
+      if(!query)return esc(text);
+      const lower=text.toLocaleLowerCase(),needle=query.toLocaleLowerCase();let cursor=0,out='',at;
+      while((at=lower.indexOf(needle,cursor))!==-1){out+=esc(text.slice(cursor,at))+'<mark>'+esc(text.slice(at,at+query.length))+'</mark>';cursor=at+query.length;}
+      return out+esc(text.slice(cursor));
+    }
+    function renderTranscript(){
+      const query=normalize($('transcript-search').value);groupMatches=[];matchIndex=-1;
+      $('transcript-scroll').innerHTML=groups.map((group,index)=>{
+        if(query && group.text.toLocaleLowerCase().includes(query.toLocaleLowerCase()))groupMatches.push(index);
+        return `<div class="transcript-row" id="transcript-${index}"><button class="timestamp" data-seek="${group.start}" aria-label="Play lecture from ${clock(group.start)}">${clock(group.start)}</button><p class="transcript-text">${highlight(group.text,query)}</p></div>`;
+      }).join('');
+      $('match-tools').hidden=!query;
+      $('match-prev').disabled=$('match-next').disabled=!groupMatches.length;
+      $('match-count').textContent=query?'0 matches':'';
+      if(groupMatches.length)jumpMatch(0);
+    }
+    function jumpMatch(step){
+      if(!groupMatches.length)return;
+      $('transcript-scroll').querySelector('.search-current')?.classList.remove('search-current');
+      matchIndex=matchIndex<0?0:(matchIndex+step+groupMatches.length)%groupMatches.length;
+      const row=$(`transcript-${groupMatches[matchIndex]}`);row.classList.add('search-current');
+      $('transcript-scroll').scrollTop=Math.max(0,row.offsetTop-$('transcript-scroll').offsetTop-12);
+      $('match-count').textContent=`${matchIndex+1} / ${groupMatches.length}`;
+    }
+    function setCompletedUI(){const yes=completed.has(lectures[current].id);$('complete-button').setAttribute('aria-pressed',yes);$('complete-label').textContent=yes?'Completed':'Mark complete';}
+    function removePlayer(){if(video){video.pause();video.removeAttribute('src');video.load();video=null;}if(captionBlob){URL.revokeObjectURL(captionBlob);captionBlob=null;}}
+    function renderPoster(){
+      const lecture=lectures[current];
+      $('video-frame').innerHTML=`<img class="poster" src="${lecture.poster}" alt="Original video still of Gilbert Strang teaching at the blackboard"><div class="poster-shade"></div><span class="video-tag">MIT OPENCOURSEWARE · 18.06</span><button class="play-btn" id="play-button" aria-label="Play ${esc(lecture.title)}"><span class="play-circle"><svg class="icon"><use href="#i-play"/></svg></span></button><div class="video-caption"><strong>Gilbert Strang</strong><span>Lecture ${esc(lecture.id)} · Linear Algebra</span></div>`;
+      $('play-button').addEventListener('click',()=>startVideo(0));
+    }
+    function vttTime(seconds){const ms=Math.round(seconds*1000);return `${String(Math.floor(ms/3600000)).padStart(2,'0')}:${String(Math.floor(ms/60000)%60).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}.${String(ms%1000).padStart(3,'0')}`;}
+    function startVideo(at){
+      document.body.classList.remove('reading');updateReadingUI();
+      const lecture=lectures[current];
+      if(video){video.currentTime=at;video.play().catch(()=>{});setActive(at,true);return;}
+      video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=lecture.poster;video.setAttribute('aria-label',lecture.title);
+      const cues=lecture.cues.map((c,i)=>`${i+1}\n${vttTime(c.start)} --> ${vttTime(c.end)}\n${c.text}`).join('\n\n');
+      captionBlob=URL.createObjectURL(new Blob(['WEBVTT\n\n'+cues+'\n'],{type:'text/vtt'}));
+      const track=document.createElement('track');track.kind='captions';track.label='Official English captions';track.srclang='en';track.src=captionBlob;video.appendChild(track);
+      video.addEventListener('loadedmetadata',()=>{if(at)video.currentTime=at;},{once:true});
+      video.addEventListener('timeupdate',()=>setActive(video.currentTime,$('follow-video').checked));
+      video.addEventListener('error',()=>{$('video-error').hidden=false;});
+      video.src=lecture.videoUrl;
+      $('video-frame').replaceChildren(video);$('video-error').hidden=false;
+      $('video-error').innerHTML=`Video loading requires an internet connection. <a href="https://www.youtube.com/watch?v=${lecture.videoId}&t=${Math.floor(at)}s" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>`;
+      video.addEventListener('playing',()=>{$('video-error').hidden=true;});
+      video.play().catch(()=>{});setActive(at,true);
+    }
+    function setActive(time,follow){
+      let index=-1;for(let i=0;i<groups.length;i++){if(groups[i].start<=time)index=i;else break;}
+      const old=$('transcript-scroll').querySelector('.active'),row=index>=0?$(`transcript-${index}`):null;
+      if(old===row)return;old?.classList.remove('active');row?.classList.add('active');
+      if(follow && row)$('transcript-scroll').scrollTop=Math.max(0,row.offsetTop-$('transcript-scroll').offsetTop-12);
+    }
+    function updateReadingUI(){const reading=document.body.classList.contains('reading');$('reading-button').setAttribute('aria-pressed',reading);$('reading-label').textContent=reading?'Video view':'Reading view';}
+    function selectLecture(index,focus=false){
+      if(index<0||index>=lectures.length)return;
+      removePlayer();current=index;const lecture=lectures[index];groups=makeGroups(lecture.cues);
+      const readingEdition={'1':'lecture-1-book.html','2':'lecture-2-book.html','3':'lecture-3-book.html','4':'lecture-4-book.html','5':'lecture-5-book.html','6':'lecture-6-book.html','7':'lecture-7-book.html','8':'lecture-8-book.html','9':'lecture-9-book.html','10':'lecture-10-book.html','11':'lecture-11-book.html','12':'lecture-12-book.html','13':'lecture-13-book.html','14':'lecture-14-book.html','15':'lecture-15-book.html','16':'lecture-16-book.html','17':'lecture-17-book.html','18':'lecture-18-book.html','19':'lecture-19-book.html','20':'lecture-20-book.html','21':'lecture-21-book.html','22':'lecture-22-book.html','23':'lecture-23-book.html','24':'lecture-24-book.html','25':'lecture-25-book.html','26':'lecture-26-book.html','27':'lecture-27-book.html','28':'lecture-28-book.html','29':'lecture-29-book.html','30':'lecture-30-book.html','31':'lecture-31-book.html','32':'lecture-32-book.html','33':'lecture-33-book.html','34':'lecture-34-book.html'}[lecture.id];
+      $('book-edition-link').hidden=!readingEdition;
+      if(readingEdition)$('book-edition-link').querySelector('a').href=readingEdition;
+      $('lesson-number').textContent=label(lecture);$('lecture-title').textContent=shortTitle(lecture);
+      $('lesson-position').textContent=`LECTURE ${lecture.id} · ${index+1} OF ${lectures.length}`;
+      $('lesson-duration').textContent=`${Math.ceil(lecture.duration/60)} min`;
+      $('transcript-stats').textContent=`English · ${lecture.cues.length.toLocaleString()} original caption cues`;
+      $('youtube-link').href=`https://www.youtube.com/watch?v=${lecture.videoId}`;
+      $('pdf-link').href=lecture.transcriptPdf||lecture.captionUrl;$('pdf-link').firstChild.textContent=lecture.transcriptPdf?'MIT transcript PDF':'MIT captions';
+      $('video-error').hidden=true;$('transcript-search').value='';renderPoster();renderTranscript();$('transcript-scroll').scrollTop=0;
+      $('prev-button').disabled=index===0;$('next-button').disabled=index===lectures.length-1;
+      $('prev-title').textContent=index?shortTitle(lectures[index-1]):'You’re at the first lecture';
+      $('next-title').textContent=index<lectures.length-1?shortTitle(lectures[index+1]):'You’ve reached the final lecture';
+      $('prev-kicker').textContent=index?`PREVIOUS · LECTURE ${lectures[index-1].id}`:'COURSE BEGINNING';
+      $('next-kicker').textContent=index<lectures.length-1?`NEXT · LECTURE ${lectures[index+1].id}`:'COURSE END';
+      setCompletedUI();renderNavigation();storage.set('lastLecture',lecture.id);document.title=`${lecture.title} — Gilbert Strang · MIT 18.06`;
+      closeMenu();if(focus){$('lecture-title').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+    }
+    function goTo(index){if(index>=0&&index<lectures.length)location.hash=`lecture-${lectures[index].id}`;}
+    function fromHash(){const id=location.hash.replace('#lecture-','');return lectures.findIndex(l=>l.id===id);}
+    $('lecture-nav').addEventListener('click',event=>{const link=event.target.closest('[data-index]');if(link && Number(link.dataset.index)===current)closeMenu();});
+    window.addEventListener('hashchange',()=>{const index=fromHash();if(index>=0)selectLecture(index,true);});
+    $('course-search').addEventListener('input',renderNavigation);
+    $('transcript-search').addEventListener('input',renderTranscript);
+    $('transcript-search').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();jumpMatch(event.shiftKey?-1:1);}});
+    $('match-prev').addEventListener('click',()=>jumpMatch(-1));$('match-next').addEventListener('click',()=>jumpMatch(1));
+    $('transcript-scroll').addEventListener('click',event=>{const button=event.target.closest('[data-seek]');if(button)startVideo(Number(button.dataset.seek));});
+    $('complete-button').addEventListener('click',()=>{const id=lectures[current].id;if(completed.has(id))completed.delete(id);else completed.add(id);storage.set('completed',[...completed]);setCompletedUI();renderNavigation();showToast(completed.has(id)?`Lecture ${id} marked complete`:`Lecture ${id} marked incomplete`);});
+    $('prev-button').addEventListener('click',()=>goTo(current-1));$('next-button').addEventListener('click',()=>goTo(current+1));
+    $('print-button').addEventListener('click',()=>window.print());
+    $('reading-button').addEventListener('click',()=>{document.body.classList.toggle('reading');updateReadingUI();});
+    $('menu-button').addEventListener('click',()=>{
+      if(mobileNavigation.matches){const open=document.body.classList.toggle('nav-open');updateNavigation();if(open)$('course-search').focus();}
+      else{const collapsed=document.body.classList.toggle('nav-collapsed');storage.set('navCollapsed',collapsed);updateNavigation();}
+    });
+    mobileNavigation.addEventListener('change',()=>{document.body.classList.remove('nav-open');updateNavigation();});
+    $('backdrop').addEventListener('click',closeMenu);
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(document.body.classList.contains('nav-open')){closeMenu();$('menu-button').focus();}}if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){event.preventDefault();openNavigation();$('course-search').focus();}});
+    window.addEventListener('beforeprint',()=>{for(const row of $('transcript-scroll').querySelectorAll('.transcript-row'))row.hidden=false;});
+    const hashIndex=fromHash(),lastIndex=lectures.findIndex(l=>l.id===storage.get('lastLecture','1'));
+    selectLecture(hashIndex>=0?hashIndex:lastIndex>=0?lastIndex:0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 27: Positive definite matrices and minima",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-27-positive-definite-matrices-and-minima/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/27.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/127da99534835688a4fb80da0ef2bd33_vF7eyJ2g3kU.vtt",
+  "captionSha256": "d0f98e300059fc90c6ef40905af6c3e312ceb2f8d9315446ac8883b582635a08",
+  "cueCount": 766,
+  "chapters": [
+    {
+      "id": "four-tests-for-positive-definiteness",
+      "start": 0,
+      "title": "Positive definiteness connects eigenvalues, determinants, pivots, and quadratic forms",
+      "deck": "Throughout the lecture, A is real and symmetric.",
+      "figure": "01-four-tests.svg",
+      "frame": 1,
+      "frameTime": 250,
+      "kind": "Blackboard four equivalent conditions",
+      "caption": "For a real symmetric matrix, positive eigenvalues, positive leading principal minors, positive elimination pivots, and x\u1d40Ax>0 for every nonzero x are equivalent. Board reference: 4:10."
+    },
+    {
+      "id": "the-entry-must-exceed-eighteen",
+      "start": 264.61,
+      "title": "The matrix [2 6;6 c] is positive definite exactly when c>18",
+      "deck": "Use the determinant or second pivot instead of solving for eigenvalues.",
+      "figure": "02-threshold-eighteen.svg",
+      "frame": 2,
+      "frameTime": 335,
+      "kind": "Blackboard adjustable diagonal entry",
+      "caption": "For A(c)=[2 6;6 c], the first leading minor is 2 and det A(c)=2c\u221236. Positive definiteness therefore requires c>18. The lecture\u2019s choice c=19 passes. Board reference: 5:35."
+    },
+    {
+      "id": "the-semidefinite-borderline",
+      "start": 336.16,
+      "title": "At c=18, one direction is flat and the eigenvalues are 0 and 20",
+      "deck": "A nonnegative quadratic form need not be strictly positive.",
+      "figure": "03-semidefinite-border.svg",
+      "frame": 3,
+      "frameTime": 450,
+      "kind": "Blackboard singular rank-one boundary",
+      "caption": "A(18)=[2 6;6 18] has rank one, determinant zero, and eigenvalues 0 and 20. Its null direction is (\u22123,1)\u1d40. Board reference: 7:30."
+    },
+    {
+      "id": "expand-the-quadratic-form",
+      "start": 458.05,
+      "title": "The two symmetric off-diagonal entries contribute 2bxy",
+      "deck": "Multiplying a row, a matrix, and a column produces a scalar of degree two.",
+      "figure": "04-quadratic-expansion.svg",
+      "frame": 4,
+      "frameTime": 685,
+      "kind": "Blackboard multiplication of x\u1d40Ax",
+      "caption": "For A=[a b;b c], (x,y)A(x,y)\u1d40=ax\u00b2+2bxy+cy\u00b2. The example A(18) gives 2x\u00b2+12xy+18y\u00b2. Board reference: 11:25."
+    },
+    {
+      "id": "a-negative-direction-disproves-positivity",
+      "start": 689.17,
+      "title": "At c=7, the vector (1,\u22121) gives a negative value",
+      "deck": "One counterexample direction is enough to fail the all-vectors test.",
+      "figure": "05-negative-direction.svg",
+      "frame": 5,
+      "frameTime": 845,
+      "kind": "Blackboard indefinite example",
+      "caption": "For A(7)=[2 6;6 7], the determinant is \u221222 and the pivots are 2 and \u221211. At (x,y)=(1,\u22121), q=2\u221212+7=\u22123. Board reference: 14:05."
+    },
+    {
+      "id": "the-saddle-can-rise-along-both-axes",
+      "start": 847.62,
+      "title": "A saddle rises along both coordinate axes but falls in another direction",
+      "deck": "Testing a few positive slices does not establish a minimum.",
+      "figure": "06-saddle-surface.svg",
+      "frame": 6,
+      "frameTime": 1138,
+      "kind": "Lecture saddle sketch with computed surface",
+      "caption": "The plotted surface is z=2x\u00b2+12xy+7y\u00b2. Its x- and y-axis slices rise, but its x=\u2212y slice is z=\u22123x\u00b2, descending from the origin. Board reference: 18:58."
+    },
+    {
+      "id": "c-twenty-passes-the-tests",
+      "start": 1144.28,
+      "title": "At c=20, positive determinant and trace confirm two positive eigenvalues",
+      "deck": "The pivots are 2 and 2, while the eigenvalues are different numbers.",
+      "figure": "07-positive-tests.svg",
+      "frame": 7,
+      "frameTime": 1268,
+      "kind": "Blackboard positive definite example",
+      "caption": "A(20)=[2 6;6 20] has leading minors 2 and 4, pivots 2 and 2, and trace 22. Its real eigenvalues have positive product and positive sum, so both are positive. Board reference: 21:08."
+    },
+    {
+      "id": "the-positive-quadratic-is-a-bowl",
+      "start": 1271.76,
+      "title": "A positive definite quadratic has a unique minimum at the origin",
+      "deck": "Both the saddle and the bowl have zero first derivatives at zero.",
+      "figure": "08-bowl-surface.svg",
+      "frame": 8,
+      "frameTime": 1400,
+      "kind": "Lecture bowl sketch with computed surface",
+      "caption": "The plotted bowl is z=2x\u00b2+12xy+20y\u00b2. It is strictly positive away from (0,0), where its value and gradient vanish. The Hessian is 2A(20). Board reference: 23:20."
+    },
+    {
+      "id": "the-second-derivative-test-in-many-variables",
+      "start": 1500.81,
+      "title": "Positive curvature becomes a positive definite Hessian",
+      "deck": "At an interior stationary point, inspect every direction of the quadratic Taylor term.",
+      "figure": "09-calculus-translation.svg",
+      "frame": 9,
+      "frameTime": 1604,
+      "kind": "Lecture calculus-to-linear-algebra connection",
+      "caption": "For a twice continuously differentiable function at an interior stationary point v\u2080, a positive definite Hessian guarantees a strict local minimum. This is a sufficient second-derivative test. Video reference: 26:44."
+    },
+    {
+      "id": "complete-the-square",
+      "start": 1605.41,
+      "title": "Completing the square reveals the threshold c\u221218",
+      "deck": "The same formula separates the bowl, flat valley, and saddle.",
+      "figure": "10-completing-the-square.svg",
+      "frame": 10,
+      "frameTime": 1834,
+      "kind": "Blackboard square completion",
+      "caption": "For every c, 2x\u00b2+12xy+cy\u00b2=2(x+3y)\u00b2+(c\u221218)y\u00b2. The remaining coefficient is 2 at c=20, zero at c=18, and \u221211 at c=7. Board reference: 30:34."
+    },
+    {
+      "id": "level-one-cuts-an-ellipse-or-a-hyperbola",
+      "start": 1836.86,
+      "title": "The level set q(x,y)=1 is an ellipse for the bowl and a hyperbola for the saddle",
+      "deck": "Horizontal slices turn quadratic surfaces into conic sections.",
+      "figure": "11-level-set-comparison.svg",
+      "frame": 11,
+      "frameTime": 1914,
+      "kind": "Lecture conic sections with computed contours",
+      "caption": "The level-one contour of 2x\u00b2+12xy+20y\u00b2 is an ellipse. Replacing 20 by 7 gives a hyperbola. The singular c=18 case gives two parallel lines at level one. Board reference: 31:54."
+    },
+    {
+      "id": "completing-squares-is-elimination",
+      "start": 1915.61,
+      "title": "The multiplier goes inside the square; the pivots go outside",
+      "deck": "Symmetric elimination records square completion as A=LDL\u1d40.",
+      "figure": "12-elimination-and-squares.svg",
+      "frame": 12,
+      "frameTime": 2025,
+      "kind": "Blackboard elimination connection",
+      "caption": "For A(20), the elimination multiplier is 3, U=[2 6;0 2], L=[1 0;3 1], and D=diag(2,2). Thus v\u1d40Av=2(x+3y)\u00b2+2y\u00b2. Board reference: 33:45."
+    },
+    {
+      "id": "the-two-variable-hessian-test",
+      "start": 2117.95,
+      "title": "Positive diagonal second derivatives alone are not enough",
+      "deck": "The cross derivative also enters the determinant test.",
+      "figure": "13-hessian-test.svg",
+      "frame": 13,
+      "frameTime": 2295,
+      "kind": "Blackboard Hessian and mixed derivatives",
+      "caption": "For a C\u00b2 function, H=[fxx fxy;fyx fyy] is symmetric. At an interior stationary point, fxx>0 and fxx\u00b7fyy\u2212fxy\u00b2>0 make H positive definite and imply a strict local minimum. Board reference: 38:15."
+    },
+    {
+      "id": "three-by-three-minors-and-pivots",
+      "start": 2297.11,
+      "title": "The tridiagonal example has leading determinants 2, 3, and 4",
+      "deck": "Their consecutive ratios give the pivots 2, 3/2, and 4/3.",
+      "figure": "14-tridiagonal-tests.svg",
+      "frame": 14,
+      "frameTime": 2451,
+      "kind": "Blackboard three-by-three positivity tests",
+      "caption": "For T=[2 \u22121 0;\u22121 2 \u22121;0 \u22121 2], the leading principal minors are 2,3,4. The pivots are 2,3/2,4/3, all positive. Board reference: 40:51."
+    },
+    {
+      "id": "three-eigenvalues-and-their-directions",
+      "start": 2453.57,
+      "title": "The eigenvalues are 2\u2212\u221a2, 2, and 2+\u221a2",
+      "deck": "Trace and determinant are useful checks; exact eigenvectors verify the roots.",
+      "figure": "15-tridiagonal-eigenpairs.svg",
+      "frame": 15,
+      "frameTime": 2567,
+      "kind": "Blackboard eigenvalues with eigenvectors supplied",
+      "caption": "T has eigenvalues 2\u2212\u221a2,2,2+\u221a2. They sum to 6 and multiply to 4. Added eigenvectors (1,\u221a2,1)\u1d40, (1,0,\u22121)\u1d40, and (1,\u2212\u221a2,1)\u1d40 verify the three values. Board reference: 42:47."
+    },
+    {
+      "id": "three-variable-quadratic-and-squares",
+      "start": 2569.81,
+      "title": "The three-variable quadratic is a positive sum of weighted squares",
+      "deck": "The graph lives in four dimensions; its level-one set lives in three.",
+      "figure": "16-three-variable-squares.svg",
+      "frame": 16,
+      "frameTime": 2780,
+      "kind": "Blackboard quadratic with square completion supplied",
+      "caption": "For T, q(v)=2x\u2081\u00b2+2x\u2082\u00b2+2x\u2083\u00b2\u22122x\u2081x\u2082\u22122x\u2082x\u2083. Square completion gives 2(x\u2081\u2212x\u2082/2)\u00b2+(3/2)(x\u2082\u22122x\u2083/3)\u00b2+(4/3)x\u2083\u00b2. Board reference: 46:20."
+    },
+    {
+      "id": "principal-axes-and-ellipsoid-lengths",
+      "start": 2786.45,
+      "title": "Eigenvectors give the axes, and 1/\u221a\u03bb gives each semiaxis length",
+      "deck": "Orthogonal diagonalization rotates the ellipsoid into its principal coordinates.",
+      "figure": "17-principal-axis-ellipsoid.svg",
+      "frame": 17,
+      "frameTime": 3004,
+      "kind": "Blackboard principal-axis theorem with lengths clarified",
+      "caption": "Write T=Q\u039bQ\u1d40 and y=Q\u1d40v. Then v\u1d40Tv=1 becomes (2\u2212\u221a2)y\u2081\u00b2+2y\u2082\u00b2+(2+\u221a2)y\u2083\u00b2=1. Its semiaxes have lengths 1/\u221a(2\u2212\u221a2),1/\u221a2,1/\u221a(2+\u221a2). Board reference: 50:04."
+    }
+  ]
+}

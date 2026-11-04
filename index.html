@@ -182,7 +182,7 @@
     function selectLecture(index,focus=false){
       if(index<0||index>=lectures.length)return;
       removePlayer();current=index;const lecture=lectures[index];groups=makeGroups(lecture.cues);
-      const readingEdition={'1':'lecture-1-book.html','2':'lecture-2-book.html','3':'lecture-3-book.html','4':'lecture-4-book.html','5':'lecture-5-book.html','6':'lecture-6-book.html','7':'lecture-7-book.html','8':'lecture-8-book.html','9':'lecture-9-book.html','10':'lecture-10-book.html'}[lecture.id];
+      const readingEdition={'1':'lecture-1-book.html','2':'lecture-2-book.html','3':'lecture-3-book.html','4':'lecture-4-book.html','5':'lecture-5-book.html','6':'lecture-6-book.html','7':'lecture-7-book.html','8':'lecture-8-book.html','9':'lecture-9-book.html','10':'lecture-10-book.html','11':'lecture-11-book.html','12':'lecture-12-book.html','13':'lecture-13-book.html','14':'lecture-14-book.html','15':'lecture-15-book.html','16':'lecture-16-book.html','17':'lecture-17-book.html','18':'lecture-18-book.html','19':'lecture-19-book.html','20':'lecture-20-book.html','21':'lecture-21-book.html','22':'lecture-22-book.html','23':'lecture-23-book.html','24':'lecture-24-book.html','25':'lecture-25-book.html','26':'lecture-26-book.html','27':'lecture-27-book.html','28':'lecture-28-book.html','29':'lecture-29-book.html','30':'lecture-30-book.html','31':'lecture-31-book.html','32':'lecture-32-book.html','33':'lecture-33-book.html','34':'lecture-34-book.html'}[lecture.id];
       $('book-edition-link').hidden=!readingEdition;
       if(readingEdition)$('book-edition-link').querySelector('a').href=readingEdition;
       $('lesson-number').textContent=label(lecture);$('lecture-title').textContent=shortTitle(lecture);

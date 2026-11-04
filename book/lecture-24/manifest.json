@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 24: Markov matrices; fourier series",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/24.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a2a4a6c5ca1c5d9b86838b3fae2f59c2_lGGDIGizcQ0.vtt",
+  "captionSha256": "4fbca4e89b433606871f28fda72ae0a7e5081d10dadc7b974da2782cca5fd848",
+  "cueCount": 872,
+  "chapters": [
+    {
+      "id": "nonnegative-columns-sum-to-one",
+      "start": 0,
+      "title": "A Markov matrix has nonnegative entries and columns that sum to one",
+      "deck": "Use column vectors: entry a\u1d62\u2c7c is the fraction moving from state j to state i.",
+      "figure": "01-markov-definition.svg",
+      "frame": 1,
+      "frameTime": 151,
+      "kind": "Blackboard definition",
+      "caption": "The invented three-state matrix has columns (0.1,0.2,0.7)\u1d40, (0.01,0.99,0)\u1d40, and (0.3,0.3,0.4)\u1d40. Every entry is nonnegative and every column sums to one. Board reference: 2:31."
+    },
+    {
+      "id": "powers-preserve-probabilities",
+      "start": 170.78,
+      "title": "Powers stay Markov, and \u03bb = 1 gives a discrete steady state",
+      "deck": "The total is conserved; every eigenvalue has modulus at most one.",
+      "figure": "02-powers-and-spectrum.svg",
+      "frame": 2,
+      "frameTime": 314,
+      "kind": "Blackboard spectral properties with proof added",
+      "caption": "In discrete time, Ax=x means A\u1d4fx=x: the steady eigenvalue is 1. In continuous time u\u2032=Au, a steady state instead uses Ax=0. Eigenvalues of a Markov matrix satisfy |\u03bb|\u22641. Board reference: 5:14."
+    },
+    {
+      "id": "when-the-transient-disappears",
+      "start": 332.6,
+      "title": "The steady contribution remains when all other modes decay",
+      "deck": "An eigenvector expansion separates the fixed part from the transient part.",
+      "figure": "03-steady-and-transient.svg",
+      "frame": 3,
+      "frameTime": 486,
+      "kind": "Blackboard eigenvector expansion with hypotheses clarified",
+      "caption": "With a complete eigenvector basis, u\u2096=\u03a3\u1d62c\u1d62\u03bb\u1d62\u1d4fx\u1d62. If \u03bb\u2081=1 and every other |\u03bb\u1d62|<1, then u\u2096\u2192c\u2081x\u2081. General Markov matrices can have more than one steady state or fail to converge. Board reference: 8:06."
+    },
+    {
+      "id": "the-left-nullspace-proves-one",
+      "start": 548.47,
+      "title": "The rows of A\u2212I add to zero, so 1 is an eigenvalue",
+      "deck": "Column sums reveal a left null vector; singularity supplies a right null vector.",
+      "figure": "04-left-nullspace.svg",
+      "frame": 4,
+      "frameTime": 856,
+      "kind": "Blackboard singularity argument",
+      "caption": "Subtracting I makes every column sum zero. Therefore \ud835\udfd9\u1d40(A\u2212I)=0: the sum of the rows is zero, so A\u2212I is singular. Board reference: 14:16."
+    },
+    {
+      "id": "transpose-preserves-eigenvalues",
+      "start": 992.56,
+      "title": "A and A\u1d40 share eigenvalues, usually with different eigenvectors",
+      "deck": "Transposing the characteristic determinant leaves it unchanged.",
+      "figure": "05-transpose-eigenvalues.svg",
+      "frame": 5,
+      "frameTime": 1159,
+      "kind": "Blackboard transpose argument",
+      "caption": "det(A\u2212\u03bbI)=det((A\u2212\u03bbI)\u1d40)=det(A\u1d40\u2212\u03bbI). Thus A and A\u1d40 have the same characteristic polynomial, including multiplicities. Board reference: 19:19."
+    },
+    {
+      "id": "normalize-the-three-state-equilibrium",
+      "start": 1162.46,
+      "title": "The three-state stationary vector is proportional to (0.6,33,0.7)\u1d40",
+      "deck": "Solve (A\u2212I)x=0, then normalize the entries to sum to one.",
+      "figure": "06-three-state-stationary.svg",
+      "frame": 6,
+      "frameTime": 1252,
+      "kind": "Blackboard stationary vector with normalization added",
+      "caption": "The last row gives 0.7x\u2081\u22120.6x\u2083=0. Choosing x\u2081=0.6 and x\u2083=0.7 makes the first row require x\u2082=33. The normalized vector is (6,330,7)\u1d40/343. Board reference: 20:52."
+    },
+    {
+      "id": "migration-columns-mean-origins",
+      "start": 1253.42,
+      "title": "A two-state migration model gives A = [0.9 0.2; 0.1 0.8]",
+      "deck": "Columns identify origins; rows identify destinations.",
+      "figure": "07-migration-model.svg",
+      "frame": 7,
+      "frameTime": 1524,
+      "kind": "Blackboard California\u2013Massachusetts example",
+      "caption": "Each year, 90% of California\u2019s population stays and 10% moves to Massachusetts; 80% of Massachusetts\u2019s population stays and 20% moves to California. Board reference: 25:24."
+    },
+    {
+      "id": "a-thousand-people-remain-a-thousand",
+      "start": 1528.4,
+      "title": "Starting from (0,1000)\u1d40, the first step is (200,800)\u1d40",
+      "deck": "The first few multiplications show the redistribution while the total stays fixed.",
+      "figure": "08-first-steps.svg",
+      "frame": 8,
+      "frameTime": 1690,
+      "kind": "Blackboard initial step with second step added",
+      "caption": "u\u2080=(0,1000)\u1d40 and u\u2081=(200,800)\u1d40. The added next multiplication gives u\u2082=(340,660)\u1d40: 20 people move back to Massachusetts and 160 move to California. Board reference: 28:10."
+    },
+    {
+      "id": "migration-eigenpairs",
+      "start": 1712.23,
+      "title": "The migration eigenvalues are 1 and 0.7",
+      "deck": "The corresponding directions are x\u2081=(2,1)\u1d40 and x\u2082=(\u22121,1)\u1d40.",
+      "figure": "09-migration-eigenpairs.svg",
+      "frame": 9,
+      "frameTime": 1885,
+      "kind": "Blackboard eigenvalue and eigenvector calculations",
+      "caption": "Column sums give \u03bb\u2081=1; trace 1.7 gives \u03bb\u2082=0.7. Solving the two shifted nullspaces gives (2,1)\u1d40 and (\u22121,1)\u1d40. The stationary population is (2000/3,1000/3)\u1d40. Board reference: 31:25."
+    },
+    {
+      "id": "the-complete-migration-solution",
+      "start": 1886.24,
+      "title": "The transient shrinks by a factor of 0.7 each step",
+      "deck": "The initial vector fixes c\u2081=1000/3 and c\u2082=2000/3.",
+      "figure": "10-migration-solution.svg",
+      "frame": 10,
+      "frameTime": 2025,
+      "kind": "Lecture solution evaluated as a discrete component chart",
+      "caption": "u\u2096=(1000/3)(2,1)\u1d40+(2000/3)(0.7)\u1d4f(\u22121,1)\u1d40. The chart plots integer steps 0\u201320 and the two steady levels; plotting is an editorial addition. Board reference: 33:45."
+    },
+    {
+      "id": "row-vector-conventions",
+      "start": 2044.44,
+      "title": "Row-vector conventions use the transpose",
+      "deck": "The same chain can be written p\u2096\u208a\u2081=p\u2096A\u1d40.",
+      "figure": "11-row-column-conventions.svg",
+      "frame": 11,
+      "frameTime": 2110,
+      "kind": "Lecture convention comparison",
+      "caption": "For column vectors, u\u2096\u208a\u2081=Au\u2096 and the columns of A sum to one. Transpose both sides to obtain the equivalent row-vector evolution u\u2096\u208a\u2081\u1d40=u\u2096\u1d40A\u1d40; the rows of A\u1d40 sum to one. Video reference: 35:10."
+    },
+    {
+      "id": "orthonormal-coordinates",
+      "start": 2110.41,
+      "title": "An orthonormal basis extracts each coefficient with one dot product",
+      "deck": "For v=\u03a3\u1d62x\u1d62q\u1d62, take the inner product with q\u2c7c.",
+      "figure": "12-orthonormal-coefficients.svg",
+      "frame": 12,
+      "frameTime": 2340,
+      "kind": "Blackboard orthonormal expansion",
+      "caption": "If q\u1d62\u1d40q\u2c7c=\u03b4\u1d62\u2c7c, then q\u2c7c\u1d40v=\u03a3\u1d62x\u1d62q\u2c7c\u1d40q\u1d62=x\u2c7c. All unwanted terms vanish and the surviving squared length is one. Board reference: 39:00."
+    },
+    {
+      "id": "q-transpose-gives-the-coordinates",
+      "start": 2340.07,
+      "title": "In matrix form, Qx=v gives x=Q\u1d40v",
+      "deck": "A square matrix with orthonormal columns has Q\u207b\u00b9=Q\u1d40.",
+      "figure": "13-q-transpose-coordinates.svg",
+      "frame": 13,
+      "frameTime": 2448,
+      "kind": "Blackboard matrix form with numerical example added",
+      "caption": "For a complete orthonormal basis, Q=[q\u2081 \u00b7\u00b7\u00b7 q\u2099], Q\u1d40Q=I, and x=Q\u1d40v. The two-dimensional rational rotation and v=(5,0)\u1d40 are added illustrations. Board reference: 40:48."
+    },
+    {
+      "id": "functions-as-vectors",
+      "start": 2461.46,
+      "title": "Fourier series expand a function in orthogonal functions",
+      "deck": "Replace a finite list of vector directions by 1, cos x, sin x, cos 2x, sin 2x, \u2026",
+      "figure": "14-functions-as-vectors.svg",
+      "frame": 14,
+      "frameTime": 2528,
+      "kind": "Blackboard Fourier expansion",
+      "caption": "The lecture writes f(x)=a\u2080+a\u2081cos x+b\u2081sin x+a\u2082cos 2x+b\u2082sin 2x+\u00b7\u00b7\u00b7. It uses a\u2080 as the constant term, without a factor 1/2. Board reference: 42:08."
+    },
+    {
+      "id": "integrals-are-inner-products",
+      "start": 2615.76,
+      "title": "The function inner product is an integral over one period",
+      "deck": "Replace the sum \u03a3\u1d62v\u1d62w\u1d62 by \u222b\u2080\u00b2\u03c0f(x)g(x)dx.",
+      "figure": "15-function-inner-product.svg",
+      "frame": 15,
+      "frameTime": 2785,
+      "kind": "Blackboard sum-to-integral analogy",
+      "caption": "For real functions, \u27e8f,g\u27e9=\u222b\u2080\u00b2\u03c0f(x)g(x)dx. Every basis function is 2\u03c0-periodic; the interval [0,2\u03c0] supplies one full period. Board reference: 46:25."
+    },
+    {
+      "id": "orthogonal-is-not-yet-normalized",
+      "start": 2835.86,
+      "title": "Sines and cosines are orthogonal, with squared length \u03c0",
+      "deck": "The constant function has squared length 2\u03c0; divide by the square roots to normalize.",
+      "figure": "16-fourier-gram-matrix.svg",
+      "frame": 16,
+      "frameTime": 2872,
+      "kind": "Blackboard orthogonality check with norms completed",
+      "caption": "\u222b\u2080\u00b2\u03c0sin x cos x dx=[sin\u00b2x/2]\u2080\u00b2\u03c0=0. Distinct harmonics are orthogonal. Under this unscaled inner product, \u20161\u2016\u00b2=2\u03c0 and \u2016cos nx\u2016\u00b2=\u2016sin nx\u2016\u00b2=\u03c0 for n\u22651. Board reference: 47:52."
+    },
+    {
+      "id": "fourier-coefficients-are-projections",
+      "start": 2894.09,
+      "title": "Multiply by a harmonic and integrate to extract its coefficient",
+      "deck": "Divide the inner product by the squared length of that harmonic.",
+      "figure": "17-fourier-coefficients.svg",
+      "frame": 17,
+      "frameTime": 3030,
+      "kind": "Blackboard a\u2081 formula with full coefficient family added",
+      "caption": "Multiplying by cos x and integrating kills every other harmonic. The surviving term is a\u2081\u03c0, giving a\u2081=(1/\u03c0)\u222b\u2080\u00b2\u03c0f(x)cos x dx. The a\u2099, b\u2099, and a\u2080 formulas complete the same projection rule. Board reference: 50:30."
+    }
+  ]
+}

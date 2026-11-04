@@ -1,0 +1,153 @@
+{
+  "title": "Lecture 7: Solving Ax = 0: pivot variables, special solutions",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-7-solving-ax-0-pivot-variables-special-solutions/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/07.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/8efce52a2c215e87899fc80c5635c135_VqP2tREMvt0.vtt",
+  "captionSha256": "10230c7f0759185e7233ac868b71286d678e26c173fa5e86a2e9826d9d32be8c",
+  "cueCount": 690,
+  "chapters": [
+    {
+      "id": "elimination-preserves-nullspace",
+      "start": 0,
+      "title": "Turn the nullspace definition into an algorithm",
+      "deck": "Row operations preserve the solutions of Ax = 0.",
+      "figure": "01-original-matrix.svg",
+      "frame": 1,
+      "frameTime": 125,
+      "kind": "Blackboard redraw",
+      "caption": "The three-by-four matrix has a dependent second column and a dependent third row. Board reference: 2:05."
+    },
+    {
+      "id": "skip-a-column",
+      "start": 219.33,
+      "title": "Skip a column that has no available pivot",
+      "deck": "A missing pivot is a reason to move right and continue.",
+      "figure": "02-echelon-steps.svg",
+      "frame": 2,
+      "frameTime": 395,
+      "kind": "Blackboard redraw",
+      "caption": "Subtracting 2R\u2081 from R\u2082 and 3R\u2081 from R\u2083 gives matching lower rows. Column 2 has no remaining pivot, so the next pivot is in column 3. Board reference: 6:35."
+    },
+    {
+      "id": "rank-pivots-and-free-variables",
+      "start": 397.87,
+      "title": "Separate pivot variables from free variables",
+      "deck": "Rank counts the pivots; the other columns provide free choices.",
+      "figure": "03-pivot-free-variables.svg",
+      "frame": 3,
+      "frameTime": 550,
+      "kind": "Blackboard classification",
+      "caption": "There are two pivots, in columns 1 and 3. Variables x\u2082 and x\u2084 are free. Board reference: 9:10."
+    },
+    {
+      "id": "first-special-solution",
+      "start": 557.43,
+      "title": "Set the first free variable to one",
+      "deck": "Choose x\u2082 = 1 and x\u2084 = 0, then back substitute.",
+      "figure": "04-first-special-solution.svg",
+      "frame": 4,
+      "frameTime": 700,
+      "kind": "Blackboard calculation",
+      "caption": "The first special solution is (\u22122, 1, 0, 0). It records the column relation \u22122a\u2081 + a\u2082 = 0. Board reference: 11:40."
+    },
+    {
+      "id": "second-special-solution",
+      "start": 749.39,
+      "title": "Set the other free variable to one",
+      "deck": "Choose x\u2082 = 0 and x\u2084 = 1.",
+      "figure": "05-second-special-solution.svg",
+      "frame": 5,
+      "frameTime": 925,
+      "kind": "Blackboard calculation",
+      "caption": "The second special solution is (2, 0, \u22122, 1). Its column relation is 2a\u2081 \u2212 2a\u2083 + a\u2084 = 0. Board reference: 15:25."
+    },
+    {
+      "id": "all-nullspace-vectors",
+      "start": 892.42,
+      "title": "Combine the special solutions to get every solution",
+      "deck": "There is one special solution for each free variable.",
+      "figure": "06-whole-nullspace.svg",
+      "frame": 6,
+      "frameTime": 1135,
+      "kind": "Blackboard conclusion with parameterization",
+      "caption": "Every nullspace vector is a linear combination of the two special solutions. In general, n columns and rank r leave n \u2212 r free variables. Board reference: 18:55."
+    },
+    {
+      "id": "reduce-the-echelon-form",
+      "start": 1143.1,
+      "title": "Reduce U until each pivot column is an identity column",
+      "deck": "Clear above the pivots and scale every pivot to one.",
+      "figure": "07-rref-calculation.svg",
+      "frame": 7,
+      "frameTime": 1370,
+      "kind": "Blackboard calculation",
+      "caption": "Subtract row 2 of U from row 1, then divide row 2 by 2. The result R is the reduced row echelon form. Board reference: 22:50."
+    },
+    {
+      "id": "read-identity-and-free-parts",
+      "start": 1380.14,
+      "title": "Read the identity part and the free part",
+      "deck": "The reduced equations reveal the special solutions directly.",
+      "figure": "08-identity-and-free.svg",
+      "frame": 8,
+      "frameTime": 1595,
+      "kind": "Blackboard pattern with extracted blocks",
+      "caption": "Columns 1 and 3 contain the pivot identity; columns 2 and 4 supply F. Their negatives give the pivot entries in the special solutions. Board reference: 26:35."
+    },
+    {
+      "id": "nullspace-matrix",
+      "start": 1663.54,
+      "title": "Collect every special solution in a nullspace matrix",
+      "deck": "After grouping variables, the formula is N = [\u2212F; I].",
+      "figure": "09-nullspace-block-form.svg",
+      "frame": 9,
+      "frameTime": 1955,
+      "kind": "Blackboard block formula with numerical expansion",
+      "caption": "With pivot variables grouped first, the reduced form has blocks [I F; 0 0] and its nullspace matrix has blocks [\u2212F; I]. The numerical N in the redraw restores the original variable order. Board reference: 32:35."
+    },
+    {
+      "id": "transpose-example",
+      "start": 1982.57,
+      "title": "Apply the algorithm to the transpose",
+      "deck": "Use B = A\u1d40 to distinguish the second example from the first.",
+      "figure": "10-transpose-example.svg",
+      "frame": 10,
+      "frameTime": 2103,
+      "kind": "Blackboard redraw",
+      "caption": "Strang\u2019s second matrix is the transpose of the first. Its third column is the sum of its first two columns. Board reference: 35:03."
+    },
+    {
+      "id": "transpose-row-exchange",
+      "start": 2105.17,
+      "title": "Exchange rows when a pivot is available below",
+      "deck": "This zero pivot position can be repaired by a row exchange.",
+      "figure": "11-transpose-elimination.svg",
+      "frame": 11,
+      "frameTime": 2250,
+      "kind": "Blackboard calculation",
+      "caption": "Clearing the first column gives a zero second row. Exchange rows 2 and 3, then eliminate the 4 below the new pivot 2. Board reference: 37:30."
+    },
+    {
+      "id": "transpose-special-solution",
+      "start": 2257.76,
+      "title": "Find the transpose\u2019s one special solution",
+      "deck": "Set x\u2083 = 1 and back substitute through two equations.",
+      "figure": "12-transpose-nullspace.svg",
+      "frame": 12,
+      "frameTime": 2425,
+      "kind": "Blackboard calculation",
+      "caption": "The second example has special solution (\u22121, \u22121, 1). The complete nullspace is the line of all its multiples. Board reference: 40:25."
+    },
+    {
+      "id": "transpose-reduced-form",
+      "start": 2431.51,
+      "title": "Reduce the second example and read \u2212F again",
+      "deck": "The same block rule finishes the second calculation.",
+      "figure": "13-transpose-rref.svg",
+      "frame": 13,
+      "frameTime": 2565,
+      "kind": "Blackboard conclusion",
+      "caption": "The reduced form for B has pivot identity I\u2082, free block F = (1, 1)\u1d40, and two zero rows. Its nullspace matrix is (\u22121, \u22121, 1)\u1d40. Board reference: 42:45."
+    }
+  ]
+}

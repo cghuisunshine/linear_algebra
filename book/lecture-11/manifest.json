@@ -1,0 +1,186 @@
+{
+  "title": "Lecture 11: Matrix spaces; rank 1; small world graphs",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-11-matrix-spaces-rank-1-small-world-graphs/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/11.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/9a9378015dca557ea4bdb00ee4539e45_2IdtqGM6KWU.vtt",
+  "captionSha256": "1bc2bbde9906aefa857a3b8b22504b83e904746318941f54d4546dd7ada794c4",
+  "cueCount": 687,
+  "chapters": [
+    {
+      "id": "matrices-as-vectors",
+      "start": 0,
+      "title": "A vector can be a matrix",
+      "deck": "Addition and scalar multiplication determine the vector-space structure.",
+      "figure": "01-matrix-space.svg",
+      "frame": 1,
+      "frameTime": 175,
+      "kind": "Blackboard definitions",
+      "caption": "M is the space of all real three-by-three matrices. Symmetric matrices S and upper triangular matrices U are subspaces under addition and scalar multiplication. Board reference: 2:55."
+    },
+    {
+      "id": "nine-coordinate-matrices",
+      "start": 180.9,
+      "title": "Nine coordinate matrices form a basis for M",
+      "deck": "Each basis matrix controls one entry independently.",
+      "figure": "02-coordinate-basis.svg",
+      "frame": 2,
+      "frameTime": 290,
+      "kind": "Blackboard basis completed",
+      "caption": "E\u1d62\u2c7c has one 1 at position (i, j) and zeros elsewhere. The nine E\u1d62\u2c7c form the standard basis of M, giving dim M = 9. The full grid completes the board\u2019s indicated list. Board reference: 4:50."
+    },
+    {
+      "id": "symmetric-basis",
+      "start": 301.28,
+      "title": "Symmetric matrices have six independent entries",
+      "deck": "The entries on opposite sides of the diagonal must move together.",
+      "figure": "03-symmetric-basis.svg",
+      "frame": 3,
+      "frameTime": 417,
+      "kind": "Blackboard parameter count with explicit basis",
+      "caption": "Three diagonal choices and three mirrored off-diagonal choices give dim S = 6. Only the three diagonal E\u1d62\u1d62 from the ambient standard basis are symmetric. Board reference: 6:57."
+    },
+    {
+      "id": "upper-triangular-basis",
+      "start": 418.55,
+      "title": "Upper triangular matrices also have dimension six",
+      "deck": "The same dimension can describe a different subspace.",
+      "figure": "04-triangular-basis.svg",
+      "frame": 4,
+      "frameTime": 480,
+      "kind": "Blackboard basis selection",
+      "caption": "The six E\u1d62\u2c7c with i \u2264 j form a basis for U. In this case a subset of the ambient standard basis does span the subspace. Board reference: 8:00."
+    },
+    {
+      "id": "intersection-is-diagonal",
+      "start": 483.02,
+      "title": "The intersection is the diagonal subspace",
+      "deck": "An intersection imposes both sets of conditions.",
+      "figure": "05-intersection.svg",
+      "frame": 5,
+      "frameTime": 560,
+      "kind": "Blackboard intersection",
+      "caption": "A matrix in both S and U must have zero entries on both sides of the diagonal. Therefore S \u2229 U = D and dim D = 3. Board reference: 9:20."
+    },
+    {
+      "id": "union-and-sum",
+      "start": 564.88,
+      "title": "A union can fail closure; a sum fills it in",
+      "deck": "S + U contains every s + u with s in S and u in U.",
+      "figure": "06-union-and-sum.svg",
+      "frame": 6,
+      "frameTime": 727,
+      "kind": "Blackboard distinction with counterexample",
+      "caption": "The union allows membership in either subspace. The sum allows addition across them and is a subspace. The displayed matrices supply an editorial counterexample to union closure. Board reference: 12:07."
+    },
+    {
+      "id": "sum-is-all-matrices",
+      "start": 729.05,
+      "title": "Every matrix is symmetric plus upper triangular",
+      "deck": "Match the lower triangle with a symmetric matrix, then subtract.",
+      "figure": "07-sum-decomposition.svg",
+      "frame": 7,
+      "frameTime": 800,
+      "kind": "Blackboard conclusion with constructive proof",
+      "caption": "For any P, choose a symmetric s matching its entries below the diagonal and put u = P \u2212 s. Then u is upper triangular, proving S + U = M. This displayed decomposition expands the spoken conclusion. Board reference: 13:20."
+    },
+    {
+      "id": "dimension-of-a-sum",
+      "start": 787.11,
+      "title": "Subtract the overlap when counting dimensions",
+      "deck": "The intersection accounts for the repeated directions.",
+      "figure": "08-dimension-formula.svg",
+      "frame": 8,
+      "frameTime": 850,
+      "kind": "Blackboard dimension identity",
+      "caption": "dim S + dim U = dim(S \u2229 U) + dim(S + U), so 6 + 6 = 3 + 9. The shared diagonal directions are counted twice on the left. Board reference: 14:10."
+    },
+    {
+      "id": "functions-as-vectors",
+      "start": 877.64,
+      "title": "Solutions of a differential equation form a vector space",
+      "deck": "The solution space of y\u2033 + y = 0 has basis cos x and sin x.",
+      "figure": "09-function-space.svg",
+      "frame": 9,
+      "frameTime": 1140,
+      "kind": "Blackboard equation with illustrative curves",
+      "caption": "Every real solution is y(x) = a cos x + b sin x. The two independent functions form a basis of this two-dimensional solution space. Curves illustrate the formula. Board reference: 19:00."
+    },
+    {
+      "id": "rank-one-outer-product",
+      "start": 1197.52,
+      "title": "A rank-one matrix is a column times a row",
+      "deck": "All columns share one direction; all rows share another.",
+      "figure": "10-rank-one.svg",
+      "frame": 10,
+      "frameTime": 1400,
+      "kind": "Blackboard outer product",
+      "caption": "A = (1, 2)\u1d40(1, 4, 5) has rank 1. Its row-space basis is (1, 4, 5)\u1d40 and its column-space basis is (1, 2)\u1d40. Board reference: 23:20."
+    },
+    {
+      "id": "rank-one-building-blocks",
+      "start": 1467.41,
+      "title": "Rank-one matrices are building blocks",
+      "deck": "A matrix of rank r can be written as a sum of r outer products.",
+      "figure": "11-rank-decomposition.svg",
+      "frame": 11,
+      "frameTime": 1525,
+      "kind": "Blackboard statement with rank factorization",
+      "caption": "A five-by-seventeen matrix of rank 4 can be built from four rank-one matrices. The factorization A = CB and expansion into outer products explain the claim. Board reference: 25:25."
+    },
+    {
+      "id": "rank-constraints-not-subspaces",
+      "start": 1529.07,
+      "title": "Fixing the rank usually does not give a subspace",
+      "deck": "The zero-matrix test and the addition test catch different failures.",
+      "figure": "12-rank-not-subspace.svg",
+      "frame": 12,
+      "frameTime": 1710,
+      "kind": "Blackboard conclusion with counterexamples",
+      "caption": "Exact rank 1 excludes zero; allowing rank at most 1 still fails addition because diag(1, 0) + diag(0, 1) = I\u2082 has rank 2. Zero-padding embeds the example in larger matrix spaces. Board reference: 28:30."
+    },
+    {
+      "id": "zero-sum-nullspace",
+      "start": 1722.53,
+      "title": "A zero-sum condition defines a nullspace in R\u2074",
+      "deck": "One independent equation leaves three free variables.",
+      "figure": "13-zero-sum-basis.svg",
+      "frame": 13,
+      "frameTime": 2145,
+      "kind": "Blackboard nullspace and special solutions",
+      "caption": "For A = [1 1 1 1], the space S of vectors whose entries sum to zero is N(A). Free variables v\u2082, v\u2083, v\u2084 give three special solutions and dim S = 3. Board reference: 35:45."
+    },
+    {
+      "id": "four-spaces-of-a-row",
+      "start": 2155.24,
+      "title": "Complete all four spaces of the one-row matrix",
+      "deck": "The zero space has dimension zero and an empty basis.",
+      "figure": "14-four-spaces.svg",
+      "frame": 14,
+      "frameTime": 2280,
+      "kind": "Blackboard four-space summary",
+      "caption": "For A = [1 1 1 1], the row space has dimension 1, the nullspace 3, the column space 1, and the left nullspace 0. The two ambient dimension sums are 4 and 1. Board reference: 38:00."
+    },
+    {
+      "id": "graphs-nodes-and-edges",
+      "start": 2344.04,
+      "title": "A graph records nodes and their connections",
+      "deck": "Here a graph is a network, rather than the plot of a function.",
+      "figure": "15-nodes-edges.svg",
+      "frame": 15,
+      "frameTime": 2440,
+      "kind": "Illustration of the blackboard graph definition",
+      "caption": "The lecture introduces a graph with five nodes and six edges. This editorial example has those counts and illustrates paths; its layout and connections do not reproduce the board. Board reference: 40:40."
+    },
+    {
+      "id": "small-world-shortcuts",
+      "start": 2446.35,
+      "title": "A few shortcuts can greatly reduce graph distances",
+      "deck": "Friendship networks give an intuitive example of the small-world question.",
+      "figure": "16-small-world.svg",
+      "frame": 16,
+      "frameTime": 2735,
+      "kind": "Editorial illustration of the closing question",
+      "caption": "In this eight-node example, adding one shortcut changes the distance from node 1 to node 5 from four edges to one. The drawing illustrates the lecture\u2019s question, rather than reporting measured social-network distances. Board reference: 45:35."
+    }
+  ]
+}

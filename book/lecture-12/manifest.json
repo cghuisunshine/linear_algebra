@@ -1,0 +1,186 @@
+{
+  "title": "Lecture 12: Graphs, networks, incidence matrices",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-12-graphs-networks-incidence-matrices/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/12.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/2e90d1a5f1ba56748b1ebe0931748ced_6-wh6yvk6uc.vtt",
+  "captionSha256": "37437ea370da7f39b8a15979e054df73ce45fa4652c197b746982ae0e3dc2a37",
+  "cueCount": 763,
+  "chapters": [
+    {
+      "id": "matrices-from-networks",
+      "start": 0,
+      "title": "Let the network determine the matrix",
+      "deck": "Four nodes and five directed edges supply a structured example.",
+      "figure": "01-directed-network.svg",
+      "frame": 1,
+      "frameTime": 340,
+      "kind": "Blackboard graph redrawn",
+      "caption": "The graph has nodes 1\u20134 and edges 1: 1\u21922, 2: 2\u21923, 3: 1\u21923, 4: 1\u21924, and 5: 3\u21924. The connections and numbering match the lecture; the layout is redrawn. Board reference: 5:40."
+    },
+    {
+      "id": "incidence-matrix",
+      "start": 343.39,
+      "title": "Put \u22121 at the tail and +1 at the head",
+      "deck": "Each incidence row records exactly one edge.",
+      "figure": "02-incidence-matrix.svg",
+      "frame": 2,
+      "frameTime": 610,
+      "kind": "Blackboard matrix",
+      "caption": "The five-by-four incidence matrix has one \u22121 and one +1 in each row. There are ten nonzero entries in total. Board reference: 10:10."
+    },
+    {
+      "id": "loops-give-dependence",
+      "start": 481.94,
+      "title": "A loop creates a dependence among edge rows",
+      "deck": "The first two edge rows add to the third.",
+      "figure": "03-loop-dependence.svg",
+      "frame": 3,
+      "frameTime": 540,
+      "kind": "Blackboard row relation",
+      "caption": "Rows a\u2081 and a\u2082 add to a\u2083: going from 1 to 2 and then 2 to 3 gives the same signed difference as the direct edge 1 to 3. Board reference: 9:00."
+    },
+    {
+      "id": "potential-differences",
+      "start": 625.49,
+      "title": "Multiplication by A takes differences across edges",
+      "deck": "Four node values become five signed edge differences.",
+      "figure": "04-potential-differences.svg",
+      "frame": 4,
+      "frameTime": 860,
+      "kind": "Blackboard multiplication",
+      "caption": "For node potentials x, Ax has components x\u2082\u2212x\u2081, x\u2083\u2212x\u2082, x\u2083\u2212x\u2081, x\u2084\u2212x\u2081, and x\u2084\u2212x\u2083. Board reference: 14:20."
+    },
+    {
+      "id": "constant-potentials",
+      "start": 866.81,
+      "title": "Constant potentials form the nullspace",
+      "deck": "Connectivity makes all node values equal when every edge difference is zero.",
+      "figure": "05-constant-nullspace.svg",
+      "frame": 5,
+      "frameTime": 975,
+      "kind": "Blackboard nullspace",
+      "caption": "Ax = 0 forces x\u2081 = x\u2082 = x\u2083 = x\u2084. Hence N(A) = span{(1, 1, 1, 1)\u1d40}, and rank A = 4 \u2212 1 = 3. Board reference: 16:15."
+    },
+    {
+      "id": "ground-a-node",
+      "start": 1078.03,
+      "title": "Grounding one node removes the arbitrary constant",
+      "deck": "Fix x\u2084 = 0 and keep three independent potential coordinates.",
+      "figure": "06-grounding.svg",
+      "frame": 6,
+      "frameTime": 1180,
+      "kind": "Blackboard grounding argument",
+      "caption": "Ground node 4 at zero potential. Removing its column leaves a five-by-three matrix with independent columns. Board reference: 19:40."
+    },
+    {
+      "id": "transpose-and-left-nullspace",
+      "start": 1195.56,
+      "title": "Transpose A to act on edge currents",
+      "deck": "The left nullspace contains five-component vectors and has dimension two.",
+      "figure": "07-transpose.svg",
+      "frame": 7,
+      "frameTime": 1410,
+      "kind": "Blackboard transpose",
+      "caption": "A\u1d40 is four by five. Since rank A\u1d40 = rank A = 3, dim N(A\u1d40) = m \u2212 r = 5 \u2212 3 = 2. Board reference: 23:30."
+    },
+    {
+      "id": "ohms-law",
+      "start": 1444.09,
+      "title": "An edge law connects differences to currents",
+      "deck": "The incidence matrix carries topology; C carries material coefficients.",
+      "figure": "08-ohms-law.svg",
+      "frame": 8,
+      "frameTime": 1570,
+      "kind": "Blackboard applied-math framework",
+      "caption": "The lecture\u2019s schematic has node potentials x, edge differences e = Ax, edge currents y = Ce, and the balance A\u1d40y = 0. C contains the edge conductances. Board reference: 26:10."
+    },
+    {
+      "id": "kirchhoff-current-law",
+      "start": 1583.96,
+      "title": "A\u1d40y = 0 expresses current balance at every node",
+      "deck": "Incoming current equals outgoing current.",
+      "figure": "09-current-balance.svg",
+      "frame": 9,
+      "frameTime": 1800,
+      "kind": "Blackboard conservation equations",
+      "caption": "Each row of A\u1d40y = 0 is a node balance. At node 2, for example, y\u2081 \u2212 y\u2082 = 0. Negative current values mean flow against an edge arrow. Board reference: 30:00."
+    },
+    {
+      "id": "loop-current-basis",
+      "start": 1807.03,
+      "title": "Two loop currents form a basis for N(A\u1d40)",
+      "deck": "A circulation around a loop automatically conserves current.",
+      "figure": "10-loop-basis.svg",
+      "frame": 10,
+      "frameTime": 2065,
+      "kind": "Blackboard loop-current solutions",
+      "caption": "The two triangle circulations are z\u2081 = (1, 1, \u22121, 0, 0)\u1d40 and z\u2082 = (0, 0, 1, \u22121, 1)\u1d40. Both satisfy A\u1d40z = 0 and together form a basis. Board reference: 34:25."
+    },
+    {
+      "id": "outer-loop-is-dependent",
+      "start": 2068.65,
+      "title": "The outside loop adds no new independent direction",
+      "deck": "The shared edge cancels when the triangle circulations are added.",
+      "figure": "11-outer-loop.svg",
+      "frame": 11,
+      "frameTime": 2145,
+      "kind": "Blackboard dependence of cycles",
+      "caption": "Adding z\u2081 and z\u2082 produces the outer-loop current (1, 1, 0, \u22121, 1)\u1d40. The opposite contributions on edge 3 cancel. Board reference: 35:45."
+    },
+    {
+      "id": "spanning-tree",
+      "start": 2153.01,
+      "title": "Independent edge rows select a spanning tree",
+      "deck": "Edges 1, 2, and 4 connect all four nodes without a cycle.",
+      "figure": "12-spanning-tree.svg",
+      "frame": 12,
+      "frameTime": 2350,
+      "kind": "Blackboard pivot edges",
+      "caption": "Pivot columns 1, 2, and 4 of A\u1d40 correspond to independent rows 1, 2, and 4 of A. These edges form a spanning tree on the original four nodes. Board reference: 39:10."
+    },
+    {
+      "id": "euler-and-cycle-count",
+      "start": 2357.29,
+      "title": "Rank gives the number of independent loops",
+      "deck": "For a connected graph, n \u2212 m + \u2113 = 1.",
+      "figure": "13-euler-count.svg",
+      "frame": 13,
+      "frameTime": 2600,
+      "kind": "Blackboard Euler count with scope clarified",
+      "caption": "The cycle-space dimension is \u2113 = m \u2212 r. For a connected graph r = n \u2212 1, so n \u2212 m + \u2113 = 1. The main example gives 4 \u2212 5 + 2 = 1; the lecture\u2019s next example gives 5 \u2212 7 + 3 = 1. Board reference: 43:20."
+    },
+    {
+      "id": "network-equations",
+      "start": 2615.97,
+      "title": "Three equations connect potentials, currents, and balance",
+      "deck": "The network combines topology, an edge law, and conservation.",
+      "figure": "14-network-framework.svg",
+      "frame": 14,
+      "frameTime": 2680,
+      "kind": "Blackboard applied-math structure",
+      "caption": "The lecture closes the chain e = Ax, y = Ce, A\u1d40y = 0, before adding source terms. The dimensions are 4 \u2192 5 \u2192 5 \u2192 4. Board reference: 44:40."
+    },
+    {
+      "id": "sources-and-grounding",
+      "start": 2681.11,
+      "title": "Sources produce A\u1d40CAx = f",
+      "deck": "Balance the source vector, then choose a potential reference.",
+      "figure": "15-source-equation.svg",
+      "frame": 15,
+      "frameTime": 2785,
+      "kind": "Blackboard source equation with worked example",
+      "caption": "Combining e = Ax, y = Ce, and A\u1d40y = f gives A\u1d40CAx = f. The numerical unit-conductance example is an editorial check of dimensions, source balance, and grounding. Board reference: 46:25."
+    },
+    {
+      "id": "symmetric-network-matrix",
+      "start": 2829.19,
+      "title": "A\u1d40CA is symmetric, with constants in its nullspace",
+      "deck": "For unit conductances it is the graph Laplacian A\u1d40A.",
+      "figure": "16-network-laplacian.svg",
+      "frame": 16,
+      "frameTime": 2850,
+      "kind": "Blackboard closing question with explicit matrix",
+      "caption": "The lecture ends by observing that A\u1d40A is symmetric. The displayed Laplacian and energy identity are editorial expansions for the same graph. Board reference: 47:30."
+    }
+  ]
+}

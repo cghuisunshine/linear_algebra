@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 31: Change of basis; image compression",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-31-change-of-basis-image-compression/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/31.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/b7f6284f580b5b2ab93c883ba6304e68_0h43aV4aH7I.vtt",
+  "captionSha256": "37313dd4e7a87e1966b113eb63a8fbab1a300282d29c0332332d20cc22f32de6",
+  "cueCount": 755,
+  "chapters": [
+    {
+      "id": "an-image-is-a-long-vector",
+      "start": 0,
+      "title": "A 512\u00d7512 grayscale image contains 262,144 pixel values",
+      "deck": "The lecture begins with the data that compression must represent.",
+      "figure": "01-image-data-budget.svg",
+      "frame": 1,
+      "frameTime": 312,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "An 8-bit 512\u00d7512 grayscale image has 262,144 samples and an uncompressed sample payload of 256 KiB. Three such color channels require 768 KiB, before metadata or coding Reference: 5:12."
+    },
+    {
+      "id": "correlation-makes-a-different-basis-useful",
+      "start": 331.1,
+      "title": "A nearly constant image should not need a separate idea for every pixel",
+      "deck": "Choose basis vectors that capture repeated structure.",
+      "figure": "02-constant-image-basis.svg",
+      "frame": 2,
+      "frameTime": 555,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "In the standard basis, a constant image \u03b1(1,\u2026,1) has many repeated coordinates. A basis containing the all-ones vector represents that same image with one nonzero coefficient Reference: 9:15."
+    },
+    {
+      "id": "block-transforms-and-frequency-patterns",
+      "start": 573.26,
+      "title": "Blocks can be described by constant and varying patterns",
+      "deck": "An 8\u00d78 block has 64 samples and 64 transform coordinates.",
+      "figure": "03-block-transform-patterns.svg",
+      "frame": 3,
+      "frameTime": 770,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A 512\u00d7512 image divides into 4,096 blocks of 8\u00d78 samples. Each block is a vector in R\u2076\u2074. Baseline JPEG uses a two-dimensional discrete cosine transform on these blocks Reference: 12:50."
+    },
+    {
+      "id": "a-basis-change-is-invertible",
+      "start": 780.64,
+      "title": "The transform step preserves the full information",
+      "deck": "Sixty-four input numbers become sixty-four coefficients.",
+      "figure": "04-transform-versus-loss.svg",
+      "frame": 4,
+      "frameTime": 875,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "With an invertible basis matrix W, x=Wc and c=W\u207b\u00b9x describe exactly the same vector. Information is lost only when a later operation changes or discards coefficients Reference: 14:35."
+    },
+    {
+      "id": "threshold-and-reconstruct",
+      "start": 892.22,
+      "title": "Compression changes the coefficient vector before reconstruction",
+      "deck": "Small terms can be removed when the resulting error is acceptable.",
+      "figure": "05-thresholding-pipeline.svg",
+      "frame": 5,
+      "frameTime": 1028,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Hard thresholding sets coefficients of magnitude below \u03c4 to zero: \u0109\u1d62=0 for |c\u1d62|<\u03c4 and \u0109\u1d62=c\u1d62 otherwise. The reconstructed signal is x\u0302=W\u0109, which generally differs from x Reference: 17:08."
+    },
+    {
+      "id": "still-images-video-and-historical-context",
+      "start": 1037.48,
+      "title": "Compression exploits redundancy across space and across time",
+      "deck": "The lecture\u2019s fingerprint and video examples describe the application setting.",
+      "figure": "06-prediction-and-residual.svg",
+      "frame": 6,
+      "frameTime": 1285,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A video frame can be described by a prediction plus a correction. Similar successive frames can make the correction simpler than a complete independent frame description Reference: 21:25."
+    },
+    {
+      "id": "the-eight-haar-vectors",
+      "start": 1296.24,
+      "title": "Eight simple wavelets form a basis for R\u2078",
+      "deck": "Start with a constant and add differences at progressively finer scales.",
+      "figure": "07-haar-basis-strips.svg",
+      "frame": 7,
+      "frameTime": 1380,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The lecture\u2019s eight vectors are the constant vector, a half-and-half difference, two quarter-scale differences, and four adjacent-pair differences. These are an unnormalized discrete Haar basis Reference: 23:00."
+    },
+    {
+      "id": "alternation-and-coordinate-coefficients",
+      "start": 1389.32,
+      "title": "The alternating vector is the sum of four fine-scale wavelets",
+      "deck": "The same signal can have very different coordinate descriptions.",
+      "figure": "08-alternating-vector.svg",
+      "frame": 8,
+      "frameTime": 1598,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "In the unnormalized Haar basis, (1,\u22121,1,\u22121,1,\u22121,1,\u22121)\u1d40=h\u2085+h\u2086+h\u2087+h\u2088. For general pixel samples p, the task is to find coefficients c with p=\u03a3\u2c7cc\u2c7ch\u2c7c Reference: 26:38."
+    },
+    {
+      "id": "put-the-wavelets-in-columns",
+      "start": 1609.46,
+      "title": "Put the basis vectors in columns and solve Hc=p",
+      "deck": "A useful transform needs a fast synthesis and a fast inverse.",
+      "figure": "09-haar-matrix.svg",
+      "frame": 9,
+      "frameTime": 1788,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "With H=[h\u2081 \u22ef h\u2088], the vector equation p=\u03a3c\u2c7ch\u2c7c becomes p=Hc. The coordinate change is c=H\u207b\u00b9p, and multiplication by H reconstructs the original samples Reference: 29:48."
+    },
+    {
+      "id": "orthogonal-is-not-yet-orthonormal",
+      "start": 1798.58,
+      "title": "Normalize the columns before replacing the inverse by the transpose",
+      "deck": "The raw Haar vectors have unequal lengths.",
+      "figure": "10-normalization-and-inverse.svg",
+      "frame": 10,
+      "frameTime": 1920,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "H\u1d40H=D=diag(8,8,4,4,2,2,2,2). Therefore H\u207b\u00b9=D\u207b\u00b9H\u1d40. With Q=HD\u207b\u00b9\u141f\u00b2, Q\u1d40Q=I and Q\u207b\u00b9=Q\u1d40 Reference: 32:00."
+    },
+    {
+      "id": "fast-and-sparse-a-worked-example",
+      "start": 1941.25,
+      "title": "A good basis is fast and represents the signal with few important terms",
+      "deck": "A completed eight-sample example makes the approximation measurable.",
+      "figure": "11-numerical-compression.svg",
+      "frame": 11,
+      "frameTime": 2108,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For p=(50,54,50,54,198,202,198,202)\u1d40, raw Haar coefficients are (126,\u221274,0,0,\u22122,\u22122,\u22122,\u22122)\u1d40. Thresholding normalized coefficients at \u03c4=3 retains two terms and gives p\u0302=(52,52,52,52,200,200,200,200)\u1d40 Reference: 35:08."
+    },
+    {
+      "id": "old-and-new-coordinate-columns",
+      "start": 2117.13,
+      "title": "A change-of-basis matrix converts coordinate descriptions",
+      "deck": "Declare which way the columns point.",
+      "figure": "12-coordinate-direction.svg",
+      "frame": 12,
+      "frameTime": 2245,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If the columns of W are new basis vectors expressed in old coordinates, then x_old=Wc_new and c_new=W\u207b\u00b9x_old. The underlying vector does not change Reference: 37:25."
+    },
+    {
+      "id": "one-map-two-similar-matrices",
+      "start": 2248.65,
+      "title": "The same linear transformation has similar matrices in different bases",
+      "deck": "Use one basis consistently for both inputs and outputs in each representation.",
+      "figure": "13-similarity-commuting-square.svg",
+      "frame": 13,
+      "frameTime": 2460,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Let A be a linear map\u2019s old-basis matrix and B its new-basis matrix. If x_old=Mc_new, then AM=MB and B=M\u207b\u00b9AM Reference: 41:00."
+    },
+    {
+      "id": "an-averaging-map-in-two-bases",
+      "start": 2472.67,
+      "title": "A two-pixel average becomes keep-one, discard-one in sum-and-difference coordinates",
+      "deck": "A numerical similarity calculation connects the algebra to filtering.",
+      "figure": "14-averaging-similarity.svg",
+      "frame": 14,
+      "frameTime": 2545,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For A=\u00bd[1 1;1 1] and M=[1 1;1 \u22121], the new-basis matrix is B=M\u207b\u00b9AM=diag(1,0). The constant component is retained and the difference component is removed Reference: 42:25."
+    },
+    {
+      "id": "a-basis-determines-a-linear-map",
+      "start": 2553.93,
+      "title": "Knowing the outputs of basis vectors determines all other outputs",
+      "deck": "The closing review returns to the defining linearity property.",
+      "figure": "15-linearity-from-basis-data.svg",
+      "frame": 15,
+      "frameTime": 2690,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For x=\u03a3\u2c7cc\u2c7cv\u2c7c, linearity gives T(x)=\u03a3\u2c7cc\u2c7cT(v\u2c7c). The unique basis expansion makes knowledge of T(v\u2081),\u2026,T(v\u2099) sufficient Reference: 44:50."
+    },
+    {
+      "id": "matrix-columns-are-output-coordinates",
+      "start": 2702.0,
+      "title": "Column j contains the coordinates of T(v\u2c7c)",
+      "deck": "Transform each input basis vector, then expand in the output basis.",
+      "figure": "16-matrix-column-rule.svg",
+      "frame": 16,
+      "frameTime": 2808,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "In a common basis (v\u2081,\u2026,v\u2099), T(v\u2c7c)=\u03a3\u1d62a\u1d62\u2c7cv\u1d62. The coefficients a\u1d62\u2c7c form column j of A, and the output coordinate column is A times the input coordinate column Reference: 46:48."
+    },
+    {
+      "id": "an-eigenvector-basis-makes-the-matrix-diagonal",
+      "start": 2815.9,
+      "title": "An eigenvector basis removes coupling between coordinates",
+      "deck": "Diagonalization is a particularly useful change of basis when it is available.",
+      "figure": "17-eigenvector-basis.svg",
+      "frame": 17,
+      "frameTime": 2980,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If (v\u2081,\u2026,v\u2099) is a basis and T(v\u2c7c)=\u03bb\u2c7cv\u2c7c, then column j has \u03bb\u2c7c in row j and zero elsewhere. The matrix in this basis is diag(\u03bb\u2081,\u2026,\u03bb\u2099) Reference: 49:40."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 14: Orthogonal vectors and subspaces",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-14-orthogonal-vectors-and-subspaces/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/14.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/88905561ff94510f9464c8332d4665ea_YzZUIYRCE38.vtt",
+  "captionSha256": "cd1bbefb9d48470ef9ae11e9ec74102cd3315f9902249f814118930a6fdc9dd7",
+  "cueCount": 767,
+  "chapters": [
+    {
+      "id": "four-spaces-at-right-angles",
+      "start": 0,
+      "title": "Add right angles to the four-subspace picture",
+      "deck": "Dimension tells us how large the spaces are; orthogonality tells us how they fit.",
+      "figure": "01-four-space-picture.svg",
+      "frame": 1,
+      "frameTime": 155,
+      "kind": "Blackboard four-space diagram",
+      "caption": "In R\u207f, C(A\u1d40) and N(A) have dimensions r and n \u2212 r. In R\u1d50, C(A) and N(A\u1d40) have dimensions r and m \u2212 r. The lecture now establishes orthogonality within each pair. Board reference: 2:35."
+    },
+    {
+      "id": "dot-product-test",
+      "start": 158.75,
+      "title": "Orthogonal vectors have dot product zero",
+      "deck": "A row times a column gives a scalar test in any dimension.",
+      "figure": "02-dot-product.svg",
+      "frame": 2,
+      "frameTime": 318,
+      "kind": "Blackboard definition",
+      "caption": "For real vectors x and y of the same size, x\u1d40y = x\u2081y\u2081 + \u22ef + x\u2099y\u2099. Orthogonality means this scalar equals zero. Board reference: 5:18."
+    },
+    {
+      "id": "length-squared",
+      "start": 319.6,
+      "title": "The self-dot-product is length squared",
+      "deck": "For x = (1, 2, 3)\u1d40, the squared length is 14 and the length is \u221a14.",
+      "figure": "03-length-squared.svg",
+      "frame": 3,
+      "frameTime": 485,
+      "kind": "Blackboard norm calculation",
+      "caption": "\u2016x\u2016\u00b2 = x\u1d40x = x\u2081\u00b2 + \u22ef + x\u2099\u00b2. The example (1, 2, 3)\u1d40 gives 14 for the squared length. Board reference: 8:05."
+    },
+    {
+      "id": "pythagoras-example",
+      "start": 488.59,
+      "title": "Check an orthogonal pair in three dimensions",
+      "deck": "The dot product vanishes, and 14 + 5 = 19.",
+      "figure": "04-right-triangle.svg",
+      "frame": 4,
+      "frameTime": 590,
+      "kind": "Blackboard numerical example with triangle",
+      "caption": "x = (1, 2, 3)\u1d40 and y = (2, \u22121, 0)\u1d40 have x\u1d40y = 0. Their squared lengths are 14 and 5; x + y = (3, 1, 3)\u1d40 has squared length 19. The triangle is drawn in the plane spanned by these two vectors. Board reference: 9:50."
+    },
+    {
+      "id": "expand-the-squared-length",
+      "start": 593.19,
+      "title": "Pythagoras is equivalent to the zero-dot-product test",
+      "deck": "Expanding \u2016x + y\u2016\u00b2 leaves the cross term 2x\u1d40y.",
+      "figure": "05-pythagoras-proof.svg",
+      "frame": 5,
+      "frameTime": 720,
+      "kind": "Blackboard expansion",
+      "caption": "For real vectors, (x + y)\u1d40(x + y) = x\u1d40x + 2x\u1d40y + y\u1d40y. Therefore Pythagoras holds exactly when x\u1d40y = 0. Board reference: 12:00."
+    },
+    {
+      "id": "orthogonal-subspaces",
+      "start": 800.73,
+      "title": "Orthogonal subspaces require every pair of vectors to be perpendicular",
+      "deck": "One perpendicular pair is not enough.",
+      "figure": "06-subspace-definition.svg",
+      "frame": 6,
+      "frameTime": 1005,
+      "kind": "Blackboard definition",
+      "caption": "S \u27c2 T means s\u1d40t = 0 for every s in S and every t in T. Checking all cross-pairs of basis vectors is sufficient. The basis test expands the definition. Board reference: 16:45."
+    },
+    {
+      "id": "wall-and-floor",
+      "start": 1007.01,
+      "title": "The wall and floor are not orthogonal as vector subspaces",
+      "deck": "Their shared line supplies a nonzero vector in both planes.",
+      "figure": "07-wall-floor.svg",
+      "frame": 7,
+      "frameTime": 1155,
+      "kind": "Illustration of the classroom example",
+      "caption": "Model the floor as span{e\u2081, e\u2082} and the wall as span{e\u2081, e\u2083}. Both contain e\u2081, whose self-dot-product is 1. Their normals can be perpendicular while the vector subspaces fail the \u201cevery pair\u201d test. Video reference: 19:15."
+    },
+    {
+      "id": "zero-intersection-is-not-enough",
+      "start": 1159.49,
+      "title": "Meeting only at zero does not guarantee orthogonality",
+      "deck": "Two distinct lines can still meet at an oblique angle.",
+      "figure": "08-line-examples.svg",
+      "frame": 8,
+      "frameTime": 1235,
+      "kind": "Spoken examples with a counterexample diagram",
+      "caption": "A line is always orthogonal to {0} and is never orthogonal to the whole plane containing it. Two distinct lines in R\u00b2 are orthogonal only when their direction vectors have dot product zero. The oblique example is editorial. Video reference: 20:35."
+    },
+    {
+      "id": "nullspace-orthogonal-to-rows",
+      "start": 1236.34,
+      "title": "Ax = 0 makes x perpendicular to each row",
+      "deck": "The orthogonality theorem is already inside the homogeneous equations.",
+      "figure": "09-row-null-proof.svg",
+      "frame": 9,
+      "frameTime": 1420,
+      "kind": "Blackboard componentwise proof",
+      "caption": "Each component of Ax is the dot product of one row of A with x. If Ax = 0, all those dot products vanish. Board reference: 23:40."
+    },
+    {
+      "id": "all-row-combinations-and-transpose",
+      "start": 1420.0,
+      "title": "Extend to all row combinations, then apply the same argument to A\u1d40",
+      "deck": "Both orthogonal pairs follow from one proof.",
+      "figure": "10-two-orthogonal-pairs.svg",
+      "frame": 10,
+      "frameTime": 1570,
+      "kind": "Blackboard spanning argument and transpose",
+      "caption": "If r = c\u2081a\u2081 + \u22ef + c\u2098a\u2098 is any row-space vector, r\u1d40x = 0 follows by adding the zero dot products. Replacing A by A\u1d40 proves C(A) \u27c2 N(A\u1d40). Board reference: 26:10."
+    },
+    {
+      "id": "normal-line-and-null-plane",
+      "start": 1626.5,
+      "title": "A one-dimensional row space has a perpendicular null plane in R\u00b3",
+      "deck": "Rank one leaves two independent homogeneous directions.",
+      "figure": "11-normal-and-plane.svg",
+      "frame": 11,
+      "frameTime": 1770,
+      "kind": "Blackboard example with projected geometry",
+      "caption": "For A = [1 2 5; 2 4 10], the row space is the line through (1, 2, 5)\u1d40 and N(A) is the plane x\u2081 + 2x\u2082 + 5x\u2083 = 0. The nullspace basis and projected plane are editorial completions. Board reference: 29:30."
+    },
+    {
+      "id": "orthogonal-complements",
+      "start": 1856.62,
+      "title": "An orthogonal complement contains every perpendicular direction",
+      "deck": "Orthogonality plus the dimension count fills the whole ambient space.",
+      "figure": "12-complements.svg",
+      "frame": 12,
+      "frameTime": 1980,
+      "kind": "Blackboard fundamental theorem",
+      "caption": "N(A) = C(A\u1d40)\u22a5 and N(A\u1d40) = C(A)\u22a5. The dimensions in each pair add to the ambient dimension, so these are full orthogonal complements. Board reference: 33:00."
+    },
+    {
+      "id": "when-exact-equations-fail",
+      "start": 2052.95,
+      "title": "Noisy measurements can make Ax = b inconsistent",
+      "deck": "Least squares will use all the measurements to choose a best fit.",
+      "figure": "13-inconsistent-systems.svg",
+      "frame": 13,
+      "frameTime": 2364,
+      "kind": "Blackboard coming problem",
+      "caption": "When b is outside C(A), the exact equation Ax = b has no solution. The new task is to choose an attainable vector A x\u0302 close to b. The diagram illustrates the forthcoming projection idea. Board reference: 39:24."
+    },
+    {
+      "id": "normal-equations",
+      "start": 2365.32,
+      "title": "The normal equations introduce the square matrix A\u1d40A",
+      "deck": "A\u1d40A x\u0302 = A\u1d40b will characterize a least-squares solution.",
+      "figure": "14-normal-equations.svg",
+      "frame": 14,
+      "frameTime": 2588,
+      "kind": "Blackboard normal-equation preview",
+      "caption": "For m \u00d7 n A, the matrix A\u1d40A is n \u00d7 n and symmetric. The lecture introduces A\u1d40A x\u0302 = A\u1d40b and asks when its coefficient matrix is invertible. Board reference: 43:08."
+    },
+    {
+      "id": "independent-column-gram-matrix",
+      "start": 2594.9,
+      "title": "Independent columns give an invertible Gram matrix",
+      "deck": "The example produces [3 8; 8 30].",
+      "figure": "15-full-rank-gram.svg",
+      "frame": 15,
+      "frameTime": 2735,
+      "kind": "Blackboard matrix product",
+      "caption": "For A = [1 1; 1 2; 1 5], A\u1d40A = [3 8; 8 30]. The determinant check 90 \u2212 64 = 26 confirms invertibility. Board reference: 45:35."
+    },
+    {
+      "id": "dependent-column-gram-matrix",
+      "start": 2756.73,
+      "title": "Dependent columns leave A\u1d40A singular",
+      "deck": "Taking the second column three times the first preserves rank one in the product.",
+      "figure": "16-rank-one-gram.svg",
+      "frame": 16,
+      "frameTime": 2852,
+      "kind": "Blackboard changed example",
+      "caption": "Changing A to [1 3; 1 3; 1 3] gives A\u1d40A = [3 9; 9 27]. The null vector (\u22123, 1)\u1d40 works for both A and A\u1d40A. Board reference: 47:32."
+    },
+    {
+      "id": "gram-nullspace-and-rank",
+      "start": 2853.81,
+      "title": "A\u1d40A has exactly the same nullspace and rank as A",
+      "deck": "It is invertible exactly when A has independent columns.",
+      "figure": "17-gram-nullspace.svg",
+      "frame": 17,
+      "frameTime": 2948,
+      "kind": "Blackboard theorem with completed proof",
+      "caption": "N(A\u1d40A) = N(A) implies rank(A\u1d40A) = rank A. Thus A\u1d40A is invertible exactly when rank A = n. The energy proof completes the lecture\u2019s stated theorem. Board reference: 49:08."
+    }
+  ]
+}

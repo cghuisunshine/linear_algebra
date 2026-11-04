@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 32: Quiz 3 review",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/32.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/72f95321fb8751da9b131488417f2693_HgC1l_6ySkc.vtt",
+  "captionSha256": "abf72a92d1f5f142240378e8dd4a6b14fb429984308fa3e67dbfe0be33e6d09b",
+  "cueCount": 794,
+  "chapters": [
+    {
+      "id": "the-review-roadmap",
+      "start": 0,
+      "title": "Use the matrix\u2019s structure before starting a long calculation",
+      "deck": "The review connects eigenvalues, differential equations, special matrix classes, and the SVD.",
+      "figure": "01-review-roadmap.svg",
+      "frame": 1,
+      "frameTime": 275,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The lecture reviews the spectral theorem A=Q\u039bQ\u1d40 for real symmetric matrices, positivity tests, similarity B=M\u207b\u00b9AM, matrix differential equations, and the singular value decomposition Reference: 4:35."
+    },
+    {
+      "id": "the-skew-symmetric-system",
+      "start": 283.36,
+      "title": "The differential-equation matrix is singular and skew-symmetric",
+      "deck": "A dependent row pair supplies the first eigenvalue immediately.",
+      "figure": "02-skew-system.svg",
+      "frame": 2,
+      "frameTime": 440,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For K=[0 \u22121 0;1 0 \u22121;0 1 0], K\u1d40=\u2212K and K(1,0,1)\u1d40=0. The first and third rows are negatives, so zero is an eigenvalue Reference: 7:20."
+    },
+    {
+      "id": "imaginary-eigenvalues-and-eigenvectors",
+      "start": 446.85,
+      "title": "The remaining eigenvalues are \u00b1i\u221a2",
+      "deck": "The characteristic polynomial is t(t\u00b2+2).",
+      "figure": "03-imaginary-eigenvalues.svg",
+      "frame": 3,
+      "frameTime": 614,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "det(tI\u2212K)=t(t\u00b2+2), so the eigenvalues are 0,i\u221a2,\u2212i\u221a2. Added eigenvectors (1,0,1)\u1d40 and (1,\u2213i\u221a2,\u22121)\u1d40 verify the roots directly Reference: 10:14."
+    },
+    {
+      "id": "periodic-motion-with-constant-length",
+      "start": 618.28,
+      "title": "Every solution preserves length and returns after T=\u03c0\u221a2",
+      "deck": "There is a fixed axis and a rotating perpendicular plane.",
+      "figure": "04-periodic-motion.svg",
+      "frame": 4,
+      "frameTime": 750,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For the real skew-symmetric system, d\u2016u\u2016\u00b2/dt=0. The oscillation frequency is \u221a2, so nonstationary real solutions have period 2\u03c0/\u221a2=\u03c0\u221a2; nullspace solutions are constant Reference: 12:30."
+    },
+    {
+      "id": "normality-and-complex-orthogonality",
+      "start": 770.38,
+      "title": "Normal matrices have an orthonormal eigenbasis over C",
+      "deck": "For a real matrix, normality means AA\u1d40=A\u1d40A.",
+      "figure": "05-normal-matrix-classes.svg",
+      "frame": 5,
+      "frameTime": 940,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Symmetric, skew-symmetric, and square orthogonal real matrices are normal. They admit orthonormal complex eigenbases; distinct eigenvalues have Hermitian-orthogonal eigenspaces Reference: 15:40."
+    },
+    {
+      "id": "the-matrix-exponential",
+      "start": 954.87,
+      "title": "Diagonalization computes e^(Kt), and a short polynomial gives it explicitly",
+      "deck": "The initial vector is multiplied by the fundamental solution matrix.",
+      "figure": "06-matrix-exponential.svg",
+      "frame": 6,
+      "frameTime": 1094,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For a diagonalizable matrix A=S\u039bS\u207b\u00b9, e^(At)=S diag(e^(\u03bb\u1d62t))S\u207b\u00b9. In this example K\u00b3=\u22122K, giving e^(Kt)=I+(sin\u221a2t/\u221a2)K+((1\u2212cos\u221a2t)/2)K\u00b2 Reference: 18:14."
+    },
+    {
+      "id": "the-parameterized-eigenbasis",
+      "start": 1100.77,
+      "title": "The given eigenvectors form a basis for every value of c",
+      "deck": "The eigenvalues are 0, c, and 2.",
+      "figure": "07-parameterized-eigenbasis.svg",
+      "frame": 7,
+      "frameTime": 1225,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The board gives x\u2081=(1,1,1)\u1d40, x\u2082=(1,\u22121,0)\u1d40, x\u2083=(1,1,\u22122)\u1d40 with eigenvalues 0,c,2. Their squared lengths are 3,2,6 and they are mutually orthogonal Reference: 20:25."
+    },
+    {
+      "id": "symmetry-and-positive-semidefiniteness",
+      "start": 1233.93,
+      "title": "For real c the matrix is symmetric, but it is never positive definite",
+      "deck": "The fixed zero eigenvalue rules out strict positivity.",
+      "figure": "08-symmetry-and-positivity.svg",
+      "frame": 8,
+      "frameTime": 1352,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A(c)=c x\u2082x\u2082\u1d40/2+x\u2083x\u2083\u1d40/3 is real symmetric for real c. It is positive semidefinite exactly when c\u22650 and is never positive definite because A(c)x\u2081=0 Reference: 22:32."
+    },
+    {
+      "id": "why-it-cannot-be-markov",
+      "start": 1357.22,
+      "title": "The eigenvalue 2 excludes every value of c from the Markov class",
+      "deck": "A nonnegative column-stochastic matrix has no eigenvalue outside the unit disk.",
+      "figure": "09-markov-unit-disk.svg",
+      "frame": 9,
+      "frameTime": 1399,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A Markov matrix in the course\u2019s convention has nonnegative entries and columns summing to one. Its eigenvalues satisfy |\u03bb|\u22641, so the fixed eigenvalue 2 is impossible for every c Reference: 23:19."
+    },
+    {
+      "id": "when-half-the-matrix-is-a-projection",
+      "start": 1402.75,
+      "title": "A(c)/2 is an orthogonal projection exactly when c=0 or c=2",
+      "deck": "The scaled eigenvalues must be 0 or 1.",
+      "figure": "10-scaled-projections.svg",
+      "frame": 10,
+      "frameTime": 1540,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The eigenvalues of P=A(c)/2 are 0,c/2,1. Since an orthogonal eigenbasis is already given, P is an orthogonal projection exactly for c\u2208{0,2} Reference: 25:40."
+    },
+    {
+      "id": "svd-and-the-gram-eigenvectors",
+      "start": 1550.79,
+      "title": "A\u1d40A supplies the right singular vectors and squared singular values",
+      "deck": "The SVD applies to every real matrix, including rectangular matrices.",
+      "figure": "11-svd-and-gram-matrices.svg",
+      "frame": 11,
+      "frameTime": 1723,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For A=U\u03a3V\u1d40, A\u1d40A=V\u03a3\u1d40\u03a3V\u1d40 and AA\u1d40=U\u03a3\u03a3\u1d40U\u1d40. Their positive eigenvalues are \u03c3\u1d62\u00b2; their zero multiplicities depend on the dimensions and rank Reference: 28:43."
+    },
+    {
+      "id": "the-svd-sign-correction",
+      "start": 1730.49,
+      "title": "After choosing v\u1d62, compute u\u1d62=Av\u1d62/\u03c3\u1d62",
+      "deck": "The two Gram eigensystems cannot choose their signs independently.",
+      "figure": "12-svd-sign-pairing.svg",
+      "frame": 12,
+      "frameTime": 2018,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "The review resolves Lecture 29\u2019s sign mismatch by pairing vectors through Av\u1d62=\u03c3\u1d62u\u1d62. For its A=[4 4;\u22123 3] and v\u2082=(1,\u22121)\u1d40/\u221a2, the matching left vector is u\u2082=\u2212e\u2082 Reference: 33:38."
+    },
+    {
+      "id": "what-singular-values-three-and-two-tell-us",
+      "start": 2034.04,
+      "title": "Two positive singular values make a 2\u00d72 matrix invertible",
+      "deck": "A negative entry in \u03a3 violates the SVD convention.",
+      "figure": "13-singular-values-and-invertibility.svg",
+      "frame": 13,
+      "frameTime": 2190,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For a 2\u00d72 SVD with \u03a3=diag(3,2), rank A=2 and |det A|=6. Singular values are nonnegative; replacing 2 by \u22125 does not give an SVD in the usual convention Reference: 36:30."
+    },
+    {
+      "id": "a-zero-singular-value-exposes-the-nullspaces",
+      "start": 2196.51,
+      "title": "With \u03a3=diag(3,0), the rank and nullity are both one",
+      "deck": "The unused right and left singular vectors give the two null lines.",
+      "figure": "14-rank-one-four-subspaces.svg",
+      "frame": 14,
+      "frameTime": 2310,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "For a 2\u00d72 rank-one SVD, Av\u2082=0, A\u1d40u\u2082=0, C(A)=span(u\u2081), and C(A\u1d40)=span(v\u2081). The positive singular value is 3 Reference: 38:30."
+    },
+    {
+      "id": "symmetric-and-orthogonal-means-plus-or-minus-one",
+      "start": 2319.68,
+      "title": "A real symmetric orthogonal matrix has only eigenvalues \u00b11",
+      "deck": "Real eigenvalues meet the unit circle at two points.",
+      "figure": "15-symmetric-orthogonal-spectrum.svg",
+      "frame": 15,
+      "frameTime": 2520,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "Real symmetry gives real eigenvalues; orthogonality gives |\u03bb|=1. Together they imply \u03bb\u2208{\u22121,1} and R\u00b2=I Reference: 42:00."
+    },
+    {
+      "id": "true-or-false-for-symmetric-orthogonal-matrices",
+      "start": 2524.73,
+      "title": "Repeated eigenvalues do not spoil diagonalizability",
+      "deck": "The only positive definite matrix in this class is the identity.",
+      "figure": "16-true-false-summary.svg",
+      "frame": 16,
+      "frameTime": 2606,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "A real symmetric orthogonal matrix is invertible and orthogonally diagonalizable, but need not be positive definite or have distinct eigenvalues. For dimension at least three, at least one of \u00b11 repeats Reference: 43:26."
+    },
+    {
+      "id": "a-reflection-determines-a-projection",
+      "start": 2611.31,
+      "title": "P=(R+I)/2 is the orthogonal projector onto the +1 eigenspace",
+      "deck": "Prove it by squaring, or by transforming the eigenvalues.",
+      "figure": "17-reflection-to-projection.svg",
+      "frame": 17,
+      "frameTime": 2758,
+      "kind": "Lecture mathematics \u00b7 study reconstruction",
+      "caption": "If R\u1d40=R and R\u1d40R=I, then P=(R+I)/2 satisfies P\u1d40=P and P\u00b2=P. It keeps the +1 eigenspace of R and annihilates the \u22121 eigenspace Reference: 45:58."
+    }
+  ]
+}

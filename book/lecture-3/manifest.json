@@ -1,0 +1,142 @@
+{
+  "title": "Lecture 3: Multiplication and inverse matrices",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/03.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/7460c549d93a598f9daaba421a2ed583_FX4C-JpTFgY.vtt",
+  "captionSha256": "4ba30e88b21da7203eb9af5a43b1f6362b71d31b82bcc63ee6fe9cad52db87fa",
+  "cueCount": 743,
+  "chapters": [
+    {
+      "id": "entries-and-shapes",
+      "start": 0,
+      "title": "The entry rule and the shapes",
+      "deck": "The familiar dot-product rule is the first of five views.",
+      "figure": "01-entry-rule.svg",
+      "frame": 1,
+      "frameTime": 350,
+      "kind": "Blackboard redraw",
+      "caption": "The (3, 4) entry and the compatible matrix dimensions, reconstructed from the board at 5:50."
+    },
+    {
+      "id": "multiplication-by-columns",
+      "start": 377.81,
+      "title": "Build the product one column at a time",
+      "deck": "Each column of C is A times the corresponding column of B.",
+      "figure": "02-columns.svg",
+      "frame": 2,
+      "frameTime": 560,
+      "kind": "Blackboard redraw",
+      "caption": "The column interpretation and the statement that columns of C are combinations of columns of A. Board reference: 9:20."
+    },
+    {
+      "id": "multiplication-by-rows",
+      "start": 604.74,
+      "title": "Build the product one row at a time",
+      "deck": "The output rows are combinations of the rows of B.",
+      "figure": "03-rows.svg",
+      "frame": 13,
+      "frameTime": 900,
+      "kind": "Blackboard redraw",
+      "caption": "The row and column combination statements remain visible on the board at 15:00; this redraw isolates the row rule introduced at 10:04\u201311:39."
+    },
+    {
+      "id": "column-times-row",
+      "start": 699.92,
+      "title": "A column times a row gives a matrix",
+      "deck": "Reverse the small shapes and the output becomes full-sized.",
+      "figure": "04-outer-product.svg",
+      "frame": 15,
+      "frameTime": 1080,
+      "kind": "Blackboard redraw",
+      "caption": "The column (2, 3, 4)\u1d40 times the row (1, 6), and the resulting matrix. The completed calculation is clearly visible at 18:00."
+    },
+    {
+      "id": "sum-of-column-row-products",
+      "start": 906.97,
+      "title": "Add column\u2013row products to obtain AB",
+      "deck": "Pair column k of A with row k of B, then sum.",
+      "figure": "05-sum-of-products.svg",
+      "frame": 14,
+      "frameTime": 1005,
+      "kind": "Blackboard redraw",
+      "caption": "The fourth multiplication rule and its two-term numerical example, checked against the unobstructed board at 16:45."
+    },
+    {
+      "id": "block-multiplication",
+      "start": 1098.58,
+      "title": "Multiply compatible blocks",
+      "deck": "The same rule works when the entries are submatrices.",
+      "figure": "06-blocks.svg",
+      "frame": 7,
+      "frameTime": 1440,
+      "kind": "Blackboard redraw with completed pattern",
+      "caption": "The board\u2019s block partition and top-left formula A\u2081B\u2081 + A\u2082B\u2083. The remaining three formulas complete the same pattern. Board reference: 24:00."
+    },
+    {
+      "id": "what-an-inverse-means",
+      "start": 1282.74,
+      "title": "What an inverse means",
+      "deck": "For a square matrix, multiplication by the inverse produces I.",
+      "figure": "07-inverse-definition.svg",
+      "frame": 7,
+      "frameTime": 1440,
+      "kind": "Blackboard redraw and operation diagram",
+      "caption": "The two inverse identities are written on the board at 24:00. The operation diagram illustrates their meaning."
+    },
+    {
+      "id": "singular-columns",
+      "start": 1454.011,
+      "title": "Why columns on one line prevent an inverse",
+      "deck": "The product cannot manufacture directions missing from A.",
+      "figure": "08-singular-columns.svg",
+      "frame": 16,
+      "frameTime": 1555,
+      "kind": "Board example with geometric reconstruction",
+      "caption": "The singular matrix (1, 3; 2, 6) is introduced at 25:22. The line diagram redraws the column geometry described at 26:15\u201327:34."
+    },
+    {
+      "id": "nonzero-vector-to-zero",
+      "start": 1654.75,
+      "title": "A nonzero vector sent to zero",
+      "deck": "A contradiction that rules out an inverse.",
+      "figure": "09-nonzero-null-vector.svg",
+      "frame": 9,
+      "frameTime": 1885,
+      "kind": "Blackboard redraw with proof layout",
+      "caption": "The nonzero vector (3, \u22121)\u1d40 solves Ax = 0 for the singular matrix. The proof is developed at 27:34\u201331:47; reference frame at 31:25."
+    },
+    {
+      "id": "inverse-columns",
+      "start": 1912.2,
+      "title": "Find the inverse one column at a time",
+      "deck": "The identity supplies the right-hand sides.",
+      "figure": "10-inverse-columns.svg",
+      "frame": 18,
+      "frameTime": 2290,
+      "kind": "Blackboard redraw",
+      "caption": "The invertible example and the two column systems. The upper board at 38:10 shows A, the unknown inverse entries, and the identity."
+    },
+    {
+      "id": "gauss-jordan",
+      "start": 2199.96,
+      "title": "Gauss\u2013Jordan: reduce [A | I]",
+      "deck": "Eliminate downward and upward to turn A into I.",
+      "figure": "11-gauss-jordan.svg",
+      "frame": 20,
+      "frameTime": 2480,
+      "kind": "Blackboard redraw",
+      "caption": "The corrected augmented calculation ends with the inverse (7, \u22123; \u22122, 1). The completed inverse is clearly visible at 41:20."
+    },
+    {
+      "id": "why-gauss-jordan-works",
+      "start": 2563.69,
+      "title": "Why the other block becomes A\u207b\u00b9",
+      "deck": "The same elimination matrix acts on both halves.",
+      "figure": "12-why-it-works.svg",
+      "frame": 12,
+      "frameTime": 2760,
+      "kind": "Blackboard proof with worked matrix product",
+      "caption": "The final board proof uses EA = I to identify E as A\u207b\u00b9. The numerical product of the two row-operation matrices is worked out here from the displayed elimination steps. Reference: 46:00."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 21: Eigenvalues and eigenvectors",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/21.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/cd951b4d5f165c1f9bfc1d7090be5ca2_cdZnhQjJu4I.vtt",
+  "captionSha256": "7103652e4d376c02407ac34dbf2c89fb09abf27a951ef88289332c0675c7b8f0",
+  "cueCount": 826,
+  "chapters": [
+    {
+      "id": "a-special-direction",
+      "start": 0,
+      "title": "An eigenvector stays on its own line under A",
+      "deck": "Ax = \u03bbx with x \u2260 0 defines an eigenvector and its eigenvalue.",
+      "figure": "01-eigenvector-definition.svg",
+      "frame": 1,
+      "frameTime": 214,
+      "kind": "Blackboard opening definition",
+      "caption": "A typical vector changes direction under A. A nonzero eigenvector satisfies Ax = \u03bbx: a real positive \u03bb stretches or contracts its direction, a negative \u03bb reverses it, and \u03bb = 0 sends it to zero. Board reference: 3:34."
+    },
+    {
+      "id": "zero-eigenvalues-and-the-nullspace",
+      "start": 218.35,
+      "title": "Zero is an eigenvalue exactly when A is singular",
+      "deck": "Nonzero vectors in N(A) are the eigenvectors belonging to \u03bb = 0.",
+      "figure": "02-zero-eigenvalue.svg",
+      "frame": 2,
+      "frameTime": 312,
+      "kind": "Blackboard singularity connection",
+      "caption": "Ax = 0 is the eigenvector equation with \u03bb = 0. A square matrix is singular exactly when its nullspace contains a nonzero vector. Video reference: 5:12."
+    },
+    {
+      "id": "projection-eigenvectors",
+      "start": 329.33,
+      "title": "A plane projection has eigenvalues 1 and 0",
+      "deck": "Vectors already in the plane stay fixed; perpendicular vectors vanish.",
+      "figure": "03-projection-eigenvectors.svg",
+      "frame": 3,
+      "frameTime": 610,
+      "kind": "Blackboard projection geometry",
+      "caption": "For orthogonal projection onto a plane in R\u00b3, every nonzero in-plane vector has eigenvalue 1, and every nonzero normal vector has eigenvalue 0. The coordinate projector diag(1,1,0) is an added illustration. Board reference: 10:10."
+    },
+    {
+      "id": "the-swap-matrix",
+      "start": 632.28,
+      "title": "Swapping two coordinates gives eigenvalues +1 and \u22121",
+      "deck": "The directions (1,1) and (\u22121,1) are preserved or reversed.",
+      "figure": "04-swap-eigenvectors.svg",
+      "frame": 4,
+      "frameTime": 840,
+      "kind": "Blackboard permutation example",
+      "caption": "For S = [0 1; 1 0], S(1,1)\u1d40 = (1,1)\u1d40 and S(\u22121,1)\u1d40 = \u2212(\u22121,1)\u1d40. These eigenvectors lie on perpendicular lines. Board reference: 14:00."
+    },
+    {
+      "id": "the-trace-adds-the-eigenvalues",
+      "start": 844.13,
+      "title": "The sum of the eigenvalues equals the trace",
+      "deck": "Add the diagonal entries to obtain a useful check.",
+      "figure": "05-trace.svg",
+      "frame": 5,
+      "frameTime": 960,
+      "kind": "Blackboard trace identity",
+      "caption": "tr A = a\u2081\u2081 + \u00b7\u00b7\u00b7 + a\u2099\u2099 = \u03bb\u2081 + \u00b7\u00b7\u00b7 + \u03bb\u2099, counting eigenvalues with algebraic multiplicity over C. For the swap matrix, 0 + 0 = 1 + (\u22121). Board reference: 16:00."
+    },
+    {
+      "id": "make-a-minus-lambda-i-singular",
+      "start": 966.35,
+      "title": "Find \u03bb by making A \u2212 \u03bbI singular",
+      "deck": "The characteristic equation is det(A \u2212 \u03bbI) = 0.",
+      "figure": "06-characteristic-equation.svg",
+      "frame": 6,
+      "frameTime": 1188,
+      "kind": "Blackboard determinant method",
+      "caption": "Ax = \u03bbx is equivalent to (A\u2212\u03bbI)x = 0. A nonzero solution exists precisely when A\u2212\u03bbI is singular, giving det(A\u2212\u03bbI) = 0. Board reference: 19:48."
+    },
+    {
+      "id": "find-the-eigenvectors-second",
+      "start": 1192.8,
+      "title": "For each eigenvalue, find the nullspace of A \u2212 \u03bbI",
+      "deck": "Elimination applies once \u03bb is known.",
+      "figure": "07-eigenspace-nullspace.svg",
+      "frame": 7,
+      "frameTime": 1254,
+      "kind": "Blackboard second step",
+      "caption": "For each root \u03bb, compute E\u03bb = N(A\u2212\u03bbI). Any basis of that nullspace supplies independent eigenvectors; the zero vector itself is excluded. Video reference: 20:54."
+    },
+    {
+      "id": "a-real-symmetric-example",
+      "start": 1258.07,
+      "title": "The symmetric example is A = [3 1; 1 3]",
+      "deck": "Real symmetry guarantees real eigenvalues and orthogonality across distinct eigenvalues.",
+      "figure": "08-symmetric-example.svg",
+      "frame": 8,
+      "frameTime": 1397,
+      "kind": "Blackboard worked matrix",
+      "caption": "The example A = [3 1; 1 3] is real symmetric. Its eigenvalues will be 4 and 2, with eigenvectors (1,1)\u1d40 and (\u22121,1)\u1d40. Board reference: 23:17."
+    },
+    {
+      "id": "compute-the-characteristic-quadratic",
+      "start": 1400.16,
+      "title": "The characteristic quadratic factors as (\u03bb \u2212 4)(\u03bb \u2212 2)",
+      "deck": "Its linear coefficient gives the trace; its constant gives the determinant.",
+      "figure": "09-characteristic-quadratic.svg",
+      "frame": 9,
+      "frameTime": 1561,
+      "kind": "Blackboard determinant calculation",
+      "caption": "det(A\u2212\u03bbI) = (3\u2212\u03bb)\u00b2\u22121 = \u03bb\u00b2\u22126\u03bb+8 = (\u03bb\u22124)(\u03bb\u22122). Thus \u03bb\u2081 = 4 and \u03bb\u2082 = 2, with sum 6 = tr A and product 8 = det A. Board reference: 26:01."
+    },
+    {
+      "id": "two-nullspaces-two-eigenvector-lines",
+      "start": 1563.57,
+      "title": "The two eigenvalues produce two different nullspace lines",
+      "deck": "For \u03bb = 4 choose (1,1); for \u03bb = 2 choose (\u22121,1).",
+      "figure": "10-eigenvector-lines.svg",
+      "frame": 10,
+      "frameTime": 1755,
+      "kind": "Blackboard nullspace calculations",
+      "caption": "A\u22124I = [\u22121 1; 1 \u22121] has nullspace span{(1,1)\u1d40}. A\u22122I = [1 1; 1 1] has nullspace span{(\u22121,1)\u1d40}. Both eigenspaces include zero; their eigenvectors are nonzero. Board reference: 29:15."
+    },
+    {
+      "id": "adding-a-multiple-of-the-identity",
+      "start": 1762.25,
+      "title": "Adding 3I shifts the eigenvalues and preserves the eigenvectors",
+      "deck": "The matrix [3 1; 1 3] is the swap matrix plus 3I.",
+      "figure": "11-scalar-shift.svg",
+      "frame": 11,
+      "frameTime": 1966,
+      "kind": "Blackboard comparison and shift rule",
+      "caption": "A = S+3I. The eigenvalues 1,\u22121 of S become 4,2, while its eigenvectors remain the same. In general, (A+cI)x = (\u03bb+c)x whenever Ax = \u03bbx. Board reference: 32:46."
+    },
+    {
+      "id": "why-general-matrix-sums-are-different",
+      "start": 1973.44,
+      "title": "Eigenvalues do not generally add or multiply across different matrices",
+      "deck": "The same eigenvector must work for both matrices before the simple calculation is valid.",
+      "figure": "12-general-sum-caution.svg",
+      "frame": 12,
+      "frameTime": 2205,
+      "kind": "Blackboard caution with added counterexample",
+      "caption": "If Ax = \u03bbx and Bx = \u03b1x for the same nonzero x, then (A+B)x = (\u03bb+\u03b1)x and ABx = \u03bb\u03b1x. Knowing only the eigenvalues supplies no common eigenvector. The numerical matrices are editorial. Video reference: 36:45."
+    },
+    {
+      "id": "a-quarter-turn-has-no-real-eigenvectors",
+      "start": 2214.58,
+      "title": "A ninety-degree rotation has no real eigenvector direction",
+      "deck": "Its trace is zero and its determinant is one.",
+      "figure": "13-quarter-turn.svg",
+      "frame": 13,
+      "frameTime": 2470,
+      "kind": "Blackboard rotation example",
+      "caption": "Q = [0 \u22121; 1 0] rotates every nonzero real vector through 90\u00b0. None can remain on its original line. The eigenvalues must sum to 0 and multiply to 1. Board reference: 41:10."
+    },
+    {
+      "id": "complex-eigenvalues-and-eigenvectors",
+      "start": 2474.81,
+      "title": "The rotation\u2019s eigenvalues are i and \u2212i",
+      "deck": "Complex vectors restore the eigenvector equation.",
+      "figure": "14-complex-eigenpairs.svg",
+      "frame": 14,
+      "frameTime": 2548,
+      "kind": "Blackboard complex roots with completed eigenvectors",
+      "caption": "det(Q\u2212\u03bbI) = \u03bb\u00b2+1, whose roots are \u00b1i. Added eigenvectors are (1,\u2212i)\u1d40 for i and (1,i)\u1d40 for \u2212i. Real matrices have conjugate eigenpairs. Board reference: 42:28."
+    },
+    {
+      "id": "symmetry-and-skew-symmetry",
+      "start": 2654.53,
+      "title": "Real symmetry and skew-symmetry lead to different eigenvalue types",
+      "deck": "A\u1d40 = A gives real eigenvalues; A\u1d40 = \u2212A gives purely imaginary eigenvalues, possibly zero.",
+      "figure": "15-symmetry-types.svg",
+      "frame": 15,
+      "frameTime": 2696,
+      "kind": "Blackboard structural comparison with qualification",
+      "caption": "The quarter-turn matrix is skew-symmetric: Q\u1d40 = \u2212Q. Real symmetric matrices have real eigenvalues; real skew-symmetric matrices have eigenvalues with zero real part. The small-perturbation example is editorial. Board reference: 44:56."
+    },
+    {
+      "id": "a-repeated-eigenvalue",
+      "start": 2757.72,
+      "title": "A triangular example has the repeated eigenvalue 3",
+      "deck": "The diagonal entries give its eigenvalues, counting multiplicity.",
+      "figure": "16-repeated-root.svg",
+      "frame": 16,
+      "frameTime": 2885,
+      "kind": "Blackboard triangular example",
+      "caption": "J = [3 1; 0 3] has det(J\u2212\u03bbI) = (3\u2212\u03bb)\u00b2. Its two eigenvalues are both 3; this does not yet tell us the dimension of the eigenspace. Board reference: 48:05."
+    },
+    {
+      "id": "a-shortage-of-independent-eigenvectors",
+      "start": 2890.65,
+      "title": "The repeated root has only one independent eigenvector",
+      "deck": "N(J \u2212 3I) is one line, so a second independent eigenvector does not exist.",
+      "figure": "17-defective-eigenspace.svg",
+      "frame": 17,
+      "frameTime": 3048,
+      "kind": "Blackboard final nullspace calculation",
+      "caption": "J\u22123I = [0 1; 0 0] forces x\u2082 = 0. Its eigenspace is span{(1,0)\u1d40}, of dimension one, despite algebraic multiplicity two. The comparison with 3I is added. Board reference: 50:48."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 20: Cramer's rule, inverse matrix, and volume",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-20-cramers-rule-inverse-matrix-and-volume/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/20.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/38a4064e60d05d8080f8e38c381f0e3e_QNpj-gOXW9M.vtt",
+  "captionSha256": "a6766cd301cf0622b94598c034283b5c22ef7b5501b6a08d646b1108f650d77d",
+  "cueCount": 837,
+  "chapters": [
+    {
+      "id": "recognize-the-two-by-two-inverse",
+      "start": 0,
+      "title": "Recognize cofactors inside the familiar two-by-two inverse",
+      "deck": "The determinant is the denominator; cofactors build the numerator.",
+      "figure": "01-two-by-two-inverse.svg",
+      "frame": 1,
+      "frameTime": 195,
+      "kind": "Blackboard opening inverse formula",
+      "caption": "For A = [a b; c d], A\u207b\u00b9 = (ad\u2212bc)\u207b\u00b9[d \u2212b; \u2212c a], provided ad\u2212bc \u2260 0. The numerator entries are cofactors in transposed positions. Board reference: 3:15."
+    },
+    {
+      "id": "transpose-the-cofactor-matrix",
+      "start": 197.78,
+      "title": "The inverse is the transposed cofactor matrix divided by det A",
+      "deck": "With C\u1d62\u2c7c defined as the cofactor of a\u1d62\u2c7c, A\u207b\u00b9 = C\u1d40/det A.",
+      "figure": "02-cofactor-transpose.svg",
+      "frame": 2,
+      "frameTime": 288,
+      "kind": "Blackboard general inverse formula",
+      "caption": "C is the matrix of signed cofactors in their original positions. Transpose C to obtain the adjugate, then divide by det A. For [a b; c d], C = [d \u2212c; \u2212b a]. Board reference: 4:48."
+    },
+    {
+      "id": "the-algebra-behind-the-inverse",
+      "start": 309.53,
+      "title": "Each inverse entry is a degree-(n\u22121) cofactor over a degree-n determinant",
+      "deck": "The formula exposes the algebra that elimination computes implicitly.",
+      "figure": "03-degrees-and-cofactors.svg",
+      "frame": 3,
+      "frameTime": 447,
+      "kind": "Blackboard three-by-three discussion",
+      "caption": "For [a b c; d e f; g h i], the (1,1) cofactor is ei\u2212fh. Determinant terms contain n factors, while cofactor terms contain n\u22121. Video reference: 7:27."
+    },
+    {
+      "id": "the-diagonal-products",
+      "start": 449.53,
+      "title": "The diagonal entries of AC\u1d40 are cofactor expansions of det A",
+      "deck": "A row dotted with its own cofactor row gives the determinant.",
+      "figure": "04-diagonal-identity.svg",
+      "frame": 4,
+      "frameTime": 708,
+      "kind": "Blackboard diagonal part of the proof",
+      "caption": "The (i,j) entry of AC\u1d40 is \u03a3\u2096a\u1d62\u2096C\u2c7c\u2096. For i = j, this is the cofactor expansion along row i, so every diagonal entry is det A. Board reference: 11:48."
+    },
+    {
+      "id": "the-off-diagonal-products",
+      "start": 717.87,
+      "title": "A row dotted with another row\u2019s cofactors gives zero",
+      "deck": "Interpret the sum as a determinant with two identical rows.",
+      "figure": "05-off-diagonal-identity.svg",
+      "frame": 5,
+      "frameTime": 1059,
+      "kind": "Blackboard repeated-row argument completed",
+      "caption": "For i \u2260 j, replace row j by row i. The cofactors of row j are unchanged because computing them deletes row j. Expanding along the replaced row gives \u03a3\u2096a\u1d62\u2096C\u2c7c\u2096 = 0. Board reference: 17:39."
+    },
+    {
+      "id": "changing-one-entry",
+      "start": 1073.8,
+      "title": "Changing one entry can change the whole inverse",
+      "deck": "The denominator and several cofactors may change together.",
+      "figure": "06-entry-perturbation.svg",
+      "frame": 6,
+      "frameTime": 1129,
+      "kind": "Spoken question with added worked example",
+      "caption": "The lecture asks what happens when a\u2081\u2081 changes. The added example A(t) = [2+t 1; 3 4] has det A(t) = 5+4t and inverse (5+4t)\u207b\u00b9[4 \u22121; \u22123 2+t]. Video reference: 18:49."
+    },
+    {
+      "id": "solve-ax-equals-b",
+      "start": 1132.33,
+      "title": "Apply the inverse formula to Ax = b",
+      "deck": "The solution is x = C\u1d40b/det A when A is invertible.",
+      "figure": "07-solution-vector.svg",
+      "frame": 7,
+      "frameTime": 1294,
+      "kind": "Blackboard solution formula with added example",
+      "caption": "For A = [2 1; 3 4] and b = (1,2)\u1d40, the cofactor transpose is [4 \u22121; \u22123 2]. Multiplication gives C\u1d40b = (2,1)\u1d40, hence x = (2/5,1/5)\u1d40. These numerical values are editorial. Board reference: 21:34."
+    },
+    {
+      "id": "cramers-rule-replaces-a-column",
+      "start": 1296.98,
+      "title": "Cramer\u2019s rule replaces column j with the right-hand side",
+      "deck": "If B\u2c7c is A with column j replaced by b, then x\u2c7c = det B\u2c7c/det A.",
+      "figure": "08-cramers-rule.svg",
+      "frame": 8,
+      "frameTime": 1522,
+      "kind": "Blackboard column-replacement rule",
+      "caption": "The cofactors in the replaced column are unchanged. Expanding det B\u2c7c along that column gives \u03a3\u1d62b\u1d62C\u1d62\u2c7c, exactly the jth entry of C\u1d40b. For the added example, det B\u2081 = 2 and det B\u2082 = 1. Board reference: 25:22."
+    },
+    {
+      "id": "formulas-and-numerical-computation",
+      "start": 1530.16,
+      "title": "The formula explains the algebra; elimination carries out the calculation",
+      "deck": "Cramer\u2019s rule asks for n + 1 determinants if evaluated separately.",
+      "figure": "09-formula-and-computation.svg",
+      "frame": 9,
+      "frameTime": 1684,
+      "kind": "Spoken discussion of computational use",
+      "caption": "Strang contrasts explicit determinant formulas with elimination for solving systems. Computing det A and n replacement determinants separately repeats work; the formulas are valuable for algebraic understanding. Video reference: 28:04."
+    },
+    {
+      "id": "a-box-from-the-rows",
+      "start": 1686.72,
+      "title": "The rows of A form the edges of a parallelepiped",
+      "deck": "Its ordinary volume is |det A|; the sign records orientation.",
+      "figure": "10-row-edge-box.svg",
+      "frame": 10,
+      "frameTime": 1960,
+      "kind": "Blackboard geometric construction with added coordinates",
+      "caption": "The three row vectors, drawn from a common origin, determine the box. Exchanging two edge labels reverses determinant sign while leaving ordinary volume fixed. The added triangular example has determinant and volume 12. Board reference: 32:40."
+    },
+    {
+      "id": "the-identity-gives-a-unit-cube",
+      "start": 1962.9,
+      "title": "The identity matrix gives the unit cube",
+      "deck": "The three coordinate vectors form perpendicular unit edges.",
+      "figure": "11-unit-cube.svg",
+      "frame": 11,
+      "frameTime": 2043,
+      "kind": "Blackboard first geometric check",
+      "caption": "For A = I\u2083, the edge vectors are e\u2081, e\u2082, e\u2083. The box is the unit cube, with volume 1 = det I\u2083. Video reference: 34:03."
+    },
+    {
+      "id": "orthogonal-matrices-have-unit-volume",
+      "start": 2047.18,
+      "title": "A square orthogonal matrix has determinant +1 or \u22121",
+      "deck": "Its perpendicular unit edges again form a unit-volume cube.",
+      "figure": "12-orthogonal-volume.svg",
+      "frame": 12,
+      "frameTime": 2315,
+      "kind": "Blackboard orthogonality and determinant proof",
+      "caption": "For square real Q, Q\u1d40Q = I implies det(Q\u1d40)det Q = (det Q)\u00b2 = 1. Hence det Q = \u00b11 and the associated cube has ordinary volume 1. Board reference: 38:35."
+    },
+    {
+      "id": "stretch-one-edge",
+      "start": 2328.65,
+      "title": "Stretching one edge scales the volume once",
+      "deck": "Doubling one row doubles the determinant and the ordinary volume.",
+      "figure": "13-edge-scaling.svg",
+      "frame": 13,
+      "frameTime": 2450,
+      "kind": "Blackboard scaling argument",
+      "caption": "Doubling one edge while keeping the other edges fixed doubles the box volume and the determinant. More generally, a real scale t multiplies signed volume by t and ordinary volume by |t|. Video reference: 40:50."
+    },
+    {
+      "id": "signed-linearity-and-ordinary-area",
+      "start": 2453.14,
+      "title": "Signed area is linear in one edge; ordinary area takes an absolute value",
+      "deck": "The sign matters when adding edge vectors on opposite sides of a fixed base.",
+      "figure": "14-signed-linearity.svg",
+      "frame": 14,
+      "frameTime": 2606,
+      "kind": "Blackboard linearity setup with geometric clarification",
+      "caption": "With a fixed second edge v, signed area satisfies D(u+u\u2032,v) = D(u,v)+D(u\u2032,v). The added example v=(0,2), u=(2,1), u\u2032=(\u22121,1) gives 2=4+(\u22122); unsigned areas do not obey the same unrestricted identity. Video reference: 43:26."
+    },
+    {
+      "id": "area-of-a-parallelogram",
+      "start": 2608.92,
+      "title": "Coordinates give parallelogram area without lengths or angles",
+      "deck": "Edges (a,b) and (c,d) enclose area |ad \u2212 bc|.",
+      "figure": "15-parallelogram-area.svg",
+      "frame": 15,
+      "frameTime": 2752,
+      "kind": "Blackboard coordinate-area formula",
+      "caption": "The vertices are (0,0), (a,b), (c,d), and (a+c,b+d). The ordinary area is |ad\u2212bc|. The added edges (3,1) and (1,2) give area 5. Board reference: 45:52."
+    },
+    {
+      "id": "area-of-an-origin-triangle",
+      "start": 2797.85,
+      "title": "The triangle with vertices 0, u, v has half the parallelogram\u2019s area",
+      "deck": "The same determinant gives its area after division by two.",
+      "figure": "16-origin-triangle.svg",
+      "frame": 16,
+      "frameTime": 2884,
+      "kind": "Blackboard triangle consequence",
+      "caption": "For vertices (0,0), (a,b), (c,d), ordinary triangle area is |ad\u2212bc|/2. The added example with u=(3,1) and v=(1,2) has area 5/2. Board reference: 48:04."
+    },
+    {
+      "id": "three-arbitrary-triangle-vertices",
+      "start": 2895.76,
+      "title": "Any three vertices give a three-by-three determinant formula",
+      "deck": "Translate one vertex to the origin by subtracting its row.",
+      "figure": "17-translated-triangle.svg",
+      "frame": 17,
+      "frameTime": 3005,
+      "kind": "Blackboard final triangle formula completed",
+      "caption": "For p\u1d62=(x\u1d62,y\u1d62), form M with rows (x\u1d62,y\u1d62,1). The ordinary triangle area is |det M|/2. Subtracting row one from rows two and three reduces the determinant to the two edge differences. Board reference: 50:05."
+    }
+  ]
+}

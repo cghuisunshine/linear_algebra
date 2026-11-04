@@ -1,0 +1,153 @@
+{
+  "title": "Lecture 6: Column space and nullspace",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-6-column-space-and-nullspace/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/06.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/d2cc3d5cfdeb5557b5d375f0d3b1942c_8o5Cmfpeo6g.vtt",
+  "captionSha256": "00eba62e991f5a717141ec186bc772a22507e561ffe534116ab8c6bd9b74616a",
+  "cueCount": 759,
+  "chapters": [
+    {
+      "id": "closure-and-subspaces",
+      "start": 0,
+      "title": "Keep every linear combination inside the space",
+      "deck": "A plane or line through zero can be a subspace of R\u00b3.",
+      "figure": "01-subspace-geometry.svg",
+      "frame": 1,
+      "frameTime": 265,
+      "kind": "Reconstruction of the board geometry",
+      "caption": "The lecture begins with a plane P and a line L through the origin in R\u00b3. Their drawings represent infinite sets. Board reference: 4:25."
+    },
+    {
+      "id": "union-can-fail",
+      "start": 280.54,
+      "title": "A union can fail the addition test",
+      "deck": "A vector from the plane plus one from the line may leave both.",
+      "figure": "02-union-counterexample.svg",
+      "frame": 2,
+      "frameTime": 435,
+      "kind": "Board argument with coordinate illustration",
+      "caption": "For the pictured line L outside the plane P, the union P \u222a L is not a subspace. The coordinate vectors in the redraw make the spoken counterexample explicit. Board reference: 7:15."
+    },
+    {
+      "id": "intersection-is-a-subspace",
+      "start": 441.85,
+      "title": "An intersection always remains a subspace",
+      "deck": "Vectors must satisfy both sets of requirements.",
+      "figure": "03-intersection.svg",
+      "frame": 3,
+      "frameTime": 690,
+      "kind": "Blackboard argument with proof layout",
+      "caption": "P \u2229 L is {0} in the drawing. The general argument proves that S \u2229 T is a subspace whenever S and T are subspaces of the same ambient space. Board reference: 11:30."
+    },
+    {
+      "id": "the-column-space-example",
+      "start": 697.98,
+      "title": "Build the column space of a four-by-three matrix",
+      "deck": "The columns have four components, so their space lies in R\u2074.",
+      "figure": "04-matrix-columns.svg",
+      "frame": 4,
+      "frameTime": 885,
+      "kind": "Blackboard redraw",
+      "caption": "The lecture\u2019s matrix has columns (1, 2, 3, 4), (1, 1, 1, 1), and (2, 3, 4, 5). Their combinations define C(A). Board reference: 14:45."
+    },
+    {
+      "id": "which-right-hand-sides",
+      "start": 960.97,
+      "title": "Ask which right-hand sides can be reached",
+      "deck": "Four equations in three unknowns cannot be solved for every b.",
+      "figure": "05-reachable-right-hand-sides.svg",
+      "frame": 5,
+      "frameTime": 1190,
+      "kind": "Blackboard system with mapping diagram",
+      "caption": "The system Ax = b has a three-component input x and a four-component right-hand side b. The question is which b can be produced. Board reference: 19:50."
+    },
+    {
+      "id": "easy-solvable-examples",
+      "start": 1215.03,
+      "title": "Find solvable examples by choosing x first",
+      "deck": "Zero and the individual columns are guaranteed right-hand sides.",
+      "figure": "06-easy-solutions.svg",
+      "frame": 6,
+      "frameTime": 1380,
+      "kind": "Blackboard examples with column-selection diagram",
+      "caption": "The lecture identifies b = 0, b = (1, 2, 3, 4), and b = (1, 1, 1, 1), using x = 0, (1, 0, 0), and (0, 1, 0). Board reference: 23:00."
+    },
+    {
+      "id": "solvability-criterion",
+      "start": 1389.64,
+      "title": "Ax = b is solvable exactly when b is in C(A)",
+      "deck": "The column space is the full set of possible outputs.",
+      "figure": "07-column-space-criterion.svg",
+      "frame": 7,
+      "frameTime": 1475,
+      "kind": "Blackboard conclusion with explicit parameterization",
+      "caption": "The lecture\u2019s central criterion is b \u2208 C(A). The parameterization and equal-difference test in the redraw make that criterion explicit for this matrix. Board reference: 24:35."
+    },
+    {
+      "id": "dependent-columns",
+      "start": 1507.26,
+      "title": "A dependent column adds no new direction",
+      "deck": "Three columns span a two-dimensional subspace of R\u2074.",
+      "figure": "08-column-dependence.svg",
+      "frame": 8,
+      "frameTime": 1680,
+      "kind": "Blackboard relation with span diagram",
+      "caption": "The third column is the sum of the first two. Keeping only a\u2081 and a\u2082 preserves the column space. Board reference: 28:00."
+    },
+    {
+      "id": "nullspace-definition",
+      "start": 1692.4,
+      "title": "The nullspace contains inputs that give zero",
+      "deck": "N(A) lives in the input space, which is R\u00b3 in this example.",
+      "figure": "09-input-output-spaces.svg",
+      "frame": 9,
+      "frameTime": 1920,
+      "kind": "Board definition with input-output diagram",
+      "caption": "The nullspace consists of all three-component x satisfying Ax = 0. The column space consists of four-component outputs. Board reference: 32:00."
+    },
+    {
+      "id": "find-the-nullspace",
+      "start": 1924.19,
+      "title": "Find the entire nullspace line",
+      "deck": "A relation among columns supplies a nonzero solution of Ax = 0.",
+      "figure": "10-nullspace-line.svg",
+      "frame": 10,
+      "frameTime": 2190,
+      "kind": "Blackboard calculation with geometric reconstruction",
+      "caption": "The relation a\u2081 + a\u2082 \u2212 a\u2083 = 0 gives the null vector (1, 1, \u22121). All its multiples form the line N(A) in R\u00b3. Board reference: 36:30."
+    },
+    {
+      "id": "nullspace-closure",
+      "start": 2206.59,
+      "title": "Prove that a nullspace is always a subspace",
+      "deck": "Linearity preserves the zero right-hand side.",
+      "figure": "11-nullspace-proof.svg",
+      "frame": 11,
+      "frameTime": 2420,
+      "kind": "Blackboard proof",
+      "caption": "The distributive law gives A(v + w) = Av + Aw = 0, and scalar multiplication gives A(12v) = 12Av = 0. Board reference: 40:20."
+    },
+    {
+      "id": "shifted-solution-line",
+      "start": 2439.47,
+      "title": "A nonzero right-hand side gives a shifted line",
+      "deck": "A particular solution plus any nullspace vector stays a solution.",
+      "figure": "12-shifted-solutions.svg",
+      "frame": 12,
+      "frameTime": 2635,
+      "kind": "Board examples with completed solution family",
+      "caption": "For b = (1, 2, 3, 4), the lecture finds solutions (1, 0, 0) and (0, \u22121, 1). The redraw completes their shifted line, parallel to N(A). Board reference: 43:55."
+    },
+    {
+      "id": "two-subspace-constructions",
+      "start": 2641.59,
+      "title": "Build a space from vectors or describe it by equations",
+      "deck": "Column spaces and nullspaces express two central constructions.",
+      "figure": "13-two-constructions.svg",
+      "frame": 13,
+      "frameTime": 2720,
+      "kind": "Synthesis of the concluding board discussion",
+      "caption": "The lecture closes by contrasting a column-space description through combinations with a nullspace description through homogeneous equations. Board reference: 45:20."
+    }
+  ]
+}

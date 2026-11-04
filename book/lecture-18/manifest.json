@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 18: Properties of determinants",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/18.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/652ef7fba85b5d9796b1060ce229357a_srxexLishgY.vtt",
+  "captionSha256": "f438ba6d69153802e5504ee24e797230d966254d19a65a7518505cd2053b7264",
+  "cueCount": 733,
+  "chapters": [
+    {
+      "id": "a-number-for-a-square-matrix",
+      "start": 0,
+      "title": "The determinant associates one number with a square matrix",
+      "deck": "Its zero or nonzero value will detect singularity.",
+      "figure": "01-square-matrix.svg",
+      "frame": 1,
+      "frameTime": 147,
+      "kind": "Blackboard opening definitions",
+      "caption": "For a square matrix A, det A or |A| denotes its determinant, a scalar. The lecture develops properties that will show det A \u2260 0 exactly when A is invertible. Video reference: 2:27."
+    },
+    {
+      "id": "identity-exchanges-and-permutations",
+      "start": 151.15,
+      "title": "Start with det I = 1, then track the sign of row exchanges",
+      "deck": "Properties 1 and 2 determine every permutation matrix\u2019s sign.",
+      "figure": "02-identity-and-exchange.svg",
+      "frame": 2,
+      "frameTime": 380,
+      "kind": "Blackboard first two properties",
+      "caption": "Property 1: det I = 1. Property 2: exchanging two rows reverses the sign. Thus det P = (\u22121)\u02e2 for a permutation matrix obtained with s row exchanges. Board reference: 6:20."
+    },
+    {
+      "id": "scale-one-row",
+      "start": 446.61,
+      "title": "A factor in one row comes out once",
+      "deck": "Property 3A scales one row while holding all other rows fixed.",
+      "figure": "03-one-row-scaling.svg",
+      "frame": 3,
+      "frameTime": 503,
+      "kind": "Blackboard scaling property",
+      "caption": "For one scaled row, |ta tb; c d| = t|a b; c d|. Scaling all n rows would instead contribute t\u207f. Board reference: 8:23."
+    },
+    {
+      "id": "add-within-one-row",
+      "start": 505.56,
+      "title": "A sum in one row splits into two determinants",
+      "deck": "Property 3B is linearity in each row separately.",
+      "figure": "04-one-row-addition.svg",
+      "frame": 4,
+      "frameTime": 683,
+      "kind": "Blackboard additivity and warning",
+      "caption": "Hold all but one row fixed: |a+a\u2032 b+b\u2032; c d| = |a b; c d| + |a\u2032 b\u2032; c d|. This does not assert det(A+B) = det A + det B. Board reference: 11:23."
+    },
+    {
+      "id": "equal-rows-force-zero",
+      "start": 696.49,
+      "title": "Two equal rows force the determinant to vanish",
+      "deck": "Property 4 follows by exchanging those equal rows.",
+      "figure": "05-equal-rows.svg",
+      "frame": 5,
+      "frameTime": 842,
+      "kind": "Blackboard equal-row argument",
+      "caption": "An exchange of equal rows leaves the matrix unchanged but reverses the determinant\u2019s sign. Thus D = \u2212D, so D = 0. Board reference: 14:02."
+    },
+    {
+      "id": "elimination-preserves-the-determinant",
+      "start": 871.19,
+      "title": "Subtracting a multiple of another row preserves the determinant",
+      "deck": "Property 5 follows from one-row linearity and the equal-row rule.",
+      "figure": "06-row-replacement.svg",
+      "frame": 6,
+      "frameTime": 1138,
+      "kind": "Blackboard elimination proof",
+      "caption": "Replacing row k by row k \u2212 \u2113 row i, with i \u2260 k, adds a term \u2212\u2113 times a determinant with two equal rows. That term is zero. Board reference: 18:58."
+    },
+    {
+      "id": "a-zero-row",
+      "start": 1140.31,
+      "title": "A zero row gives determinant zero",
+      "deck": "Property 6 uses the scaling rule with t = 0.",
+      "figure": "07-zero-row.svg",
+      "frame": 7,
+      "frameTime": 1282,
+      "kind": "Blackboard zero-row argument",
+      "caption": "Replace any one row by zero times itself. Property 3A gives a zero determinant. Multiplying an already zero row by 5 also gives D = 5D and hence D = 0. Board reference: 21:22."
+    },
+    {
+      "id": "triangular-determinants",
+      "start": 1328.71,
+      "title": "A triangular matrix\u2019s determinant is the product of its diagonal entries",
+      "deck": "Property 7 reduces the remaining calculation to the diagonal.",
+      "figure": "08-triangular-product.svg",
+      "frame": 8,
+      "frameTime": 1442,
+      "kind": "Blackboard triangular formula",
+      "caption": "For upper triangular U with diagonal d\u2081, \u2026, d\u2099, det U = d\u2081d\u2082\u00b7\u00b7\u00b7d\u2099. Entries above the diagonal do not affect this product. Board reference: 24:02."
+    },
+    {
+      "id": "pivots-and-row-exchange-signs",
+      "start": 1444.77,
+      "title": "Multiply the pivots and account for every row exchange",
+      "deck": "Elimination computes the determinant without a large expansion.",
+      "figure": "09-pivots-and-sign.svg",
+      "frame": 9,
+      "frameTime": 1672,
+      "kind": "Blackboard computation rule with added example",
+      "caption": "If elimination uses s row exchanges and row replacements but no row scaling, det A = (\u22121)\u02e2\u220f\u1d62d\u1d62. The numerical three-by-three example is added to illustrate the sign. Board reference: 27:52."
+    },
+    {
+      "id": "singularity-and-determinants",
+      "start": 1676.94,
+      "title": "Zero determinant is exactly the singular case",
+      "deck": "Property 8 follows from the two possible outcomes of elimination.",
+      "figure": "10-singular-or-invertible.svg",
+      "frame": 10,
+      "frameTime": 1868,
+      "kind": "Blackboard invertibility criterion",
+      "caption": "A singular square matrix reduces to a zero row, hence det A = 0. An invertible matrix has a full set of nonzero pivots, whose signed product is nonzero. Board reference: 31:08."
+    },
+    {
+      "id": "recover-ad-minus-bc",
+      "start": 1872.1,
+      "title": "Elimination recovers the familiar formula ad \u2212 bc",
+      "deck": "When a \u2260 0, the pivots are a and d \u2212 cb/a.",
+      "figure": "11-two-by-two-formula.svg",
+      "frame": 11,
+      "frameTime": 1977,
+      "kind": "Blackboard two-by-two derivation",
+      "caption": "Subtract (c/a) times the first row from the second. The pivot product is a(d \u2212 cb/a) = ad \u2212 bc. If a = 0, use a row exchange when c \u2260 0. Board reference: 32:57."
+    },
+    {
+      "id": "determinant-of-a-product",
+      "start": 1983.13,
+      "title": "The determinant of a product is the product of determinants",
+      "deck": "Property 9 is multiplicative: det(AB) = (det A)(det B).",
+      "figure": "12-product-rule.svg",
+      "frame": 12,
+      "frameTime": 2100,
+      "kind": "Blackboard product property",
+      "caption": "For square A and B of the same size, det(AB) = det A \u00b7 det B. A numerical product is added to illustrate the rule. Board reference: 35:00."
+    },
+    {
+      "id": "determinant-of-the-inverse",
+      "start": 2101.22,
+      "title": "Taking an inverse takes the reciprocal determinant",
+      "deck": "Apply the product rule to A\u207b\u00b9A = I.",
+      "figure": "13-inverse-rule.svg",
+      "frame": 13,
+      "frameTime": 2249,
+      "kind": "Blackboard inverse consequence",
+      "caption": "For invertible A, det(A\u207b\u00b9) det A = det I = 1, so det(A\u207b\u00b9) = 1/det A. The lecture checks A = diag(2,3), with determinant 6 and inverse determinant 1/6. Board reference: 37:29."
+    },
+    {
+      "id": "powers-and-whole-matrix-scaling",
+      "start": 2292.98,
+      "title": "Squaring A and doubling A affect its determinant differently",
+      "deck": "Products use Property 9; scaling all rows uses Property 3A n times.",
+      "figure": "14-scaling-and-powers.svg",
+      "frame": 14,
+      "frameTime": 2485,
+      "kind": "Blackboard powers, scaling, and volume analogy",
+      "caption": "det(A\u00b2) = (det A)\u00b2, but det(2A) = 2\u207fdet A for an n-by-n matrix. Doubling all three sides of a box multiplies its volume by 8. Board reference: 41:25."
+    },
+    {
+      "id": "transpose-and-column-rules",
+      "start": 2491.3,
+      "title": "Transposing preserves the determinant and transfers the rules to columns",
+      "deck": "Property 10: det(A\u1d40) = det A.",
+      "figure": "15-transpose-and-columns.svg",
+      "frame": 15,
+      "frameTime": 2606,
+      "kind": "Blackboard transpose property and column consequences",
+      "caption": "The transpose has the same determinant. Therefore exchanging columns changes its sign, scaling one column scales it once, column replacement preserves it, and a zero column forces zero. Board reference: 43:26."
+    },
+    {
+      "id": "transpose-proof-with-elimination",
+      "start": 2613.82,
+      "title": "Use triangular factors to explain the transpose identity",
+      "deck": "A = LU becomes A\u1d40 = U\u1d40L\u1d40, with the same diagonal products.",
+      "figure": "16-transpose-proof.svg",
+      "frame": 16,
+      "frameTime": 2795,
+      "kind": "Blackboard factorization proof extended",
+      "caption": "In the no-exchange case, det L = det L\u1d40 = 1 and det U = det U\u1d40 = \u220f\u1d62d\u1d62, so A and A\u1d40 have equal determinants. The text also handles row exchanges and singular matrices. Board reference: 46:35."
+    },
+    {
+      "id": "permutation-parity-and-consistency",
+      "start": 2819.05,
+      "title": "A permutation has a definite parity, however it is produced",
+      "deck": "Different exchange sequences must assign the same determinant sign.",
+      "figure": "17-permutation-parity.svg",
+      "frame": 17,
+      "frameTime": 2924,
+      "kind": "Closing discussion with added parity explanation",
+      "caption": "An odd permutation cannot be obtained by an even number of row exchanges, or conversely. This consistency is necessary for the determinant rules to be well-defined. The inversion-count explanation is added. Video reference: 48:44."
+    }
+  ]
+}

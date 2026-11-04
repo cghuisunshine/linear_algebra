@@ -1,0 +1,197 @@
+{
+  "title": "Lecture 17: Orthogonal matrices and Gram-Schmidt",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/17.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/75a7f53f38bc5968bce3a16f1899fb06_0MtwqhIwdrI.vtt",
+  "captionSha256": "c9248619ff7b64c25c83a3971163624744e77efc0e638b1a71c738bd1b161160",
+  "cueCount": 780,
+  "chapters": [
+    {
+      "id": "orthonormal-basis",
+      "start": 0,
+      "title": "Orthonormal vectors combine perpendicular directions with unit lengths",
+      "deck": "Zero cross-products and unit self-products define the best-behaved basis.",
+      "figure": "01-orthonormal-definition.svg",
+      "frame": 1,
+      "frameTime": 163,
+      "kind": "Blackboard definition",
+      "caption": "The basis vectors q\u1d62 satisfy q\u1d62\u1d40q\u2c7c = 0 for distinct indices and q\u1d62\u1d40q\u1d62 = 1. Orthogonality concerns the directions; normalization fixes the lengths. Board reference: 2:43."
+    },
+    {
+      "id": "the-gram-matrix-is-identity",
+      "start": 163.41,
+      "title": "Putting the basis into columns gives Q\u1d40Q = I",
+      "deck": "The Gram matrix collects every pairwise dot product.",
+      "figure": "02-identity-gram.svg",
+      "frame": 2,
+      "frameTime": 333,
+      "kind": "Blackboard matrix multiplication",
+      "caption": "The (i, j) entry of Q\u1d40Q is q\u1d62\u1d40q\u2c7c. Thus an m \u00d7 n matrix with orthonormal columns satisfies Q\u1d40Q = I\u2099, even when it is rectangular. Board reference: 5:33."
+    },
+    {
+      "id": "square-orthogonal-matrices",
+      "start": 333.33,
+      "title": "A square Q is called an orthogonal matrix",
+      "deck": "For the square case, Q\u1d40 is the two-sided inverse.",
+      "figure": "03-square-versus-rectangular.svg",
+      "frame": 3,
+      "frameTime": 477,
+      "kind": "Blackboard terminology and inverse",
+      "caption": "If Q is square with orthonormal columns, Q\u1d40Q = I implies Q\u207b\u00b9 = Q\u1d40 and QQ\u1d40 = I. A rectangular matrix with orthonormal columns has a left inverse but no ordinary two-sided inverse. Board reference: 7:57."
+    },
+    {
+      "id": "permutation-example",
+      "start": 477.44,
+      "title": "Permutation matrices provide immediate orthogonal examples",
+      "deck": "Reordering coordinate vectors preserves their pairwise dot products.",
+      "figure": "04-permutation.svg",
+      "frame": 4,
+      "frameTime": 583,
+      "kind": "Blackboard three-by-three example",
+      "caption": "The lecture\u2019s permutation matrix has columns e\u2082, e\u2083, and e\u2081. Its transpose reverses the permutation, and both products give I\u2083. Board reference: 9:43."
+    },
+    {
+      "id": "planar-examples-and-normalization",
+      "start": 583.03,
+      "title": "Perpendicular columns still need normalization",
+      "deck": "Columns (1, 1)\u1d40 and (1, \u22121)\u1d40 have length \u221a2.",
+      "figure": "05-two-dimensional-examples.svg",
+      "frame": 5,
+      "frameTime": 686,
+      "kind": "Blackboard planar examples",
+      "caption": "The sign matrix H\u2082 = [1 1; 1 \u22121] has H\u2082\u1d40H\u2082 = 2I\u2082. Divide by \u221a2 to obtain an orthogonal matrix. A trigonometric example gives unit perpendicular columns directly. Board reference: 11:26."
+    },
+    {
+      "id": "four-by-four-sign-pattern",
+      "start": 686.76,
+      "title": "Repeat the two-by-two pattern to build a four-by-four orthogonal matrix",
+      "deck": "The block pattern [H\u2082 H\u2082; H\u2082 \u2212H\u2082] gives mutually perpendicular sign columns.",
+      "figure": "06-four-by-four-pattern.svg",
+      "frame": 6,
+      "frameTime": 823,
+      "kind": "Blackboard block construction",
+      "caption": "The four-by-four sign matrix H\u2084 has H\u2084\u1d40H\u2084 = 4I\u2084, so H\u2084/2 is orthogonal. These are normalized Hadamard-type sign constructions. Board reference: 13:43."
+    },
+    {
+      "id": "rectangular-orthonormal-columns",
+      "start": 823.16,
+      "title": "Orthonormal columns also fit inside a rectangular matrix",
+      "deck": "Two perpendicular unit vectors in R\u00b3 describe a plane.",
+      "figure": "07-rectangular-example.svg",
+      "frame": 7,
+      "frameTime": 1062,
+      "kind": "Blackboard rectangular example and completion",
+      "caption": "The first two columns of (1/3)[1 \u22122 2; 2 \u22121 \u22122; 2 2 1] form a three-by-two Q with Q\u1d40Q = I\u2082. Including the third column gives a square orthogonal matrix. Board reference: 17:42."
+    },
+    {
+      "id": "projection-with-orthonormal-columns",
+      "start": 1062.11,
+      "title": "Projection simplifies to P = QQ\u1d40",
+      "deck": "The inverse Gram matrix disappears because Q\u1d40Q = I.",
+      "figure": "08-orthonormal-projector.svg",
+      "frame": 8,
+      "frameTime": 1384,
+      "kind": "Blackboard projection formula",
+      "caption": "P = Q(Q\u1d40Q)\u207b\u00b9Q\u1d40 = QQ\u1d40. For the rectangular example, P is one ninth of [5 4 \u22122; 4 5 2; \u22122 2 8], an editorial evaluation of the lecture\u2019s formula. Board reference: 23:04."
+    },
+    {
+      "id": "coefficients-are-dot-products",
+      "start": 1384.63,
+      "title": "Each projection coefficient is one dot product",
+      "deck": "With orthonormal columns, x\u0302 = Q\u1d40b.",
+      "figure": "09-coordinates-and-projection.svg",
+      "frame": 9,
+      "frameTime": 1504,
+      "kind": "Blackboard coefficient simplification",
+      "caption": "The normal equations become x\u0302 = Q\u1d40b. The projected vector is p = \u03a3\u1d62q\u1d62(q\u1d62\u1d40b); each scalar q\u1d62\u1d40b is the coordinate along q\u1d62. Board reference: 25:04."
+    },
+    {
+      "id": "gram-schmidt-start",
+      "start": 1504.05,
+      "title": "Gram\u2013Schmidt starts by keeping the first direction",
+      "deck": "Transform independent a, b, c into perpendicular A, B, C, then normalize.",
+      "figure": "10-gram-schmidt-start.svg",
+      "frame": 10,
+      "frameTime": 1749,
+      "kind": "Blackboard construction and vector picture",
+      "caption": "The first orthogonal vector is A = a. Normalizing gives q\u2081 = A/\u2016A\u2016. The next direction comes from subtracting the projection of b onto A. Board reference: 29:09."
+    },
+    {
+      "id": "remove-the-first-projection",
+      "start": 1749.62,
+      "title": "Subtract b\u2019s component along the first direction",
+      "deck": "The remaining vector is perpendicular to a.",
+      "figure": "11-remove-projection.svg",
+      "frame": 11,
+      "frameTime": 2038,
+      "kind": "Blackboard formula and perpendicularity check",
+      "caption": "B = b \u2212 A(A\u1d40b)/(A\u1d40A). Taking A\u1d40 times B gives A\u1d40b \u2212 A\u1d40b = 0. The preceding vector picture uses illustrative planar coordinates. Board reference: 33:58."
+    },
+    {
+      "id": "remove-two-projections",
+      "start": 2038.36,
+      "title": "For the third vector, subtract two perpendicular components",
+      "deck": "Use the orthogonal outputs, rather than the original nonorthogonal inputs.",
+      "figure": "12-third-direction.svg",
+      "frame": 12,
+      "frameTime": 2290,
+      "kind": "Blackboard three-vector construction",
+      "caption": "C = c \u2212 A(A\u1d40c)/(A\u1d40A) \u2212 B(B\u1d40c)/(B\u1d40B). Since A\u1d40B = 0, the result is perpendicular to both A and B. Board reference: 38:10."
+    },
+    {
+      "id": "numerical-orthogonalization",
+      "start": 2290.39,
+      "title": "Work the example a = (1, 1, 1) and b = (1, 0, 2)",
+      "deck": "The first projection coefficient is 3/3 = 1.",
+      "figure": "13-numerical-example.svg",
+      "frame": 13,
+      "frameTime": 2467,
+      "kind": "Blackboard worked example",
+      "caption": "For a = (1, 1, 1)\u1d40 and b = (1, 0, 2)\u1d40, a\u1d40b = a\u1d40a = 3. Hence A = a and B = b \u2212 a = (0, \u22121, 1)\u1d40. Board reference: 41:07."
+    },
+    {
+      "id": "normalize-the-example",
+      "start": 2467.18,
+      "title": "Divide by \u221a3 and \u221a2 to obtain Q",
+      "deck": "Normalization finishes the construction.",
+      "figure": "14-normalized-example.svg",
+      "frame": 14,
+      "frameTime": 2553,
+      "kind": "Blackboard unit-vector calculation",
+      "caption": "The orthogonal outputs have lengths \u221a3 and \u221a2. Thus q\u2081 = (1, 1, 1)\u1d40/\u221a3 and q\u2082 = (0, \u22121, 1)\u1d40/\u221a2, giving Q\u1d40Q = I\u2082. Board reference: 42:33."
+    },
+    {
+      "id": "preserve-the-column-space",
+      "start": 2553.49,
+      "title": "The basis changes while the column space stays the same",
+      "deck": "The original and orthonormal columns span the same plane in R\u00b3.",
+      "figure": "15-same-plane.svg",
+      "frame": 15,
+      "frameTime": 2649,
+      "kind": "Blackboard comparison of A and Q",
+      "caption": "In the numerical example, a = u\u2081 and b = u\u2081 + u\u2082. Rescaling the nonzero outputs does not change their span. The explicit common projector is an editorial computation. Board reference: 44:09."
+    },
+    {
+      "id": "gram-schmidt-as-qr",
+      "start": 2649.57,
+      "title": "Write the whole construction as A = QR",
+      "deck": "The original columns are combinations of the orthonormal columns.",
+      "figure": "16-numerical-qr.svg",
+      "frame": 16,
+      "frameTime": 2816,
+      "kind": "Blackboard factorization with numerical completion",
+      "caption": "For A = [1 1; 1 0; 1 2], Gram\u2013Schmidt gives Q from the preceding example and R = [\u221a3 \u221a3; 0 \u221a2]. The numerical R completes the lecture\u2019s symbolic factorization. Board reference: 46:56."
+    },
+    {
+      "id": "why-r-is-triangular",
+      "start": 2816.44,
+      "title": "R is upper triangular because later directions are unnecessary",
+      "deck": "The jth original column uses only q\u2081 through q\u2c7c.",
+      "figure": "17-triangular-factor.svg",
+      "frame": 17,
+      "frameTime": 2899,
+      "kind": "Blackboard closing factorization",
+      "caption": "The entries of R = Q\u1d40A are r\u1d62\u2c7c = q\u1d62\u1d40a\u2c7c. When i > j they vanish, since q\u1d62 is perpendicular to the span of the first j original columns. Board reference: 48:19."
+    }
+  ]
+}

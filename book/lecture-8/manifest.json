@@ -1,0 +1,153 @@
+{
+  "title": "Lecture 8: Solving Ax = b: row reduced form R",
+  "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-8-solving-ax-b-row-reduced-form-r/",
+  "video": "https://www.archive.org/download/MIT18.06S05_MP4/08.mp4",
+  "captionSource": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/4f62b189d98f56db8c0d2e3f6aa8fe80_9Q1q7s1jTzU.vtt",
+  "captionSha256": "c8664649dbcd815c844183c891ca517dd6ba0df93ab9653cec8febe71213fc17",
+  "cueCount": 730,
+  "chapters": [
+    {
+      "id": "consistency-before-solving",
+      "start": 0,
+      "title": "Check consistency before finding the solutions",
+      "deck": "A relation among the left-hand sides must also hold on the right.",
+      "figure": "01-consistency.svg",
+      "frame": 1,
+      "frameTime": 125,
+      "kind": "Blackboard system with row-relation diagram",
+      "caption": "The third row of A is the sum of the first two, so a solvable right-hand side must satisfy b\u2083 = b\u2081 + b\u2082. Board discussion: 0:52\u20132:35."
+    },
+    {
+      "id": "augmented-elimination",
+      "start": 156.08,
+      "title": "Carry the right-hand side through elimination",
+      "deck": "Apply every row operation to the augmented matrix [A | b].",
+      "figure": "02-augmented-elimination.svg",
+      "frame": 2,
+      "frameTime": 340,
+      "kind": "Blackboard redraw",
+      "caption": "The right-hand side becomes (b\u2081, b\u2082 \u2212 2b\u2081, b\u2083 \u2212 b\u2082 \u2212 b\u2081). The last coefficient row is zero. Board reference: 5:40."
+    },
+    {
+      "id": "two-consistency-descriptions",
+      "start": 345.75,
+      "title": "Recognize the same consistency condition in two ways",
+      "deck": "Column combinations and row dependencies give equivalent tests.",
+      "figure": "03-consistency-criteria.svg",
+      "frame": 3,
+      "frameTime": 600,
+      "kind": "Blackboard conclusions with numerical right-hand side",
+      "caption": "The lecture states both b \u2208 C(A) and the matching row-dependence test. For b = (1, 5, 6), the zero row has zero on the right. Board reference: 10:00."
+    },
+    {
+      "id": "find-a-particular-solution",
+      "start": 612.67,
+      "title": "Set free variables to zero to find a particular solution",
+      "deck": "Solve only for the pivot variables once consistency is established.",
+      "figure": "04-particular-solution.svg",
+      "frame": 4,
+      "frameTime": 890,
+      "kind": "Blackboard calculation",
+      "caption": "With x\u2082 = x\u2084 = 0, back substitution gives x\u2083 = 3/2 and x\u2081 = \u22122. Board reference: 14:50."
+    },
+    {
+      "id": "particular-plus-nullspace",
+      "start": 942.04,
+      "title": "Add the nullspace to obtain every solution",
+      "deck": "All solutions differ from a particular solution by a nullspace vector.",
+      "figure": "05-complete-solution-proof.svg",
+      "frame": 5,
+      "frameTime": 1060,
+      "kind": "Blackboard proof with converse",
+      "caption": "The lecture uses A(x\u209a + x\u2099) = b + 0 = b. The converse below shows why this produces all solutions, not only some. Board discussion: 15:42\u201317:47."
+    },
+    {
+      "id": "the-complete-example",
+      "start": 1070.29,
+      "title": "Write the complete two-parameter solution",
+      "deck": "Use the two special solutions from Lecture 7.",
+      "figure": "06-complete-example.svg",
+      "frame": 6,
+      "frameTime": 1260,
+      "kind": "Blackboard calculation",
+      "caption": "The full solution is the particular vector plus arbitrary multiples of (\u22122, 1, 0, 0) and (2, 0, \u22122, 1). Board reference: 21:00."
+    },
+    {
+      "id": "geometry-of-the-solution-set",
+      "start": 1269.38,
+      "title": "The solution set is a shifted nullspace",
+      "deck": "For nonzero b, the solution family does not pass through zero.",
+      "figure": "07-shifted-plane.svg",
+      "frame": 7,
+      "frameTime": 1450,
+      "kind": "Reconstruction of the board geometry",
+      "caption": "The nullspace is a two-dimensional subspace in R\u2074. Translating it by x\u209a gives the solution set for b = (1, 5, 6). The drawing is schematic. Board reference: 24:10."
+    },
+    {
+      "id": "rank-and-shape",
+      "start": 1470.01,
+      "title": "Use the rank to organize the possibilities",
+      "deck": "An m \u00d7 n matrix can have at most min(m, n) pivots.",
+      "figure": "08-rank-and-shape.svg",
+      "frame": 8,
+      "frameTime": 1600,
+      "kind": "Blackboard bounds with counting diagram",
+      "caption": "The pivot count r satisfies r \u2264 m and r \u2264 n. Full column rank means r = n; full row rank means r = m. Board discussion: 24:30\u201326:44."
+    },
+    {
+      "id": "full-column-rank",
+      "start": 1604.31,
+      "title": "Full column rank gives uniqueness whenever a solution exists",
+      "deck": "No free variables means the nullspace is {0}.",
+      "figure": "09-full-column-rank.svg",
+      "frame": 9,
+      "frameTime": 1720,
+      "kind": "Blackboard conclusion with reduced-form diagram",
+      "caption": "When r = n, every variable is a pivot variable and N(A) contains only zero. A consistent system has exactly one solution. Board discussion: 26:44\u201330:13."
+    },
+    {
+      "id": "tall-matrix-example",
+      "start": 1813.5,
+      "title": "A tall matrix can have zero or one solution",
+      "deck": "The two columns are independent, but they do not fill R\u2074.",
+      "figure": "10-tall-example.svg",
+      "frame": 10,
+      "frameTime": 2085,
+      "kind": "Blackboard example",
+      "caption": "The four-by-two matrix has rank 2. Its columns add to (4, 3, 7, 6), whose unique solution is (1, 1). Board reference: 34:45."
+    },
+    {
+      "id": "full-row-rank",
+      "start": 2095.47,
+      "title": "Full row rank guarantees existence for every right-hand side",
+      "deck": "With more columns than rows, free variables leave infinitely many solutions.",
+      "figure": "11-full-row-rank.svg",
+      "frame": 11,
+      "frameTime": 2380,
+      "kind": "Blackboard example with completed reduced entries",
+      "caption": "The transpose of the tall example is two-by-four with rank 2. There are no zero rows in its reduced form. The numerical free block is completed here. Board reference: 39:40."
+    },
+    {
+      "id": "square-invertible-case",
+      "start": 2391.84,
+      "title": "Full rank in a square matrix gives exactly one solution for every b",
+      "deck": "Both existence and uniqueness hold when r = m = n.",
+      "figure": "12-square-invertible.svg",
+      "frame": 12,
+      "frameTime": 2545,
+      "kind": "Blackboard example with inverse check",
+      "caption": "The square example (1, 2; 3, 1) has rank 2 and reduces to I. Every right-hand side has one solution. The inverse shown in the redraw is an editorial check. Board reference: 42:25."
+    },
+    {
+      "id": "four-rank-cases",
+      "start": 2553.84,
+      "title": "Summarize the four rank cases",
+      "deck": "Rank controls consistency and the number of free parameters.",
+      "figure": "13-four-rank-cases.svg",
+      "frame": 13,
+      "frameTime": 2790,
+      "kind": "Corrected synthesis of the final board",
+      "caption": "The final classification separates square full rank, strictly tall full column rank, strictly wide full row rank, and rank deficient matrices. The temporary row/column-label mix-up is corrected. Board reference: 46:30."
+    }
+  ]
+}
