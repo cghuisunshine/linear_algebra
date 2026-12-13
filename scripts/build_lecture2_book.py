@@ -124,6 +124,8 @@ def main():
     assert count==len(LECTURE['cues'])
     template=(ROOT/'web/lecture-2-book.html').read_text()
     page=template.replace('__CHAPTER_NAV__','\n'.join(nav)).replace('__BOOK_CHAPTERS__','\n'.join(sections)).replace('__CAPTION_HASH__',LECTURE['captionSha256'])
+    from book_video import add_section_video
+    page = add_section_video(page, LECTURE)
     (ROOT/'lecture-2-book.html').write_text(page)
     (ROOT/'book/lecture-2/manifest.json').write_text(json.dumps({'title':LECTURE['title'],'source':LECTURE['url'],'video':LECTURE['videoUrl'],'captionSource':LECTURE['captionUrl'],'captionSha256':LECTURE['captionSha256'],'cueCount':count,'chapters':[{k:v for k,v in c.items() if k!='notes'} for c in CHAPTERS]},indent=2))
     print(f'Built lecture-2-book.html: {len(page.encode()):,} bytes; 10 sections, 10 redraws, {count} original cues.')

@@ -178,6 +178,8 @@ def main():
     assert count==len(LECTURE['cues'])
     page=(ROOT/'web/lecture-9-book.html').read_text()
     page=page.replace('__CHAPTER_NAV__','\n'.join(nav)).replace('__BOOK_CHAPTERS__','\n'.join(sections)).replace('__CAPTION_HASH__',LECTURE['captionSha256'])
+    from book_video import add_section_video
+    page = add_section_video(page, LECTURE)
     (ROOT/'lecture-9-book.html').write_text(page)
     manifest=dict(title=LECTURE['title'],source=LECTURE['url'],video=LECTURE['videoUrl'],captionSource=LECTURE['captionUrl'],captionSha256=LECTURE['captionSha256'],cueCount=count,chapters=[{k:v for k,v in ch.items() if k!='notes'} for ch in CHAPTERS])
     (ROOT/'book/lecture-9/manifest.json').write_text(json.dumps(manifest,indent=2))

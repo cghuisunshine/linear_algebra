@@ -5,6 +5,8 @@ Open **index.html** in your browser. It is a single standalone study page contai
 - Official English caption wording, preserved in full and in order; only whitespace is reflowed in the reader.
 - Search all 35 lectures and transcripts plus the full text of all 34 reading editions. Select **Open book match** to jump to the highlighted passage.
 - In a book, press Enter or Shift+Enter to step through matches, including closed transcripts. **Search all books** carries the phrase back to the course search. After rebuilding a book, run `python3 scripts/build_page.py` to refresh the embedded course index.
+- Select **▶ Play section** beside a book section’s time range to watch that part inline. Playback pauses at the end. **Replay** restarts the section. The YouTube link opens the full lecture at the same starting time.
+- When opened directly, books try the local file `sources/lecture-N.mp4` first. Hosted books and books missing the local file stream the course video online.
 - Select timestamps to seek the original video. Optional “Follow video” scrolls the transcript during playback.
 - Reading view, print layout, lecture navigation, and progress saved in your browser.
 - Embedded transcripts and thumbnail images work offline. Videos and original source links need an internet connection.
