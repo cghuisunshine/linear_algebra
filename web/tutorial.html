@@ -23,6 +23,7 @@
     @media(min-width:801px){body.nav-collapsed .sidebar{transform:translateX(-100%);visibility:hidden}body.nav-collapsed main{margin-left:0}body.nav-collapsed .toast{left:50%}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
     @media print{@page{margin:18mm}.sidebar,.topbar,.complete-btn,.video-column,.transcript-search,.transcript-options,.transcript-title button,.lesson-pagination,.toast,.backdrop,.edition-stamp{display:none!important}body{background:white;color:black}main{margin:0;max-width:none;padding:0}.hero{padding:0 0 15px}.hero h1{font-size:30px}.lesson-heading{padding:15px 0}.lesson-heading h2{font-size:20px}.study-grid{display:block}.transcript-panel{border:0;overflow:visible}.transcript-top{padding:0 0 8px}.transcript-scroll,body.reading .transcript-scroll{height:auto;max-height:none;overflow:visible;padding:0;max-width:none}.transcript-row{break-inside:avoid;box-shadow:none!important;background:none!important;padding-left:0!important}.timestamp{position:static;font-size:9px}.transcript-text,body.reading .transcript-text{font-size:10pt;line-height:1.7}.transcript-row[hidden]{display:grid!important}mark{background:none!important}.transcript-bottom{padding-left:0;padding-right:0}footer{display:block}.license{margin-top:8px}a{color:black}}
+  .book-result{display:block;margin:0 8px 10px 40px;padding:6px 9px;border-left:2px solid var(--ochre);font-size:12px;overflow-wrap:anywhere}.book-result strong{display:block;color:var(--green)}.book-result mark{background:#f6dfa6}
   </style>
 </head>
 <body>
@@ -47,7 +48,7 @@
       <div class="brand-line"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="brand-name">18.06<span class="brand-label">THE STRANG LECTURES</span></div></div>
       <p class="course-caption">Linear Algebra<small>Professor Gilbert Strang</small></p>
     </div>
-    <div class="nav-tools"><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="course-search" aria-label="Search lecture titles and transcripts" placeholder="Search the course…" autocomplete="off"><span style="font-size:10px;color:var(--muted)" aria-hidden="true">/</span></div><div class="nav-heading">LECTURES<span id="lecture-count">35 lectures</span></div></div>
+    <div class="nav-tools"><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="course-search" aria-label="Search lectures, books and transcripts" placeholder="Search lectures &amp; books…" autocomplete="off"><span style="font-size:10px;color:var(--muted)" aria-hidden="true">/</span></div><div class="nav-heading">LECTURES<span id="lecture-count">35 lectures</span></div></div>
     <nav id="lecture-nav" class="lecture-nav" aria-label="Lectures"></nav>
     <div class="progress-box"><div class="progress-label"><span>Your progress</span><span id="progress-text">0 / 35</span></div><div class="progress-track" id="course-progress" role="progressbar" aria-label="Lectures completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0"><span id="progress-bar" style="width:0"></span></div></div>
   </aside>
@@ -80,6 +81,8 @@
     const storage = {get(key,fallback){try{return JSON.parse(localStorage.getItem('strang-'+key)) ?? fallback;}catch{return fallback;}},set(key,value){try{localStorage.setItem('strang-'+key,JSON.stringify(value));}catch{}}};
     let completed = new Set(storage.get('completed',[]).filter(id => lectures.some(l => l.id === id)));
     let current = 0, groups = [], groupMatches = [], matchIndex = -1, video = null, captionBlob = null, toastTimer;
+    const bookText = __BOOK_TEXT__;
+    const bookSearch = Object.fromEntries(Object.entries(bookText).map(([id,text])=>[id,text.toLocaleLowerCase()]));
     const lectureSearch = lectures.map(l => normalize(l.title+' '+l.cues.map(c=>c.text).join(' ')).toLocaleLowerCase());
     function showToast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600);}
     const mobileNavigation=window.matchMedia('(max-width:800px)');
@@ -102,10 +105,16 @@
       const query=normalize($('course-search').value).toLocaleLowerCase();
       let html='', count=0;
       lectures.forEach((lecture,index)=>{
-        if(query && !lectureSearch[index].includes(query)) return;
+        const hit=query ? bookSearch[lecture.id]?.indexOf(query) ?? -1 : -1;
+        if(hit<0 && query && !lectureSearch[index].includes(query)) return;
         count++;
         if(!query && ['1','14','21','25'].includes(lecture.id)) html+=`<div class="group-label">Lectures ${lecture.id==='1'?'01–13':lecture.id==='14'?'14–20':lecture.id==='21'?'21–24b':'25–34'}</div>`;
         html+=`<a class="lecture-link" href="#lecture-${lecture.id}" data-index="${index}" ${index===current?'aria-current="page"':''}><span class="nav-number">${esc(label(lecture))}</span><span class="nav-title">${esc(shortTitle(lecture))}</span>${completed.has(lecture.id)?'<span class="completed-dot" aria-label="Completed"></span>':''}</a>`;
+        if(hit>=0){
+          const text=bookText[lecture.id], start=Math.max(0,hit-32), end=hit+query.length;
+          const snippet=(start?'…':'')+esc(text.slice(start,hit))+'<mark>'+esc(text.slice(hit,end))+'</mark>'+esc(text.slice(end,end+54))+(end+54<text.length?'…':'');
+          html+=`<a class="book-result" href="lecture-${lecture.id}-book.html?q=${encodeURIComponent(query)}"><strong>Open book match →</strong>${snippet}</a>`;
+        }
       });
       $('lecture-nav').innerHTML=html || '<p class="nav-empty">No lectures match your search.</p>';
       $('lecture-count').textContent=query?`${count} found`:`${lectures.length} lectures`;
@@ -223,6 +232,13 @@
     window.addEventListener('beforeprint',()=>{for(const row of $('transcript-scroll').querySelectorAll('.transcript-row'))row.hidden=false;});
     const hashIndex=fromHash(),lastIndex=lectures.findIndex(l=>l.id===storage.get('lastLecture','1'));
     selectLecture(hashIndex>=0?hashIndex:lastIndex>=0?lastIndex:0);
+    const initialQuery=new URLSearchParams(location.search).get('q');
+    if(initialQuery){
+      $('course-search').value=initialQuery;
+      renderNavigation();
+      openNavigation();
+      $('course-search').focus();
+    }
   </script>
 </body>
 </html>

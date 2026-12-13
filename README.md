@@ -3,7 +3,8 @@
 Open **index.html** in your browser. It is a single standalone study page containing all 35 videos in MIT OpenCourseWare's original 18.06 lecture gallery (Lectures 1–34 plus 24b).
 
 - Official English caption wording, preserved in full and in order; only whitespace is reflowed in the reader.
-- Search all lectures and transcripts, or find text in the current lecture.
+- Search all 35 lectures and transcripts plus the full text of all 34 reading editions. Select **Open book match** to jump to the highlighted passage.
+- In a book, press Enter or Shift+Enter to step through matches, including closed transcripts. **Search all books** carries the phrase back to the course search. After rebuilding a book, run `python3 scripts/build_page.py` to refresh the embedded course index.
 - Select timestamps to seek the original video. Optional “Follow video” scrolls the transcript during playback.
 - Reading view, print layout, lecture navigation, and progress saved in your browser.
 - Embedded transcripts and thumbnail images work offline. Videos and original source links need an internet connection.

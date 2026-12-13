@@ -15,7 +15,7 @@ const breakpoint = Number(mobileCSS[1]);
 function element(textContent = '') {
   const events = {}, attrs = {}, classes = new Set();
   return {
-    textContent, hidden: false, open: false, events, attrs,
+    textContent, childNodes: [], hidden: false, open: false, events, attrs,
     classList: {
       contains: name => classes.has(name),
       remove: name => classes.delete(name),
@@ -35,7 +35,8 @@ function element(textContent = '') {
 function reader(width, collapsed = false) {
   const ids = Object.fromEntries([
     'contents', 'book-nav', 'nav-toggle', 'overlay', 'transcript-toggle',
-    'print-button', 'book-search', 'search-status'
+    'print-button', 'book-search', 'search-status', 'source-notes', 'find-tools',
+    'find-prev', 'find-next', 'find-clear', 'find-all', 'find-edit'
   ].map(id => [id, element()]));
   const body = element(), source = element(), documentEvents = {};
   const studies = ['orthogonal eigenprojectors', 'positive pivots'];
@@ -50,6 +51,13 @@ function reader(width, collapsed = false) {
     const link = element(); link.setAttribute('href', `#${ch.id}`); return link;
   });
   const transcripts = chapters.map(() => element());
+  chapters.forEach((section,i) => {
+    const details = transcripts[i];
+    details.parentElement = {closest: () => null};
+    section.childNodes = [studies[i]+' ', ...captions[i].split(/(?<= )/)].map((data,j) => ({
+      nodeType: 3, data, length: data.length, parentElement: {closest: () => j ? details : null}
+    }));
+  });
   const saved = new Map([['strang-book-nav-collapsed', JSON.stringify(collapsed)]]);
   const media = {addEventListener() {}};
   ids['book-nav'].querySelectorAll = () => links;
@@ -58,7 +66,10 @@ function reader(width, collapsed = false) {
     document: {
       body, getElementById: id => ids[id],
       querySelectorAll: selector => selector === '.chapter' ? chapters : transcripts,
-      querySelector: () => chapters.find(ch => ch.classList.contains('search-hit')),
+      querySelector: () => element(),
+      createRange: () => ({
+        setStart(node){this.startContainer=node;}, setEnd(){}, getBoundingClientRect:()=>({top:100})
+      }),
       addEventListener: (name, fn) => { documentEvents[name] = fn; }
     },
     matchMedia(query) {
@@ -66,7 +77,8 @@ function reader(width, collapsed = false) {
       media.matches = width <= breakpoint; return media;
     },
     localStorage: {getItem: key => saved.get(key), setItem: (key, value) => saved.set(key, value)},
-    location: {}, window: {print() {}},
+    URLSearchParams, history: {replaceState(_,__,hash){context.location.hash=hash.slice(1);}},
+    location: {}, window: {print() {}, scrollBy(){}, getSelection:()=>({selectAllChildren(){}})},
     IntersectionObserver: class { observe() {} }
   };
   vm.runInNewContext(script, context);
@@ -103,6 +115,12 @@ assert.equal(r.links[1].hidden, true);
 assert.equal(r.ids['search-status'].hidden, false);
 r.ids['book-search'].events.keydown({key: 'Enter'});
 assert.equal(r.context.location.hash, 'section-0');
+assert.equal(r.ids['search-status'].textContent, '1 of 1');
+r.search('A');
+r.click('find-next');
+assert.equal(r.ids['search-status'].textContent, '1 of 5');
+r.click('find-prev');
+assert.equal(r.ids['search-status'].textContent, '5 of 5');
 r.search('no matching phrase');
 assert.equal(r.ids['search-status'].textContent, 'No sections match this phrase.');
 r.search('');

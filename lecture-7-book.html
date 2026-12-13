@@ -14,6 +14,15 @@
 @media(max-width:480px){.book{padding-left:20px;padding-right:20px}.cover h1{font-size:37px}.cover .byline{font-size:10px;line-height:1.9}.cover .lede{font-size:18px}.book-stats{gap:9px 17px;font-size:9px}.topbar a{font-size:9px}.topbar .edition{display:none}.three-ideas{grid-template-columns:1fr;gap:14px;padding-top:4px}.three-ideas>div{padding-top:10px;display:grid;grid-template-columns:21px 1fr;gap:0 8px}.three-ideas h3{margin-top:0}.three-ideas p{grid-column:2}.study-text{font-size:16px}.chapter h2{font-size:27px}.deck{font-size:11px}.equation{font-size:20px;padding:16px 11px}.path-equation{font-size:16px}.original-transcript>summary{padding:12px;font-size:11px}.transcript-range{font-size:9px;margin-left:22px;width:100%}.transcript-intro{font-size:9px;padding-left:34px}.transcript-body{padding:0 13px 17px}.transcript-paragraph{grid-template-columns:29px 1fr;gap:8px}.transcript-paragraph p{font-size:15px}.transcript-paragraph time{font-size:8px}.answer{font-size:23px}.dimension-panel{gap:15px}.dimension-panel strong{font-size:16px}.dimension-panel p{font-size:12px}.dimension-number{font-size:29px}blockquote{padding:17px 0}blockquote p{font-size:24px}.book-footer{flex-wrap:wrap;font-size:9px}.source-reference{margin-left:13px;margin-right:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{@page{size:A4;margin:17mm 18mm}html{scroll-behavior:auto}body{background:#fff;color:#17221c}.sidebar,.topbar,.reader-controls,.search-status,.overlay,.source-reference,.figure-heading a,.book-footer{display:none!important}.content,.nav-collapsed .content{margin:0}.book{max-width:none;margin:0;padding:0}.cover{padding:0 0 18px}.cover h1{font-size:33pt;max-width:none}.cover .lede{font-size:13pt;margin:17px 0}.cover .byline,.book-stats{font-size:9pt}.edition-note{font-size:8pt;margin:0 0 21px}.chapter{padding:20px 0;break-before:auto}.chapter-header{break-after:avoid}.chapter h2{font-size:23pt}.study-text{font-size:11pt;line-height:1.7}.study-text h3{font-size:10pt;break-after:avoid}.study-text p{orphans:3;widows:3}.equation{font-size:16pt;padding:13px;background:#f3f5ee;break-inside:avoid}.plain-equation{font-size:15pt}.three-ideas{break-inside:avoid}.three-ideas h3{font-size:10pt}.three-ideas p{font-size:9pt}.answer{font-size:17pt}.board-figure{break-inside:avoid;margin:19px 0}.figure-heading{font-size:7pt;padding:9px 12px}.board-figure figcaption{font-size:8pt;padding:9px 13px}.original-transcript:not([open]){display:none}.original-transcript[open]{border:0;background:none}.original-transcript[open]>summary{font-size:10pt;border-bottom:1px solid #ccc;padding-left:0;break-after:avoid}.original-transcript[open]>summary::before{display:none}.transcript-intro{font-size:7pt;padding-left:0}.transcript-body{padding:0}.transcript-paragraph{padding-top:12px;break-inside:avoid}.transcript-paragraph p{font-size:10pt;line-height:1.65}.transcript-paragraph time{font-size:7pt}.reading-note{font-size:8pt}.takeaway{break-inside:avoid}.takeaway p{font-size:11pt}.dimension-panel{break-inside:avoid}blockquote{break-inside:avoid}blockquote p{font-size:18pt}.source-notes{font-size:8pt}.source-notes h2{font-size:17pt}.caption-end-note{font-size:7pt}}
+::highlight(book-match){background:#ffe599;color:#242923}
+::highlight(active-match){background:#ffb052;color:#171d17}
+@media screen{
+ .book:has(#find-tools:not([hidden])) .topbar{position:static}
+ #find-tools:not([hidden]){position:sticky;top:6px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--page);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px var(--sans);box-shadow:0 3px 10px #0001}
+ #find-tools button,#find-tools a{padding:6px;color:var(--green);background:var(--wash);border:none;border-radius:4px;cursor:pointer}
+ #find-tools button:disabled{opacity:.5}
+ #search-status{margin-right:auto}
+}
 </style>
 </head>
 <body>
@@ -42,7 +51,12 @@
 <div class="book">
   <header class="topbar"><button class="nav-toggle" id="nav-toggle" aria-label="Collapse contents" aria-expanded="true" aria-controls="contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a href="index.html#lecture-7">← All lectures</a><span class="edition">BLACKBOARD / TRANSCRIPT / STUDY TEXT</span></header>
   <section class="cover" aria-labelledby="book-title"><div class="eyebrow">MIT 18.06 · Lecture 07 · Reading edition</div><h1 id="book-title">Solving Ax = 0<br>and special solutions</h1><p class="byline">From the lecture by <strong>Gilbert Strang</strong> · MIT OpenCourseWare · Spring 2010</p><p class="lede">Read the mathematics from the blackboard, follow the worked examples, and keep Strang’s original words beside you.</p><div class="book-stats"><span><strong>13</strong> sections</span><span><strong>13</strong> recreated figures</span><span><strong>690</strong> original caption cues</span><span>Self-contained · Works offline</span></div></section>
-  <div class="reader-controls"><button id="transcript-toggle" aria-pressed="false">Show all transcripts</button><button id="print-button">Print / Save as PDF</button><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="book-search" type="search" aria-label="Search sections, study text, and transcripts" placeholder="Find a topic or phrase…" autocomplete="off"></div></div><p id="search-status" class="search-status" aria-live="polite" hidden></p>
+  <div class="reader-controls"><button id="transcript-toggle" aria-pressed="false">Show all transcripts</button><button id="print-button">Print / Save as PDF</button><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="book-search" type="search" aria-label="Search this entire book" placeholder="Search this book…" autocomplete="off"></div></div><div id="find-tools" class="search-status" hidden>
+    <span id="search-status" aria-live="polite"></span>
+    <button id="find-prev">Previous</button><button id="find-next">Next</button>
+    <button id="find-edit">Edit search</button><a id="find-all">Search all books ↗</a>
+    <button id="find-clear" aria-label="Clear search">✕</button>
+  </div>
   <aside class="edition-note"><strong>How to read this edition.</strong> The study text follows the lecture’s examples and argument. Figures redraw the mathematical content with clean lettering and geometry. Open “Strang’s original transcript” below each section to read every original caption in order. Study explanations and figure captions are editorial; the transcript wording is preserved.</aside>
   <article id="chapters"><section class="chapter" id="elimination-preserves-nullspace" aria-labelledby="heading-elimination-preserves-nullspace"><header class="chapter-header"><div class="chapter-meta">SECTION 01<span>0:00–3:39</span></div><h2 id="heading-elimination-preserves-nullspace">Turn the nullspace definition into an algorithm</h2><p class="deck">Row operations preserve the solutions of Ax = 0.</p></header><div class="study-text"><p>Lecture 6 defined the nullspace as all inputs x satisfying Ax = 0. Lecture 7 explains how to compute that whole space, even when a matrix is rectangular and dependencies prevent a pivot in every column.</p>
 <p>Strang’s first example is</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="A equals [1,2,2,2;2,4,6,8;3,6,8,10]."><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>6</mn></mtd><mtd><mn>8</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>6</mn></mtd><mtd><mn>8</mn></mtd><mtd><mn>10</mn></mtd></mtr></mtable><mo fence="true" stretchy="true">]</mo></mrow></mrow></math></div>
@@ -553,8 +567,6 @@ const chapterLinks=Array.from($('book-nav').querySelectorAll('a'));
 const chapters=Array.from(document.querySelectorAll('.chapter'));
 const transcripts=Array.from(document.querySelectorAll('.original-transcript'));
 const normalized=text=>text.replace(/\s+/g,' ').trim().toLocaleLowerCase();
-const fullText=chapters.map(section=>normalized(section.textContent));
-let previousTranscripts=null;
 try{document.body.classList.toggle('nav-collapsed',JSON.parse(localStorage.getItem('strang-book-nav-collapsed'))===true);}catch{}
 function updateNavigation(){const open=mobile.matches?document.body.classList.contains('nav-open'):!document.body.classList.contains('nav-collapsed');sidebar.inert=!open;sidebar.setAttribute('aria-hidden',String(!open));$('nav-toggle').setAttribute('aria-expanded',String(open));$('nav-toggle').setAttribute('aria-label',open?'Collapse contents':'Expand contents');$('nav-toggle').title=open?'Collapse contents':'Expand contents';}
 function closeMobileMenu(){document.body.classList.remove('nav-open');updateNavigation();}
@@ -568,18 +580,104 @@ function updateTranscriptButton(){const all=transcripts.every(d=>d.open);$('tran
 $('transcript-toggle').addEventListener('click',()=>{const open=!transcripts.every(d=>d.open);for(const details of transcripts)details.open=open;updateTranscriptButton();});
 for(const details of transcripts)details.addEventListener('toggle',updateTranscriptButton);
 $('print-button').addEventListener('click',()=>window.print());
-$('book-search').addEventListener('input',()=>{
- const query=normalized($('book-search').value);let matches=0;
- if(query&&!previousTranscripts)previousTranscripts=transcripts.map(d=>d.open);
- for(let i=0;i<chapters.length;i++){
-  const match=Boolean(query&&fullText[i].includes(query));if(match)matches++;
-  chapterLinks[i].hidden=Boolean(query&&!match);chapters[i].classList.toggle('search-hit',match);
-  if(query&&match&&!normalized(chapters[i].querySelector('.study-text').textContent).includes(query))transcripts[i].open=true;
+const field=$('book-search'), statusLine=$('search-status'), tools=$('find-tools');
+const regions=[document.querySelector('.cover'),document.querySelector('.edition-note'),...chapters,$('source-notes')];
+const boundaries=new Set('section header h1 h2 h3 h4 p div aside br li tr td th figure figcaption details summary time'.split(' '));
+// Keep original offsets so a phrase can span inline markup and multiple caption cues.
+function indexRegion(root){
+ let text='';
+ const nodes=[];
+ function visit(node){
+  if(node.nodeType===3){
+   if(node.length)nodes.push({node,start:text.length});
+   text+=node.data;
+   return;
+  }
+  const block=boundaries.has(node.localName);
+  if(block)text+=' ';
+  for(const child of node.childNodes)visit(child);
+  if(block)text+=' ';
  }
- $('search-status').hidden=!query;$('search-status').textContent=matches?`${matches} section${matches===1?'':'s'} match. Choose a matching section in Contents, or press Enter for the first.`:'No sections match this phrase.';
- if(!query&&previousTranscripts){transcripts.forEach((d,i)=>{d.open=previousTranscripts[i];});previousTranscripts=null;}
+ visit(root);
+ return {root,text,nodes};
+}
+let regionsIndex, hits=[], currentHit=-1, savedDetails;
+const disclosures=Array.from(document.querySelectorAll('.book details'));
+function showHit(step){
+ if(!hits.length)return;
+ currentHit=currentHit<0?(step<0?hits.length-1:0):(currentHit+step+hits.length)%hits.length;
+ const {range,root}=hits[currentHit];
+ const target=range.startContainer.parentElement;
+ for(let d=target.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
+ closeMobileMenu();
+ if(root.id)history.replaceState(null,'','#'+root.id);
+ if(window.CSS?.highlights)CSS.highlights.set('active-match',new Highlight(range));
+ else window.getSelection().selectAllChildren(target);
+ statusLine.textContent=(currentHit+1)+' of '+hits.length;
+ const rect=range.getBoundingClientRect();
+ window.scrollBy({top:rect.top-window.innerHeight*.42,behavior:'instant'});
+}
+function findText(){
+ const query=normalized(field.value);
+ if(!savedDetails&&query)savedDetails=disclosures.map(d=>d.open);
+ if(savedDetails)disclosures.forEach((d,i)=>d.open=savedDetails[i]);
+ if(!query)savedDetails=null;
+ hits=[];currentHit=-1;
+ const matched=new Set();
+ if(query){
+  regionsIndex??=regions.map(indexRegion);
+  const pattern=new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+'),'giu');
+  for(const {root,text,nodes} of regionsIndex){
+   let i=0;
+   for(const match of text.matchAll(pattern)){
+    const end=match.index+match[0].length;
+    while(nodes[i].start+nodes[i].node.length<=match.index)i++;
+    const range=document.createRange();
+    range.setStart(nodes[i].node,match.index-nodes[i].start);
+    while(nodes[i].start+nodes[i].node.length<end)i++;
+    range.setEnd(nodes[i].node,end-nodes[i].start);
+    const details=range.startContainer.parentElement.closest('details');
+    if(details)details.open=true;
+    hits.push({range,root});
+    matched.add(root);
+   }
+  }
+ }
+ chapters.forEach((section,i)=>{
+  chapterLinks[i].hidden=Boolean(query&&!matched.has(section));
+  section.classList.toggle('search-hit',matched.has(section));
+ });
+ if(window.CSS?.highlights){
+  CSS.highlights.delete('active-match');
+  CSS.highlights.set('book-match',new Highlight(...hits.map(h=>h.range)));
+ }
+ tools.hidden=statusLine.hidden=!query;
+ $('find-prev').disabled=$('find-next').disabled=!hits.length;
+ $('find-all').href='index.html?q='+encodeURIComponent(query);
+ statusLine.textContent=hits.length?hits.length+' match'+(hits.length===1?'':'es'):'No sections match this phrase.';
+}
+function editQuery(){
+ if(location.search){
+  const url=new URL(location.href);
+  url.searchParams.delete('q');
+  history.replaceState(null,'',url);
+ }
+ findText();
+}
+field.addEventListener('input',editQuery);
+field.addEventListener('keydown',event=>{
+ if(event.key==='Enter'&&!event.isComposing)showHit(event.shiftKey?-1:1);
 });
-$('book-search').addEventListener('keydown',event=>{if(event.key==='Enter'){const match=document.querySelector('.chapter.search-hit');if(match){location.hash=match.id;closeMobileMenu();}}});
+$('find-prev').addEventListener('click',()=>showHit(-1));
+$('find-next').addEventListener('click',()=>showHit(1));
+$('find-edit').addEventListener('click',()=>{field.focus();field.select();field.scrollIntoView({block:'center'});});
+$('find-clear').addEventListener('click',()=>{field.value='';editQuery();});
+const initialQuery=new URLSearchParams(location.search).get('q');
+if(initialQuery){
+ field.value=initialQuery;
+ findText();
+ window.addEventListener('load',()=>showHit(1),{once:true});
+}
 const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(!visible.length)return;const id=visible[0].target.id;for(const link of chapterLinks){if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}},{rootMargin:'-90px 0px -60% 0px',threshold:0});
 for(const chapter of chapters)observer.observe(chapter);
 updateNavigation();
